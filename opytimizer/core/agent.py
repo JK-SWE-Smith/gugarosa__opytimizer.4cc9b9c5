@@ -202,9 +202,6 @@ class Agent:
         if values.shape[0] != self.n_variables:
             raise e.SizeError("`values` should be the same size as `n_variables`")
 
-        for j, value in enumerate(values):
-            self.position[j] = value
-
     def fill_with_uniform(self) -> None:
         """Fills the agent's decision variables with a uniform distribution
         based on bounds limits.
