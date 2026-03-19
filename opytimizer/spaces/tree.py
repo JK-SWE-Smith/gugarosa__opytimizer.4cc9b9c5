@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TreeSpace(Space):
+class TreeSpace():
     """A TreeSpace class for trees, agents, variables and methods
     related to a tree-based search space.
 
