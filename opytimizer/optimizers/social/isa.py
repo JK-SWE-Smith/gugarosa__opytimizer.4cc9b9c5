@@ -75,8 +75,6 @@ class ISA(Optimizer):
     def tau(self, tau: float) -> None:
         if not isinstance(tau, (float, int)):
             raise e.TypeError("`tau` should be a float or integer")
-        if tau < 0:
-            raise e.ValueError("`tau` should be >= 0")
 
         self._tau = tau
 
