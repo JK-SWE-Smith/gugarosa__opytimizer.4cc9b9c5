@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class EP(Optimizer):
+class EP():
     """An EP class, inherited from Optimizer.
 
     This is the designed class to define EP-related
@@ -165,19 +165,17 @@ class EP(Optimizer):
 
         """
 
-        n_agents = len(space.agents)
-
         children = []
+        wins = np.zeros(len(space.agents))
+
+        n_individuals = int(n_agents * self.bout_size)
+
+        n_agents = len(space.agents)
         for i, agent in enumerate(space.agents):
             a = self._mutate_parent(agent, i, function)
             self._update_strategy(i, agent.lb, agent.ub)
 
             children.append(a)
-
-        space.agents += children
-
-        n_individuals = int(n_agents * self.bout_size)
-        wins = np.zeros(len(space.agents))
 
         for i, agent in enumerate(space.agents):
             for _ in range(n_individuals):
@@ -191,4 +189,6 @@ class EP(Optimizer):
                 zip(wins, space.agents), key=lambda pair: pair[0], reverse=True
             )
         ]
+
+        space.agents += children
         space.agents = space.agents[:n_agents]
