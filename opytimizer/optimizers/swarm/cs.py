@@ -57,11 +57,13 @@ class CS(Optimizer):
         return self._alpha
 
     @alpha.setter
+    @alpha.setter
     def alpha(self, alpha: float) -> None:
+        """TODO: Implement this function"""
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0:
-            raise e.ValueError("`alpha` should be >= 0")
+        if alpha <= 0:
+            raise e.ValueError("`alpha` should be positive")
 
         self._alpha = alpha
 
