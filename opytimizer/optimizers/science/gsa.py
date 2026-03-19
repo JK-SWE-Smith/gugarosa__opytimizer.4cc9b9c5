@@ -69,10 +69,12 @@ class GSA(Optimizer):
         return self._velocity
 
     @velocity.setter
-    def velocity(self, velocity: np.ndarray) -> None:
+    @velocity.setter
+    def velocity(self, velocity: np.ndarray) ->None:
+        """TODO: Implement this function"""
         if not isinstance(velocity, np.ndarray):
             raise e.TypeError("`velocity` should be a numpy array")
-
+    
         self._velocity = velocity
 
     def compile(self, space: Space) -> None:
