@@ -72,8 +72,6 @@ class CSA(Optimizer):
     def AP(self, AP: float) -> None:
         if not isinstance(AP, (float, int)):
             raise e.TypeError("`AP` should be a float or integer")
-        if AP < 0 or AP > 1:
-            raise e.ValueError("`AP` should be between 0 and 1")
 
         self._AP = AP
 
