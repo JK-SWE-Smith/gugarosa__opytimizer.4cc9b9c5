@@ -230,9 +230,6 @@ class Node:
             if node.right is not None:
                 stacked.append(node.right)
 
-            if node.left is not None:
-                stacked.append(node.left)
-
         return pre_order
 
     def find_node(self, position: int) -> Node:
