@@ -92,8 +92,6 @@ class BA(Optimizer):
     def A(self, A: float) -> None:
         if not isinstance(A, (float, int)):
             raise ex.TypeError("`A` should be a float or integer")
-        if A < 0:
-            raise ex.ValueError("`A` should be >= 0")
 
         self._A = A
 
