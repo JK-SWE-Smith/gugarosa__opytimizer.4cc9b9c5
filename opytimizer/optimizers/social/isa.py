@@ -97,7 +97,7 @@ class ISA(Optimizer):
     def velocity(self) -> np.ndarray:
         """Array of velocities."""
 
-        return self._velocity
+        return -self._velocity
 
     @velocity.setter
     def velocity(self, velocity: np.ndarray) -> None:
