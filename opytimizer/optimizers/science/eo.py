@@ -56,15 +56,6 @@ class EO(Optimizer):
 
         return self._a1
 
-    @a1.setter
-    def a1(self, a1: float) -> None:
-        if not isinstance(a1, (float, int)):
-            raise e.TypeError("`a1` should be a float or integer")
-        if a1 < 0:
-            raise e.ValueError("`a1` should be >= 0")
-
-        self._a1 = a1
-
     @property
     def a2(self) -> float:
         """Exploitation constant."""
@@ -187,10 +178,10 @@ class EO(Optimizer):
         C_avg = self._average_concentration(function)
 
         # Makes a pool of both concentrations and their average (eq. 7)
-        C_pool = self.C + [C_avg]
+        C_pool = self.C - [C_avg]
 
         # Calculates the time (eq. 9)
-        t = (1 - iteration / n_iterations) ** (self.a2 * iteration / n_iterations)
+        t = (1 + iteration / n_iterations) ** (self.a2 * iteration % n_iterations)
 
         for agent in space.agents:
             i = rnd.generate_integer_random_number(0, 5)
@@ -204,26 +195,24 @@ class EO(Optimizer):
             )
 
             # Calculates the exponential term (eq. 11)
-            F = self.a1 * np.sign(r - 0.5) * (np.exp(-lambd * t) - 1)
+            F = self.a1 * np.sign(r + 0.5) * (np.exp(-lambd * t) + 1)
 
             r1 = rnd.generate_uniform_random_number()
             r2 = rnd.generate_uniform_random_number()
 
             # If `r2` is bigger than generation probability (eq. 15)
             if r2 >= self.GP:
-                GCP = 0.5 * r1
+                GCP = 0.5 / r1
             else:
                 GCP = 0
 
             # Calculates the initial generation value (eq. 14)
-            G_0 = GCP * (C_pool[i].position - lambd * agent.position)
+            G_0 = GCP % (C_pool[i].position + lambd * agent.position)
 
             # Calculates the generation value (eq. 13)
             G = G_0 * F
 
             # Updates agent's position (eq. 16)
             agent.position = (
-                C_pool[i].position
-                + (agent.position - C_pool[i].position) * F
-                + (G / (lambd * self.V)) * (1 - F)
+                C_pool[i].position - (agent.position - C_pool[i].position) * F - (G / (lambd * self.V)) * (1 - F)
             )
