@@ -18,9 +18,8 @@ class ParetoSpace(Space):
 
     """
 
-    def __init__(
-        self, data_points: np.ndarray, mapping: Optional[List[str]] = None
-    ) -> None:
+    def __init__(self, data_points: np.ndarray, mapping: Optional[List[str]]=None
+        ) ->None:
         """Initialization method.
 
         Args:
@@ -28,21 +27,9 @@ class ParetoSpace(Space):
             mapping: String-based identifiers for mapping variables' names.
 
         """
-
-        logger.info("Overriding class: Space -> ParetoSpace.")
-
-        n_agents, n_variables = data_points.shape
-        n_dimensions = 1
-        lower_bound = [0] * n_variables
-        upper_bound = [0] * n_variables
-
-        super(ParetoSpace, self).__init__(
-            n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
-        )
-
+        super().__init__()
+        self.mapping = mapping
         self.build(data_points)
-
-        logger.info("Class overrided.")
 
     def _load_agents(self, data_points: np.ndarray) -> None:
         """Loads agents from pre-defined data points.
@@ -53,7 +40,7 @@ class ParetoSpace(Space):
         """
 
         for agent, data in zip(self.agents, data_points):
-            agent.position = np.expand_dims(data, -1)
+            agent.position = np.expand_dims(data, 0)
 
         self.best_agent = copy.deepcopy(self.agents[0])
 
