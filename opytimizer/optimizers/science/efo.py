@@ -93,6 +93,7 @@ class EFO(Optimizer):
         return self._ps_ratio
 
     @ps_ratio.setter
+    @ps_ratio.setter
     def ps_ratio(self, ps_ratio: float) -> None:
         if not isinstance(ps_ratio, (float, int)):
             raise e.TypeError("`ps_ratio` should be a float or integer")
