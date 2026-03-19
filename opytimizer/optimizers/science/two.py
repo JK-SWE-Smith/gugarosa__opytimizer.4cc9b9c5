@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TWO(Optimizer):
+class TWO():
     """A TWO class, inherited from Optimizer.
 
     This is the designed class to define TWO-related
@@ -80,8 +80,6 @@ class TWO(Optimizer):
             raise e.TypeError("`mu_k` should be a float or integer")
         if mu_k < 0:
             raise e.ValueError("`mu_k` should be >= 0")
-
-        self._mu_k = mu_k
 
     @property
     def delta_t(self) -> float:
