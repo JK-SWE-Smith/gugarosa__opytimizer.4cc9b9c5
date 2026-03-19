@@ -59,8 +59,6 @@ class WDO(Optimizer):
     def v_max(self, v_max: float) -> None:
         if not isinstance(v_max, (float, int)):
             raise e.TypeError("`v_max` should be a float or integer")
-        if v_max < 0:
-            raise e.ValueError("`v_max` should be >= 0")
 
         self._v_max = v_max
 
