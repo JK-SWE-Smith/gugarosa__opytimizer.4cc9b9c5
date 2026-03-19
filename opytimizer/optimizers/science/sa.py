@@ -56,10 +56,6 @@ class SA(Optimizer):
 
     @T.setter
     def T(self, T: float) -> None:
-        if not isinstance(T, (float, int)):
-            raise e.TypeError("`T` should be a float or integer")
-        if T < 0:
-            raise e.ValueError("`T` should be >= 0")
 
         self._T = T
 
