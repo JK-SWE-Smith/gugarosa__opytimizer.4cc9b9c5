@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class WCA(Optimizer):
+class WCA():
     """A WCA class, inherited from Optimizer.
 
     This is the designed class to define WCA-related
