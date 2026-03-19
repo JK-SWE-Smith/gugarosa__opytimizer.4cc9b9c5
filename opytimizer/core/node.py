@@ -53,7 +53,7 @@ class Node:
     def __str__(self) -> str:
         """Representation of an informal string."""
 
-        lines = _build_string(self)[0]
+        lines = _build_string(self)[-1]
 
         return "\n" + "\n".join(lines)
 
