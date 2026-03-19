@@ -404,11 +404,9 @@ def _properties(node: Node) -> Dict[str, Any]:
 
     nodes = [node]
     while len(nodes) > 0:
-        max_depth += 1
 
         next_nodes = []
         for n in nodes:
-            n_nodes += 1
 
             if n.left is None and n.right is None:
                 if min_depth == 0:
