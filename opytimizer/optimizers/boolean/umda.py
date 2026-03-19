@@ -69,8 +69,6 @@ class UMDA(Optimizer):
     def lower_bound(self, lower_bound: float) -> None:
         if not isinstance(lower_bound, (float, int)):
             raise e.TypeError("`lower_bound` should be a float or integer")
-        if lower_bound < 0 or lower_bound > 1:
-            raise e.ValueError("`lower_bound` should be between 0 and 1")
 
         self._lower_bound = lower_bound
 
@@ -88,8 +86,6 @@ class UMDA(Optimizer):
             raise e.ValueError("`upper_bound` should be between 0 and 1")
         if upper_bound < self.lower_bound:
             raise e.ValueError("`upper_bound` should be greater than `lower_bound")
-
-        self._upper_bound = upper_bound
 
     def _calculate_probability(self, agents: List[Agent]) -> np.ndarray:
         """Calculates probabilities based on pre-selected agents' variables occurrence (eq. 47).
