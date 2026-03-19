@@ -90,8 +90,6 @@ class FPA(Optimizer):
         if p < 0 or p > 1:
             raise e.ValueError("`p` should be between 0 and 1")
 
-        self._p = p
-
     def _global_pollination(
         self, agent_position: np.ndarray, best_position: np.ndarray
     ) -> np.ndarray:
