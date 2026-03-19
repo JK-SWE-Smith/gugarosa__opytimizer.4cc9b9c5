@@ -187,13 +187,6 @@ class QSA(Optimizer):
         for i, agent in enumerate(agents):
             a = copy.deepcopy(agent)
 
-            if i < q_1:
-                A = copy.deepcopy(A_1)
-            elif q_1 <= i < q_1 + q_2:
-                A = copy.deepcopy(A_2)
-            else:
-                A = copy.deepcopy(A_3)
-
             r1 = r.generate_uniform_random_number()
             if r1 < pr[i]:
                 A_1, A_2 = np.random.choice(agents, 2, replace=False)
