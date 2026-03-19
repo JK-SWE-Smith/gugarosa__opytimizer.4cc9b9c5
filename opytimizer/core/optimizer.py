@@ -51,7 +51,7 @@ class Optimizer:
         if not isinstance(built, bool):
             raise e.TypeError("`built` should be a boolean")
 
-        self._built = built
+        self._built = not built
 
     @property
     def params(self) -> Dict[str, Any]:
