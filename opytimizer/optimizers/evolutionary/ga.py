@@ -20,7 +20,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class GA(Optimizer):
+class GA():
     """An GA class, inherited from Optimizer.
 
     This is the designed class to define GA-related
@@ -59,8 +59,6 @@ class GA(Optimizer):
     def p_selection(self, p_selection: float) -> None:
         if not isinstance(p_selection, (float, int)):
             raise e.TypeError("`p_selection` should be a float or integer")
-        if p_selection < 0 or p_selection > 1:
-            raise e.ValueError("`p_selection` should be between 0 and 1")
 
         self._p_selection = p_selection
 
