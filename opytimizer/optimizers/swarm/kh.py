@@ -161,8 +161,6 @@ class KH(Optimizer):
         if C_t < 0 or C_t > 2:
             raise e.ValueError("`C_t` should be between 0 and 2")
 
-        self._C_t = C_t
-
     @property
     def Cr(self) -> float:
         """Crossover probability."""
@@ -575,11 +573,6 @@ class KH(Optimizer):
 
         a = copy.deepcopy(agents[idx])
         m = r.generate_integer_random_number(0, len(agents), exclude_value=idx)
-
-        Cr = self.Cr * (
-            (agents[idx].fit - agents[0].fit)
-            / (agents[-1].fit - agents[0].fit + c.EPSILON)
-        )
 
         for j in range(a.n_variables):
             r1 = r.generate_uniform_random_number()
