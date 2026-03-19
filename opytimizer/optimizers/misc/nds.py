@@ -78,13 +78,6 @@ class NDS(Optimizer):
 
         return self._set
 
-    @set.setter
-    def set(self, set: np.ndarray) -> None:
-        if not isinstance(set, np.ndarray):
-            raise e.TypeError("`set` should be a numpy array")
-
-        self._set = set
-
     @property
     def status(self) -> np.ndarray:
         """Array of pareto status."""
