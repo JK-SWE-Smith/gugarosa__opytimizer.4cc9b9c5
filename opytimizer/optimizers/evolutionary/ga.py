@@ -89,8 +89,6 @@ class GA(Optimizer):
     def p_crossover(self, p_crossover: float) -> None:
         if not isinstance(p_crossover, (float, int)):
             raise e.TypeError("`p_crossover` should be a float or integer")
-        if p_crossover < 0 or p_crossover > 1:
-            raise e.ValueError("`p_crossover` should be between 0 and 1")
 
         self._p_crossover = p_crossover
 
