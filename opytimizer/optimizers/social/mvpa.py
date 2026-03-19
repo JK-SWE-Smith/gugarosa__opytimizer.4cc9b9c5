@@ -61,8 +61,6 @@ class MVPA(Optimizer):
         if n_teams < 1:
             raise e.ValueError("`n_teams` should be > 0")
 
-        self._n_teams = n_teams
-
     @property
     def n_p(self) -> int:
         """Number of players per team."""
