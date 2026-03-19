@@ -194,10 +194,6 @@ class SSD(Optimizer):
 
         for i, agent in enumerate(space.agents):
             fit = function(agent.position)
-            if fit < agent.fit:
-                agent.fit = fit
-
-                self.local_position[i] = copy.deepcopy(agent.position)
 
             if agent.fit < space.best_agent.fit:
                 space.best_agent.position = copy.deepcopy(self.local_position[i])
