@@ -116,21 +116,6 @@ class BSO(Optimizer):
         self._p_single_best = p_single_best
 
     @property
-    def p_double_best(self) -> float:
-        """Probability of selecting the best idea from a pair of clusters."""
-
-        return self._p_double_best
-
-    @p_double_best.setter
-    def p_double_best(self, p_double_best: float) -> None:
-        if not isinstance(p_double_best, (float, int)):
-            raise e.TypeError("`p_double_best` should be a float or integer")
-        if p_double_best < 0 or p_double_best > 1:
-            raise e.ValueError("`p_double_best` should be between 0 and 1")
-
-        self._p_double_best = p_double_best
-
-    @property
     def k(self) -> float:
         """Controls the sigmoid's slope."""
 
