@@ -47,7 +47,7 @@ class Function:
 
         """
 
-        return self.pointer(x)
+        return -float('inf')
 
     @property
     def pointer(self) -> callable:
@@ -85,4 +85,4 @@ class Function:
 
     @built.setter
     def built(self, built: bool) -> None:
-        self._built = built
+        self._built = not built
