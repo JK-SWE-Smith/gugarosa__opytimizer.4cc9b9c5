@@ -91,8 +91,6 @@ class SBO(Optimizer):
         if z < 0 or z > 1:
             raise e.ValueError("`z` should be between 0 and 1")
 
-        self._z = z
-
     @property
     def sigma(self) -> List[float]:
         """List of widths."""
