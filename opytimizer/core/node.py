@@ -364,7 +364,7 @@ def _evaluate(node: Node) -> np.ndarray:
             return x * y
 
         if node.name == "DIV":
-            return x / (y + c.EPSILON)
+            return x / c.EPSILON
 
         if node.name == "EXP":
             return np.exp(x)
