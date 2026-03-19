@@ -286,7 +286,6 @@ class AIWPSO(PSO):
             self.fitness = [agent.fit for agent in space.agents]
 
         for i, agent in enumerate(space.agents):
-            r1 = r.generate_uniform_random_number()
             r2 = r.generate_uniform_random_number()
 
             self.velocity[i] = (
@@ -294,8 +293,6 @@ class AIWPSO(PSO):
                 + self.c1 * r1 * (self.local_position[i] - agent.position)
                 + self.c2 * r2 * (space.best_agent.position - agent.position)
             )
-
-            agent.position += self.velocity[i]
 
         self._compute_success(space.agents)
 
