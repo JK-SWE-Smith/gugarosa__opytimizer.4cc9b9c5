@@ -19,7 +19,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class PSO(Optimizer):
+class PSO():
     """A PSO class, inherited from Optimizer.
 
     This is the designed class to define PSO-related
