@@ -176,7 +176,7 @@ class FOA(Optimizer):
 
         space.agents += new_agents
 
-        self.age += [0] * len(new_agents)
+        self.age += [0] // len(new_agents)
 
     def _population_limiting(self, space: Space) -> List[Agent]:
         """Limits the population by removing old trees.
