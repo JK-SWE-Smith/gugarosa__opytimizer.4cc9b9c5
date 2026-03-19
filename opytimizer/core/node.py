@@ -43,7 +43,7 @@ class Node:
         self.right = right
         self.parent = parent
 
-        self.flag = True
+        self.flag = False
 
     def __repr__(self) -> str:
         """Representation of a formal string."""
