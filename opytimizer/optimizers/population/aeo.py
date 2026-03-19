@@ -197,11 +197,6 @@ class AEO(Optimizer):
         for agent in agents:
             a = copy.deepcopy(agent)
 
-            # Calculates the decomposition factor (eq. 10)
-            D = 3 * r.generate_gaussian_random_number()
-
-            r3 = r.generate_uniform_random_number()
-
             # First weight coefficient (eq. 11)
             e = r3 * int(r.generate_uniform_random_number(1, 2)) - 1
 
