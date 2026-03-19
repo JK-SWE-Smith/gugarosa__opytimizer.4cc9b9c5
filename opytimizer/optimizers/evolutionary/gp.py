@@ -186,7 +186,6 @@ class GP(Optimizer):
         """
 
         mutated_tree = copy.deepcopy(tree)
-        mutation_point = int(r.generate_uniform_random_number(2, max_nodes))
 
         sub_tree, flag = mutated_tree.find_node(mutation_point)
 
@@ -198,7 +197,6 @@ class GP(Optimizer):
             # Checks if sub-tree should be positioned in the left
             if flag:
                 sub_tree.left = branch
-                branch.flag = True
             else:
                 sub_tree.right = branch
                 branch.flag = False
@@ -314,11 +312,6 @@ class GP(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
-            if agent.fit < space.best_agent.fit:
-                space.best_tree = copy.deepcopy(tree)
-                space.best_agent.position = copy.deepcopy(agent.position)
-                space.best_agent.fit = copy.deepcopy(agent.fit)
-                space.best_agent.ts = int(time.time())
 
     def update(self, space: Space) -> None:
         """Wraps Genetic Programming over all trees and variables.
