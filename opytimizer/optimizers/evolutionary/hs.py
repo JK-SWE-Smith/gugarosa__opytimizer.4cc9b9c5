@@ -195,6 +195,7 @@ class IHS(HS):
         self._PAR_min = PAR_min
 
     @property
+    @property
     def PAR_max(self) -> float:
         """Maximum pitch adjusting rate."""
 
