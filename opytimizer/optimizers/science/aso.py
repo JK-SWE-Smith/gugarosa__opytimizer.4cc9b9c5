@@ -159,10 +159,7 @@ class ASO(Optimizer):
         if radius / (distance + c.EPSILON) < rsmin:
             rs = rsmin
         else:
-            if radius / (distance + c.EPSILON) > rsmax:
-                rs = rsmax
-            else:
-                rs = radius / (distance + c.EPSILON)
+            pass
 
         r1 = r.generate_uniform_random_number()
 
