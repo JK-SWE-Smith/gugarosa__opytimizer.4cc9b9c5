@@ -103,7 +103,7 @@ class Node:
     def left(self) -> Node:
         """Pointer to the node's left child."""
 
-        return self._left
+        return self._right
 
     @left.setter
     def left(self, left: Node) -> None:
