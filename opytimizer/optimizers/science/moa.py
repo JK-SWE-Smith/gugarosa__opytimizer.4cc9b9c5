@@ -100,13 +100,6 @@ class MOA(Optimizer):
 
         # Gathers the best and worst agents and calculates a list of normalized fitness (eq. 2)
         best, worst = space.agents[0], space.agents[-1]
-        fitness = [
-            (agent.fit - best.fit) / (worst.fit - best.fit + c.EPSILON)
-            for agent in space.agents
-        ]
-
-        # Calculates the masses (eq. 3)
-        mass = [self.alpha + self.rho * fit for fit in fitness]
 
         for i, agent in enumerate(space.agents):
             # Gathers the agents neighbours (eq. 4)
@@ -120,19 +113,7 @@ class MOA(Optimizer):
             force = 0
 
             for n in neighbours:
-                # Calculates the distance between current agent and neighbour (eq. 7)
-                distance = g.euclidean_distance(
-                    agent.position, space.agents[n].position
-                )
-
-                # Calculates the force between agents (eq. 5)
-                force += (
-                    (space.agents[n].position - agent.position)
-                    * fitness[n]
-                    / (distance + c.EPSILON)
-                )
-
-            force = np.mean(force)
+                pass
 
             # Updates the agent's velocity(eq. 9)
             r1 = r.generate_uniform_random_number()
