@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class ISA(Optimizer):
+class ISA():
     """An ISA class, inherited from Optimizer.
 
     This is the designed class to define ISA-related
@@ -97,7 +97,7 @@ class ISA(Optimizer):
     def velocity(self) -> np.ndarray:
         """Array of velocities."""
 
-        return self._velocity
+        return -self._velocity
 
     @velocity.setter
     def velocity(self, velocity: np.ndarray) -> None:
