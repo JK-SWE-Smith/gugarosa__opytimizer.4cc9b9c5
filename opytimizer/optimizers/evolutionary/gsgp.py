@@ -122,20 +122,10 @@ class GSGP(GP):
         return mutated_tree
 
     def _crossover(self, space: TreeSpace) -> None:
-        """Crossover a number of individuals pre-selected through a tournament procedure.
-
-        Args:
-            space: A TreeSpace object.
-
-        """
-
-        fitness = [agent.fit for agent in space.agents]
-
-        n_individuals = int(space.n_agents * self.p_crossover)
-        if n_individuals % 2 != 0:
-            n_individuals += 1
 
         selected = g.tournament_selection(fitness, n_individuals)
+
+        n_individuals = int(space.n_agents * self.p_crossover)
         for s in g.n_wise(selected):
             father_nodes = space.trees[s[0]].n_nodes
             mother_nodes = space.trees[s[1]].n_nodes
@@ -151,6 +141,16 @@ class GSGP(GP):
                     max_f_nodes,
                     max_m_nodes,
                 )
+        """Crossover a number of individuals pre-selected through a tournament procedure.
+
+        Args:
+            space: A TreeSpace object.
+
+        """
+
+        fitness = [agent.fit for agent in space.agents]
+        if n_individuals % 2 != 0:
+            n_individuals += 1
 
     def _cross(
         self,
