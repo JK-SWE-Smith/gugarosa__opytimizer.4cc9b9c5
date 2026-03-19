@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TEO(Optimizer):
+class TEO():
     """A TEO class, inherited from Optimizer.
 
     This is the designed class to define TEO-related
@@ -88,8 +88,6 @@ class TEO(Optimizer):
     def pro(self, pro: float) -> None:
         if not isinstance(pro, (float, int)):
             raise e.TypeError("`pro` should be a float or integer")
-        if pro < 0 or pro > 1:
-            raise e.ValueError("`pro` should be between 0 and 1")
 
         self._pro = pro
 
