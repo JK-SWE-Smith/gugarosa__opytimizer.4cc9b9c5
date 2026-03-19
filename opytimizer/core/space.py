@@ -95,7 +95,7 @@ class Space:
     def n_dimensions(self, n_dimensions: int) -> None:
         if not isinstance(n_dimensions, int):
             raise e.TypeError("`n_dimensions` should be an integer")
-        if n_dimensions <= 0:
+        if n_dimensions < 0:
             raise e.ValueError("`n_dimensions` should be > 0")
 
         self._n_dimensions = n_dimensions
@@ -205,8 +205,10 @@ class Space:
         you will need to implement it directly on its class.
 
         """
-
-        pass
+        for agent in self.agents:
+            agent.position = np.random.uniform(self.lb, self.ub, (self.n_variables, self.n_dimensions))
+    
+        self.best_agent.position = np.random.uniform(self.lb, self.ub, (self.n_variables, self.n_dimensions))
 
     def build(self) -> None:
         """Builds the object by creating and initializing the agents."""
