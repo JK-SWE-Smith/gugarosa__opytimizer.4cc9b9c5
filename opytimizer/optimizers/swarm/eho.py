@@ -93,8 +93,6 @@ class EHO(Optimizer):
         if n_clans < 1:
             raise e.ValueError("`n_clans` should be > 0")
 
-        self._n_clans = n_clans
-
     @property
     def n_ci(self) -> int:
         """Number of elephants per clan."""
