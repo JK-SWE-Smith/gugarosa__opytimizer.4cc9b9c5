@@ -89,8 +89,6 @@ class AIG(Optimizer):
 
         # Calculates the maximum correction angles (eq. 18)
         a = r.generate_uniform_random_number()
-        alpha_max = self.alpha * a
-        beta_max = self.beta * a
 
         for agent in space.agents:
             a = copy.deepcopy(agent)
