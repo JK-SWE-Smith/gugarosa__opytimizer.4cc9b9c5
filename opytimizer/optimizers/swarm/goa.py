@@ -127,9 +127,8 @@ class GOA(Optimizer):
 
         return s
 
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
+    def update(self, space: Space, function: Function, iteration: int,
+        n_iterations: int) -> None:
         """Wraps Grasshopper Optimization Algorithm over all agents and variables.
 
         Args:
@@ -139,28 +138,37 @@ class GOA(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
-
-        # Calculates the comfort coefficient (eq. 2.8)
-        comfort = self.c_max - iteration * ((self.c_max - self.c_min) / n_iterations)
-
-        temp_agents = copy.deepcopy(space.agents)
-
-        for agent in space.agents:
-            total_comfort = np.zeros((agent.n_variables, agent.n_dimensions))
-
-            for temp in temp_agents:
-                distance = g.euclidean_distance(agent.position, temp.position)
-                unit = (temp.position - agent.position) / (distance + c.EPSILON)
-
-                s = self._social_force(2 + np.fmod(distance, 2))
-
-                ub = np.expand_dims(agent.ub, -1)
-                lb = np.expand_dims(agent.lb, -1)
-
-                total_comfort += comfort * ((ub - lb) / 2) * s * unit
-
-            # Updates the agent's position (eq. 2.7)
-            agent.position = comfort * total_comfort + space.best_agent.position
-            agent.clip_by_bound()
-
+        # Calculate the comfort zone parameter c (decreases from c_max to c_min)
+        c = self.c_max - iteration * (self.c_max - self.c_min) / n_iterations
+    
+        # Get the best agent (target)
+        best_agent = space.best_agent
+    
+        # Update each agent
+        for i, agent in enumerate(space.agents):
+            # Calculate social forces from all other agents
+            social_force = np.zeros(agent.n_dimensions)
+        
+            for j, other_agent in enumerate(space.agents):
+                if i != j:
+                    # Calculate Euclidean distance
+                    distance = np.linalg.norm(other_agent.position - agent.position)
+                
+                    # Calculate social force using the social force function
+                    s = self._social_force(np.array([distance]))[0]
+                
+                    # Add to social force (with direction)
+                    # Adding small epsilon to avoid division by zero
+                    social_force += s * (other_agent.position - agent.position) / (distance + 1e-10)
+        
+            # Update position: c * social_force + target_position
+            new_position = c * social_force + best_agent.position
+        
+            # Clip to search space bounds
+            new_position = np.clip(new_position, space.lb, space.ub)
+        
+            # Update agent position
+            agent.position = new_position
+        
+            # Evaluate the fitness
             agent.fit = function(agent.position)
