@@ -110,8 +110,6 @@ class GP(Optimizer):
         if prunning_ratio < 0 or prunning_ratio > 1:
             raise e.ValueError("`prunning_ratio` should be between 0 and 1")
 
-        self._prunning_ratio = prunning_ratio
-
     def _prune_nodes(self, n_nodes: int) -> int:
         """Prunes the amount of possible nodes used for mutation and crossover.
 
