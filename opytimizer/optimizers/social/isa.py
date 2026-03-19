@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class ISA(Optimizer):
+class ISA():
     """An ISA class, inherited from Optimizer.
 
     This is the designed class to define ISA-related
