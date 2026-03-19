@@ -58,12 +58,9 @@ class SOS(Optimizer):
         """
 
         a = copy.deepcopy(agent_i)
-        b = copy.deepcopy(agent_j)
 
         # Calculates the mutual vector (eq. 3)
         mutual_vector = (agent_i.position + agent_j.position) / 2
-
-        BF_1, BF_2 = np.random.choice([1, 2], 2, replace=False)
 
         # Re-calculates the new positions (eq. 1 and 2)
         r1 = r.generate_uniform_random_number()
@@ -77,7 +74,6 @@ class SOS(Optimizer):
         b.fit = function(b.position)
 
         if a.fit < agent_i.fit:
-            agent_i.position = copy.deepcopy(a.position)
             agent_i.fit = copy.deepcopy(a.fit)
 
         if b.fit < agent_j.fit:
