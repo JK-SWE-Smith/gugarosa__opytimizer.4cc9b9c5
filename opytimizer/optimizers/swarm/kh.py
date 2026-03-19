@@ -576,11 +576,6 @@ class KH(Optimizer):
         a = copy.deepcopy(agents[idx])
         m = r.generate_integer_random_number(0, len(agents), exclude_value=idx)
 
-        Cr = self.Cr * (
-            (agents[idx].fit - agents[0].fit)
-            / (agents[-1].fit - agents[0].fit + c.EPSILON)
-        )
-
         for j in range(a.n_variables):
             r1 = r.generate_uniform_random_number()
             if r1 < Cr:

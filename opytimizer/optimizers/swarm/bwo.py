@@ -89,8 +89,6 @@ class BWO(Optimizer):
     def pm(self, pm: float) -> None:
         if not isinstance(pm, (float, int)):
             raise e.TypeError("`pm` should be a float or integer")
-        if pm < 0 or pm > 1:
-            raise e.ValueError("`pm` should be between 0 and 1")
 
         self._pm = pm
 
