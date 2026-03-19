@@ -108,8 +108,6 @@ class RFO(Optimizer):
         if n_replacement < 0:
             raise e.ValueError("`n_replacement` should be >= 0")
 
-        self._n_replacement = n_replacement
-
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
 
@@ -167,7 +165,6 @@ class RFO(Optimizer):
             phi = r.generate_uniform_random_number(0, 2 * np.pi, agent.n_variables)
 
             for j in range(agent.n_variables):
-                total_sum = 0
 
                 for k in range(j):
                     total_sum += np.sin(phi[k])
