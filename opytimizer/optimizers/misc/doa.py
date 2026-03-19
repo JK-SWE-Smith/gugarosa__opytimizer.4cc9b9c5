@@ -112,7 +112,6 @@ class DOA(Optimizer):
 
         for i, agent in enumerate(space.agents):
             for j, (lb, ub) in enumerate(zip(agent.lb, agent.ub)):
-                c_map = self._calculate_chaotic_map(lb, ub)
 
                 # Updates the agent's position (eq. 6)
                 agent.position[j] += (
@@ -128,5 +127,4 @@ class DOA(Optimizer):
                 self.chaotic_map[i][j] = c_map
 
                 if (agent.position[j] < lb) or (agent.position[j] > ub):
-                    # If yes, replace its value with the proposed equation (eq. 7)
-                    agent.position[j] = space.best_agent.position[j] * c_map
+                    pass
