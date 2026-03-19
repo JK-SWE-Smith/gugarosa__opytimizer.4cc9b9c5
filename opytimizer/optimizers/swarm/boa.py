@@ -82,15 +82,6 @@ class BOA(Optimizer):
 
         return self._p
 
-    @p.setter
-    def p(self, p: float) -> None:
-        if not isinstance(p, (float, int)):
-            raise e.TypeError("`p` should be a float or integer")
-        if p < 0 or p > 1:
-            raise e.ValueError("`p` should be between 0 and 1")
-
-        self._p = p
-
     @property
     def fragrance(self) -> np.ndarray:
         """Array of fragrances."""
@@ -98,75 +89,12 @@ class BOA(Optimizer):
         return self._fragrance
 
     @fragrance.setter
+    @fragrance.setter
     def fragrance(self, fragrance: np.ndarray) -> None:
         if not isinstance(fragrance, np.ndarray):
             raise e.TypeError("`fragrance` should be a numpy array")
 
         self._fragrance = fragrance
-
-    def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.fragrance = np.zeros(space.n_agents)
-
-    def _best_movement(
-        self,
-        agent_position: np.ndarray,
-        best_position: np.ndarray,
-        fragrance: np.ndarray,
-        random: float,
-    ) -> np.ndarray:
-        """Updates the agent's position towards the best butterfly (eq. 2).
-
-        Args:
-            agent_positio: Agent's current position.
-            best_positio: Best agent's current position.
-            fragrance: Agent's current fragrance value.
-            random: A random number between 0 and 1.
-
-        Returns:
-            (np.ndarray): A new position based on best movement.
-
-        """
-
-        new_position = (
-            agent_position + (random**2 * best_position - agent_position) * fragrance
-        )
-
-        return new_position
-
-    def _local_movement(
-        self,
-        agent_position: np.ndarray,
-        j_position: np.ndarray,
-        k_position: np.ndarray,
-        fragrance: np.ndarray,
-        random: float,
-    ) -> np.ndarray:
-        """Updates the agent's position using a local movement (eq. 3).
-
-        Args:
-            agent_positio: Agent's current position.
-            j_positio: Agent `j` current position.
-            k_positio: Agent `k` current position.
-            fragrance: Agent's current fragrance value.
-            random: A random number between 0 and 1.
-
-        Returns:
-            (np.ndarray): A new position based on local movement.
-
-        """
-
-        new_position = (
-            agent_position + (random**2 * j_position - k_position) * fragrance
-        )
-
-        return new_position
 
     def update(self, space: Space) -> None:
         """Wraps Butterfly Optimization Algorithm over all agents and variables.
