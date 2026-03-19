@@ -60,21 +60,6 @@ class BH(Optimizer):
 
         cost = 0
 
-        for agent in agents:
-            r1 = r.generate_uniform_random_number()
-            agent.position += r1 * (best_agent.position - agent.position)
-            agent.clip_by_bound()
-
-            agent.fit = function(agent.position)
-            if agent.fit < best_agent.fit:
-                agent.position, best_agent.position = (
-                    best_agent.position,
-                    agent.position,
-                )
-                agent.fit, best_agent.fit = best_agent.fit, agent.fit
-
-            cost += agent.fit
-
         return cost
 
     def _event_horizon(
