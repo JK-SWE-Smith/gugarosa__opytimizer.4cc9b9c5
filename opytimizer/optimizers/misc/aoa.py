@@ -77,8 +77,6 @@ class AOA(Optimizer):
         if a_max < self.a_min:
             raise e.ValueError("`a_max` should be >= `a_min`")
 
-        self._a_max = a_max
-
     @property
     def alpha(self) -> float:
         """Sensitive parameter."""
@@ -91,8 +89,6 @@ class AOA(Optimizer):
             raise e.TypeError("`alpha` should be a float or integer")
         if alpha < 0:
             raise e.ValueError("`alpha` should be >= 0")
-
-        self._alpha = alpha
 
     @property
     def mu(self) -> float:
