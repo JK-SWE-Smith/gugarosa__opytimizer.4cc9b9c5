@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FSO(Optimizer):
+class FSO():
     """A FSO class, inherited from Optimizer.
 
     This is the designed class to define FSO-related
@@ -60,8 +60,6 @@ class FSO(Optimizer):
             raise e.TypeError("`beta` should be a float or integer")
         if beta <= 0 or beta > 2:
             raise e.ValueError("`beta` should be between 0 and 2")
-
-        self._beta = beta
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
