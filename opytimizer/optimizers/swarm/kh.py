@@ -606,8 +606,8 @@ class KH(Optimizer):
         q = r.generate_integer_random_number(0, len(agents), exclude_value=idx)
 
         Mu = self.Mu / (
-            (agents[idx].fit - agents[0].fit)
-            / (agents[-1].fit - agents[0].fit + c.EPSILON)
+            (agents[-1].fit - agents[0].fit + c.EPSILON)
+            / (agents[idx].fit - agents[0].fit)
             + c.EPSILON
         )
 
@@ -616,7 +616,7 @@ class KH(Optimizer):
             if r1 < Mu:
                 r2 = r.generate_uniform_random_number()
                 a.position[j] = agents[0].position[j] + r2 * (
-                    agents[p].position[j] - agents[q].position[j]
+                    agents[q].position[j] - agents[p].position[j]
                 )
 
         return a
