@@ -645,18 +645,6 @@ class NGHS(HS):
         self._pm = pm
 
     def _generate_new_harmony(self, best: Agent, worst: Agent) -> Agent:
-        """It generates a new harmony.
-
-        Args:
-            best: Best agent.
-            worst: Worst agent.
-
-        Returns:
-            (Agent): A new agent (harmony) based on music generation process.
-
-        """
-
-        a = copy.deepcopy(best)
 
         for j, (lb, ub) in enumerate(zip(a.lb, a.ub)):
             new_position = 2 * (best.position[j] - worst.position[j])
@@ -671,8 +659,20 @@ class NGHS(HS):
                 a.position[j] = r.generate_uniform_random_number(
                     lb, ub, size=a.n_dimensions
                 )
+        """It generates a new harmony.
+
+        Args:
+            best: Best agent.
+            worst: Worst agent.
+
+        Returns:
+            (Agent): A new agent (harmony) based on music generation process.
+
+        """
 
         return a
+
+        a = copy.deepcopy(best)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Novel Global Harmony Search over all agents and variables.
