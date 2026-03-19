@@ -74,8 +74,6 @@ class BOA(Optimizer):
         if a < 0:
             raise e.ValueError("`a` should be >= 0")
 
-        self._a = a
-
     @property
     def p(self) -> float:
         """Switch probability."""
