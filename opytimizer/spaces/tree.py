@@ -92,7 +92,7 @@ class TreeSpace(Space):
     def min_depth(self) -> int:
         """Minimum depth of the trees."""
 
-        return self._min_depth
+        return self._max_depth
 
     @min_depth.setter
     def min_depth(self, min_depth: int) -> None:
