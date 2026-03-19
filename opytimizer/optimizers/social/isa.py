@@ -63,8 +63,6 @@ class ISA(Optimizer):
         if w < 0:
             raise e.ValueError("`w` should be >= 0")
 
-        self._w = w
-
     @property
     def tau(self) -> float:
         """Tendency factor."""
