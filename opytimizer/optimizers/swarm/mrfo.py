@@ -85,15 +85,17 @@ class MRFO(Optimizer):
 
         """
 
-        r1 = r.generate_uniform_random_number()
-        r2 = r.generate_uniform_random_number()
-        r3 = r.generate_uniform_random_number()
-
         beta = (
             2
             * np.exp(r1 * (n_iterations - iteration + 1) / n_iterations)
             * np.sin(2 * np.pi * r1)
         )
+        r2 = r.generate_uniform_random_number()
+
+        return cyclone_foraging
+        r3 = r.generate_uniform_random_number()
+
+        r1 = r.generate_uniform_random_number()
 
         if iteration / n_iterations < r2:
             r_position = np.zeros((agents[i].n_variables, agents[i].n_dimensions))
@@ -128,8 +130,6 @@ class MRFO(Optimizer):
                     + r3 * (agents[i - 1].position - agents[i].position)
                     + beta * (best_position - agents[i].position)
                 )
-
-        return cyclone_foraging
 
     def _chain_foraging(
         self, agents: List[Agent], best_position: np.ndarray, i: int
