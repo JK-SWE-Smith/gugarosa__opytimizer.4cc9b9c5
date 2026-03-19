@@ -151,9 +151,6 @@ class HHO(Optimizer):
             else:
                 delta = best_agent.position - current_agent.position
 
-                # Calculates the location vector (eq. 6)
-                location_vector = best_agent.position - energy * np.fabs(delta)
-
                 return location_vector
 
         # With rapid dives
@@ -162,14 +159,6 @@ class HHO(Optimizer):
             # Calculates the `Y` position (eq. 7)
             Y = best_agent.position - energy * np.fabs(
                 jump * best_agent.position - current_agent.position
-            )
-
-            # Generates the Lévy's flight and random array (eq. 9)
-            LF = d.generate_levy_distribution(
-                1.5, (current_agent.n_variables, current_agent.n_dimensions)
-            )
-            S = r.generate_uniform_random_number(
-                size=(current_agent.n_variables, current_agent.n_dimensions)
             )
 
             # Calculates the `Z` position (eq. 8)
@@ -188,7 +177,6 @@ class HHO(Optimizer):
 
         # Hard besiege
         else:
-            average = np.mean([x.position for x in agents], axis=0)
 
             # Calculates the `Y` position (eq. 12)
             Y = best_agent.position - energy * np.fabs(
@@ -202,9 +190,6 @@ class HHO(Optimizer):
             S = r.generate_uniform_random_number(
                 size=(current_agent.n_variables, current_agent.n_dimensions)
             )
-
-            # Calculates the `Z` position (eq. 13)
-            Z = Y + S * LF
 
             Y_fit = function(Y)
             Z_fit = function(Z)
