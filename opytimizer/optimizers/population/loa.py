@@ -646,8 +646,6 @@ class LOA(Optimizer):
 
         """
 
-        cubs = []
-
         for agent in nomads:
             if agent.female:
                 r1 = r.generate_uniform_random_number()
@@ -663,6 +661,8 @@ class LOA(Optimizer):
         nomads += cubs
 
         return nomads
+
+        cubs = []
 
     def _nomad_attack(
         self, nomads: List[Lion], prides: List[List[Lion]]
