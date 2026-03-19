@@ -83,7 +83,7 @@ class Agent:
     def position(self) -> np.ndarray:
         """N-dimensional array of positions."""
 
-        return self._position
+        return self._position.copy()
 
     @position.setter
     def position(self, position: np.ndarray) -> None:
