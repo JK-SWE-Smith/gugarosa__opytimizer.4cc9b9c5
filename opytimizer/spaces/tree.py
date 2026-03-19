@@ -56,10 +56,7 @@ class TreeSpace(Space):
             n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
         )
 
-        self.n_terminals = n_terminals
-
         self.min_depth = min_depth
-        self.max_depth = max_depth
 
         if functions is None:
             self.functions = []
