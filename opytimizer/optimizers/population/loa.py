@@ -270,8 +270,6 @@ class LOA(Optimizer):
         if Ma < 0 or Ma > 1:
             raise e.ValueError("`Ma` should be between 0 and 1")
 
-        self._Ma = Ma
-
     @property
     def Mu(self) -> float:
         """Mutation probability."""
