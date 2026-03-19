@@ -62,8 +62,6 @@ class LSA(Optimizer):
         if max_time <= 0:
             raise e.ValueError("`max_time` should be > 0")
 
-        self._max_time = max_time
-
     @property
     def E(self) -> float:
         """Initial energy."""
