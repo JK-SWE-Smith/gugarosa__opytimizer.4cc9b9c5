@@ -219,9 +219,8 @@ class HHO(Optimizer):
 
         return current_agent.position
 
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
+    def update(self, space: Space, function: Function, iteration: int,
+        n_iterations: int) -> None:
         """Wraps Harris Hawks Optimization over all agents and variables.
 
         Args:
@@ -231,14 +230,28 @@ class HHO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
+        # Calculate initial coefficients (energy and jump strength)
+        energy, jump = self._calculate_initial_coefficients(iteration, n_iterations)
 
+        # Get the best agent in the population
+        best_agent = space.best_agent
+
+        # Iterate through all agents
         for agent in space.agents:
-            E, J = self._calculate_initial_coefficients(iteration, n_iterations)
-            if E >= 1:
-                agent.position = self._exploration_phase(
-                    space.agents, agent, space.best_agent
+            # Determine whether to explore or exploit based on energy
+            if np.fabs(energy) >= 1:
+                # Exploration phase
+                location_vector = self._exploration_phase(
+                    space.agents, agent, best_agent
                 )
             else:
-                agent.position = self._exploitation_phase(
-                    E, J, space.agents, agent, space.best_agent, function
+                # Exploitation phase
+                location_vector = self._exploitation_phase(
+                    energy, jump, space.agents, agent, best_agent, function
                 )
+
+            # Update agent's position
+            agent.position = np.clip(location_vector, agent.lb, agent.ub)
+
+            # Evaluate the fitness
+            agent.fit = function(agent.position)
