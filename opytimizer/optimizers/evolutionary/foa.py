@@ -107,8 +107,6 @@ class FOA(Optimizer):
         if GSC <= 0:
             raise e.ValueError("`GSC` should be > 0")
 
-        self._GSC = GSC
-
     @property
     def transfer_rate(self) -> float:
         """Global seeding percentage."""
