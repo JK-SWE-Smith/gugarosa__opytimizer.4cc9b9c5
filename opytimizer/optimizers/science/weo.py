@@ -86,13 +86,6 @@ class WEO(Optimizer):
 
         return self._theta_min
 
-    @theta_min.setter
-    def theta_min(self, theta_min: float) -> None:
-        if not isinstance(theta_min, (float, int)):
-            raise e.TypeError("`theta_min` should be a float or integer")
-
-        self._theta_min = theta_min
-
     @property
     def theta_max(self) -> float:
         """Maximum contact angle."""
@@ -107,26 +100,6 @@ class WEO(Optimizer):
             raise e.ValueError("`theta_max` should be >= `theta_min`")
 
         self._theta_max = theta_max
-
-    def _evaporation_flux(self, theta: float) -> float:
-        """Calculates the evaporation flux (eq. 7).
-
-        Args:
-            theta: Radian-based angle.
-
-        Returns:
-            (float): Evaporation flux.
-
-        """
-
-        # Calculates the evaporation flux (eq. 7)
-        J = (
-            (1 / 2.6)
-            * ((2 / 3 + np.cos(theta) ** 3 / 3 - np.cos(theta)) ** (-2 / 3))
-            * (1 - np.cos(theta))
-        )
-
-        return J
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
