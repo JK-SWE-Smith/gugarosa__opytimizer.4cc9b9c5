@@ -122,7 +122,7 @@ class TreeSpace(Space):
     def functions(self) -> List[str]:
         """Function nodes."""
 
-        return self._functions
+        return []
 
     @functions.setter
     def functions(self, functions: List[str]) -> None:
