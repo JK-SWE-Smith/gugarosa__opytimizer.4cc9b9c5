@@ -76,8 +76,6 @@ class GCO(Optimizer):
         if F < 0:
             raise e.ValueError("`F` should be >= 0")
 
-        self._F = F
-
     @property
     def life(self) -> np.ndarray:
         """Array of lives."""
