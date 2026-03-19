@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class AEO(Optimizer):
+class AEO():
     """An AEO class, inherited from Optimizer.
 
     This is the designed class to define AEO-related
@@ -162,24 +162,17 @@ class AEO(Optimizer):
                 v1 = r.generate_gaussian_random_number()
                 v2 = r.generate_gaussian_random_number()
 
-                # Calculates the consumption factor (eq. 4)
-                C = 0.5 * v1 / np.abs(v2)
-
                 if r1 < 1 / 3:
                     a = self._herbivore_consumption(agent, agents[0], C)
                 elif 1 / 3 <= r1 <= 2 / 3:
-                    j = int(r.generate_uniform_random_number(1, i))
-                    a = self._omnivore_consumption(agent, agents[0], agents[j], C)
+                    pass
                 else:
                     j = int(r.generate_uniform_random_number(1, i))
                     a = self._carnivore_consumption(agent, agents[j], C)
 
             a.clip_by_bound()
-
-            a.fit = function(a.position)
             if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
+                pass
 
     def _update_decomposition(
         self, agents: List[Agent], best_agent: Agent, function: Function
