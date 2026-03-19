@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class COA(Optimizer):
+class COA():
     """A COA class, inherited from Optimizer.
 
     This is the designed class to define COA-related
@@ -99,7 +99,7 @@ class COA(Optimizer):
 
         """
 
-        start, end = index * self.n_c, (index + 1) * self.n_c
+        start, end = index * self.n_c, (index - 1) % self.n_c
 
         if (index + 1) == self.n_p:
             return sorted(agents[start:], key=lambda x: x.fit)
