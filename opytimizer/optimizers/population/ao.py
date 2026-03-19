@@ -128,9 +128,8 @@ class AO(Optimizer):
 
         self._w = w
 
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
+    def update(self, space: Space, function: Function, iteration: int,
+        n_iterations: int) ->None:
         """Wraps Aquila Optimizer over all agents and variables.
 
         Args:
@@ -140,82 +139,78 @@ class AO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
-
-        average = np.mean([agent.position for agent in space.agents], axis=0)
-
-        for agent in space.agents:
-            a = copy.deepcopy(agent)
-
-            r1 = r.generate_uniform_random_number()
-
-            if iteration <= ((2 / 3) * n_iterations):
-                r2 = r.generate_uniform_random_number()
-
-                if r1 <= 0.5:
-                    # Updates temporary agent's position (eq. 3)
-                    a.position = space.best_agent.position * (
-                        1 - (iteration / n_iterations)
-                    ) + (average - space.best_agent.position * r2)
+        n_agents = len(space.agents)
+        n_variables = space.n_variables
+        lower_bound = space.lower_bound
+        upper_bound = space.upper_bound
+    
+        # Get the best agent
+        best_agent = space.best_agent
+    
+        # Calculate the quality function (Q)
+        Q = self.delta * (1 - iteration / (2 * n_iterations))
+    
+        # Calculate the spiral angle (F)
+        F = self.w * iteration
+    
+        for i in range(n_agents):
+            # Get current agent
+            agent = space.agents[i]
+        
+            # Skip the best agent
+            if i == space.agents.index(best_agent):
+                continue
+        
+            # Generate random values
+            r1 = r.generate_uniform_random_number(0, 1)
+            r2 = r.generate_uniform_random_number(0, 1)
+            r3 = r.generate_uniform_random_number(0, 1)
+            r4 = r.generate_uniform_random_number(0, 1)
+            r5 = r.generate_uniform_random_number(0, 1)
+            r6 = r.generate_uniform_random_number(0, 1)
+        
+            if iteration <= self.n_cycles:
+                # Expansion search (Exploration)
+                # X(t+1) = X_best(t) * (1 - t/T) + X_mean(t) * (t/T)
+                # With modifications using Q and random values
+            
+                # Random selection for different exploration strategies
+                if r1 < 0.5:
+                    # First expansion search method
+                    X_new = best_agent.position * (1 - r2 * iteration / n_iterations) + \
+                            best_agent.position * r2 * r3
                 else:
-                    levy = d.generate_levy_distribution(
-                        size=(agent.n_variables, agent.n_dimensions)
-                    )
-                    idx = r.generate_integer_random_number(high=len(space.agents))
-
-                    D = np.linspace(1, agent.n_variables, agent.n_variables)
-                    D = np.repeat(np.expand_dims(D, -1), agent.n_dimensions, axis=1)
-
-                    # Calculates current cycle value (eq. 10)
-                    cycle = self.n_cycles + self.U * D
-
-                    # Calculates `theta` (eq. 11)
-                    theta = -self.w * D + (3 * np.pi) / 2
-
-                    # Calculates `x` and `y` positioning (eq. 8 and 9)
-                    x = cycle * np.sin(theta)
-                    y = cycle * np.cos(theta)
-
-                    # Updates temporary agent's position (eq. 5)
-                    a.position = (
-                        space.best_agent.position * levy
-                        + space.agents[idx].position
-                        + (y - x) * r2
-                    )
+                    # Second expansion search method
+                    X_new = best_agent.position * Q * r4 - \
+                            r5 * (best_agent.position * self.alpha - agent.position)
             else:
-                r2 = r.generate_uniform_random_number()
-                if r2 <= 0.5:
-                    lb = np.expand_dims(agent.lb, -1)
-                    ub = np.expand_dims(agent.ub, -1)
-
-                    # Updates temporary agent's position (eq. 13)
-                    a.position = (
-                        (space.best_agent.position - average) * self.alpha
-                        - r2
-                        + ((ub - lb) * r2 + lb) * self.delta
-                    )
+                # Narrowing search (Exploitation)
+                # Spiral circular motion or elliptical motion
+            
+                if r1 < 0.5:
+                    # First narrowing search method - Spiral
+                    X_new = best_agent.position * (np.exp(F) * np.cos(2 * np.pi * F)) * \
+                            r6 - r6 * (best_agent.position - agent.position)
                 else:
-                    # Calculates both motions (eq. 16 and 17)
-                    G1 = 2 * r2 - 1
-                    G2 = 2 * (1 - (iteration / n_iterations))
-
-                    # Calculates quality function (eq. 15)
-                    QF = iteration ** (G1 / (1 - n_iterations) ** 2)
-
-                    levy = d.generate_levy_distribution(
-                        size=(agent.n_variables, agent.n_dimensions)
-                    )
-
-                    # Updates temporary agent's position (eq. 14)
-                    a.position = (
-                        QF * space.best_agent.position
-                        - (G1 * a.position * r2)
-                        - G2 * levy
-                        + r2 * G1
-                    )
-
-            a.clip_by_bound()
-
-            a.fit = function(a.position)
-            if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
+                    # Second narrowing search method - Elliptical
+                    X_new = best_agent.position * Q * np.cos(F) + \
+                            self.U * r6 * (best_agent.position - agent.position)
+        
+            # Apply bounds and update agent
+            for j in range(n_variables):
+                # Clip to bounds
+                if X_new[j] < lower_bound[j]:
+                    X_new[j] = lower_bound[j]
+                elif X_new[j] > upper_bound[j]:
+                    X_new[j] = upper_bound[j]
+            
+                # Update agent position
+                agent.position[j] = X_new[j]
+        
+            # Evaluate the agent
+            agent.fit = function(agent.position)
+        
+            # Update best agent if needed
+            if agent.fit < best_agent.fit:
+                best_agent.position = copy.deepcopy(agent.position)
+                best_agent.fit = copy.deepcopy(agent.fit)
