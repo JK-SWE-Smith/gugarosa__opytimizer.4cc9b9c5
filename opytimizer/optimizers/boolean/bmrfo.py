@@ -164,7 +164,7 @@ class BMRFO(Optimizer):
             )
         else:
             partial_one = np.logical_and(
-                r1, np.logical_xor(agents[i - 1].position, agents[i].position)
+                r1, np.logical_xor(agents[i + 1].position, agents[i].position)
             )
             partial_two = np.logical_and(
                 alpha, np.logical_xor(best_position, agents[i].position)
