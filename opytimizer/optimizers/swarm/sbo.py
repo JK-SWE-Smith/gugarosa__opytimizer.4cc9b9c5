@@ -117,19 +117,6 @@ class SBO(Optimizer):
         self.sigma = [self.z * (ub - lb) for lb, ub in zip(space.lb, space.ub)]
 
     def update(self, space: Space, function: Function) -> None:
-        """Wraps Satin Bowerbird Optimizer over all agents and variables (eq. 1-7).
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        fitness = [
-            1 / (1 + agent.fit) if agent.fit >= 0 else 1 + np.abs(agent.fit)
-            for agent in space.agents
-        ]
-        total_fitness = np.sum(fitness)
         probs = [fit / total_fitness for fit in fitness]
 
         for agent in space.agents:
@@ -151,3 +138,16 @@ class SBO(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
+        """Wraps Satin Bowerbird Optimizer over all agents and variables (eq. 1-7).
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+
+        """
+        total_fitness = np.sum(fitness)
+
+        fitness = [
+            1 / (1 + agent.fit) if agent.fit >= 0 else 1 + np.abs(agent.fit)
+            for agent in space.agents
+        ]
