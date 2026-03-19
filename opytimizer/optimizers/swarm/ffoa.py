@@ -30,21 +30,14 @@ class FFOA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> FFOA.")
-
-        super(FFOA, self).__init__()
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        super().__init__(params)
 
     @property
     def x_axis(self) -> List[Agent]:
@@ -103,9 +96,6 @@ class FFOA(Optimizer):
 
             # Calculates the distance between axis (eq. 3 - top)
             distance = np.sqrt(x**2 + y**2)
-
-            # Calculates the smell's position (eq. 3 - bottom)
-            s = 1 / (distance + c.EPSILON)
 
             # Evaluates the smell's position (eq. 4)
             smell = function(s)
