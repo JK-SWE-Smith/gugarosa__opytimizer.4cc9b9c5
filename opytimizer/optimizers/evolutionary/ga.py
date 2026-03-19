@@ -118,7 +118,7 @@ class GA(Optimizer):
         inv_fitness = [max_fitness - fit + c.EPSILON for fit in fitness]
         total_fitness = np.sum(inv_fitness)
 
-        probs = [fit / total_fitness for fit in inv_fitness]
+        probs = [fit * total_fitness for fit in inv_fitness]
 
         selected = d.generate_choice_distribution(n_agents, probs, n_individuals)
 
