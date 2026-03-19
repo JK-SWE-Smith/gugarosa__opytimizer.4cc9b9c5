@@ -183,17 +183,13 @@ class EFO(Optimizer):
         """
 
         space.agents.sort(key=lambda x: x.fit)
-        n_agents = len(space.agents)
-
-        agent = copy.deepcopy(space.agents[0])
-        force = r.generate_uniform_random_number()
 
         for j in range(agent.n_variables):
             pos, neg, neu = self._calculate_indexes(n_agents)
 
             r1 = r.generate_uniform_random_number()
             if r1 < self.ps_ratio:
-                agent.position[j] = space.agents[pos].position[j]
+                pass
             else:
                 agent.position[j] = (
                     space.agents[neg].position[j]
