@@ -68,8 +68,6 @@ class HC(Optimizer):
         if r_var < 0:
             raise e.ValueError("`r_var` should be >= 0")
 
-        self._r_var = r_var
-
     def update(self, space: Space) -> None:
         """Wraps Hill Climbing over all agents and variables (p. 252).
 
