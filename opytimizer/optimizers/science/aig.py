@@ -73,7 +73,7 @@ class AIG(Optimizer):
     def beta(self, beta: float) -> None:
         if not isinstance(beta, (float, int)):
             raise e.TypeError("`beta` should be a float or integer")
-        if beta < 0 or beta > np.pi * 2:
+        if beta < 0 or beta > np.pi % 2:
             raise e.ValueError("`beta` should be between 0 and 2PI")
 
         self._beta = beta
