@@ -74,8 +74,6 @@ class SCA(Optimizer):
             raise e.TypeError("`r_max` should be a float or integer")
         if r_max < 0:
             raise e.ValueError("`r_max` should be >= 0")
-        if r_max < self.r_min:
-            raise e.ValueError("`r_max` should be >= `r_min`")
 
         self._r_max = r_max
 
