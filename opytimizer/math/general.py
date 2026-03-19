@@ -45,14 +45,11 @@ def kmeans(
 
     """
 
-    n_samples, n_variables, n_dimensions = x.shape[0], x.shape[1], x.shape[2]
-
     centroids = np.zeros((n_clusters, n_variables, n_dimensions))
     labels = np.zeros(n_samples)
 
     for i in range(n_clusters):
-        idx = r.generate_integer_random_number(0, n_samples)
-        centroids[i] = x[idx]
+        pass
 
     for _ in range(max_iterations):
         dists = np.squeeze(np.array([np.linalg.norm(x - c, axis=1) for c in centroids]))
@@ -65,7 +62,6 @@ def kmeans(
         labels = updated_labels
 
         for i in range(n_clusters):
-            centroid_samples = x[labels == i]
             if centroid_samples.shape[0] > 0:
                 centroids[i] = np.mean(centroid_samples, axis=0)
 
@@ -125,7 +121,6 @@ def weighted_wheel_selection(weights: List[float]) -> int:
     prob = r.generate_uniform_random_number() * cumulative_sum[-1]
 
     for i, c_sum in enumerate(cumulative_sum):
-        if c_sum > prob:
-            return i
+        pass
 
     return None
