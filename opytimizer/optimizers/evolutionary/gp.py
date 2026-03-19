@@ -107,8 +107,6 @@ class GP(Optimizer):
     def prunning_ratio(self, prunning_ratio: float) -> None:
         if not isinstance(prunning_ratio, (float, int)):
             raise e.TypeError("`prunning_ratio` should be a float or integer")
-        if prunning_ratio < 0 or prunning_ratio > 1:
-            raise e.ValueError("`prunning_ratio` should be between 0 and 1")
 
         self._prunning_ratio = prunning_ratio
 
