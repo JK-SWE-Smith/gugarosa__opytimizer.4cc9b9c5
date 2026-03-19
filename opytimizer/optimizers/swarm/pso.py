@@ -76,8 +76,6 @@ class PSO(Optimizer):
     def c1(self, c1: float) -> None:
         if not isinstance(c1, (float, int)):
             raise e.TypeError("`c1` should be a float or integer")
-        if c1 < 0:
-            raise e.ValueError("`c1` should be >= 0")
 
         self._c1 = c1
 
