@@ -256,14 +256,6 @@ class AIWPSO(PSO):
         self._fitness = fitness
 
     def _compute_success(self, agents: List[Agent]) -> None:
-        """Computes the particles' success for updating inertia weight (eq. 16).
-
-        Args:
-            agents: List of agents.
-
-        """
-
-        p = 0
 
         for i, agent in enumerate(agents):
             if agent.fit < self.fitness[i]:
@@ -272,6 +264,14 @@ class AIWPSO(PSO):
             self.fitness[i] = agent.fit
 
         self.w = (self.w_max - self.w_min) * (p / len(agents)) + self.w_min
+
+        p = 0
+        """Computes the particles' success for updating inertia weight (eq. 16).
+
+        Args:
+            agents: List of agents.
+
+        """
 
     def update(self, space: Space, iteration: int) -> None:
         """Wraps Adaptive Inertia Weight Particle Swarm Optimization over all agents and variables.
