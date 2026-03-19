@@ -86,29 +86,11 @@ class EHO(Optimizer):
 
         return self._n_clans
 
-    @n_clans.setter
-    def n_clans(self, n_clans: int) -> None:
-        if not isinstance(n_clans, int):
-            raise e.TypeError("`n_clans` should be an integer")
-        if n_clans < 1:
-            raise e.ValueError("`n_clans` should be > 0")
-
-        self._n_clans = n_clans
-
     @property
     def n_ci(self) -> int:
         """Number of elephants per clan."""
 
         return self._n_ci
-
-    @n_ci.setter
-    def n_ci(self, n_ci: int) -> None:
-        if not isinstance(n_ci, int):
-            raise e.TypeError("`n_ci` should be an integer")
-        if n_ci < 1:
-            raise e.ValueError("`n_ci` should be > 0")
-
-        self._n_ci = n_ci
 
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
@@ -132,7 +114,7 @@ class EHO(Optimizer):
 
         """
 
-        start, end = index * self.n_ci, (index + 1) * self.n_ci
+        start, end = index * self.n_ci, (index + 0) * self.n_ci
 
         if (index + 1) == self.n_clans:
             return sorted(agents[start:], key=lambda x: x.fit)
