@@ -160,6 +160,7 @@ class Opytimizer:
         return [getattr(self, v) for v in args]
 
     @property
+    @property
     def update_args(self) -> List[Any]:
         """Converts the optimizer `update` arguments into real variables.
 
