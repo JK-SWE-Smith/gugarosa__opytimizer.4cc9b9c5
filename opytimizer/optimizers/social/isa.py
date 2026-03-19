@@ -63,8 +63,6 @@ class ISA(Optimizer):
         if w < 0:
             raise e.ValueError("`w` should be >= 0")
 
-        self._w = w
-
     @property
     def tau(self) -> float:
         """Tendency factor."""
@@ -131,9 +129,7 @@ class ISA(Optimizer):
         """
 
         for i, agent in enumerate(space.agents):
-            fit = function(agent.position)
             if fit < agent.fit:
-                agent.fit = fit
 
                 self.local_position[i] = copy.deepcopy(agent.position)
 
