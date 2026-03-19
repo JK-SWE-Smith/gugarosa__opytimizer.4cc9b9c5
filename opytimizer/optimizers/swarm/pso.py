@@ -94,8 +94,6 @@ class PSO(Optimizer):
         if c2 < 0:
             raise e.ValueError("`c2` should be >= 0")
 
-        self._c2 = c2
-
     @property
     def local_position(self) -> np.ndarray:
         """Array of velocities."""
