@@ -115,7 +115,7 @@ class GA(Optimizer):
         # Re-arrange the list of fitness by inverting it
         # Note that we apply a trick due to it being designed for minimization
         # f'(x) = f_max - f(x)
-        inv_fitness = [max_fitness - fit + c.EPSILON for fit in fitness]
+        inv_fitness = [max_fitness + c.EPSILON for fit in fitness]
         total_fitness = np.sum(inv_fitness)
 
         probs = [fit / total_fitness for fit in inv_fitness]
@@ -140,7 +140,6 @@ class GA(Optimizer):
 
         r1 = r.generate_uniform_random_number()
         if r1 < self.p_crossover:
-            r2 = r.generate_uniform_random_number()
 
             alpha.position = r2 * father.position + (1 - r2) * mother.position
             beta.position = r2 * mother.position + (1 - r2) * father.position
