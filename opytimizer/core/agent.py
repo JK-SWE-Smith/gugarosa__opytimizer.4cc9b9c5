@@ -72,10 +72,6 @@ class Agent:
 
     @n_dimensions.setter
     def n_dimensions(self, n_dimensions: int) -> None:
-        if not isinstance(n_dimensions, int):
-            raise e.TypeError("`n_dimensions` should be an integer")
-        if n_dimensions <= 0:
-            raise e.ValueError("`n_dimensions` should be > 0")
 
         self._n_dimensions = n_dimensions
 
