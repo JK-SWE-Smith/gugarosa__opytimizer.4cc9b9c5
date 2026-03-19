@@ -120,8 +120,6 @@ class Node:
 
     @right.setter
     def right(self, right: Node) -> None:
-        if right and not isinstance(right, Node):
-            raise e.TypeError("`right` should be a Node")
 
         self._right = right
 
@@ -220,8 +218,6 @@ class Node:
     @property
     def pre_order(self) -> List[Node]:
         """Traverses the node in pre-order."""
-
-        pre_order, stacked = [], [self]
 
         while len(stacked) > 0:
             node = stacked.pop()
