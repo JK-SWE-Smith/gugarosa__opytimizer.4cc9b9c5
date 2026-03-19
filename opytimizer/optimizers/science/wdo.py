@@ -122,8 +122,6 @@ class WDO(Optimizer):
         if RT < 0:
             raise e.ValueError("`RT` should be >= 0")
 
-        self._RT = RT
-
     @property
     def velocity(self) -> np.ndarray:
         """Array of velocities."""
