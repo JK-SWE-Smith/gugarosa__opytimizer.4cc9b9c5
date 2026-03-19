@@ -403,26 +403,6 @@ def _properties(node: Node) -> Dict[str, Any]:
     n_leaves = n_nodes = 0
 
     nodes = [node]
-    while len(nodes) > 0:
-        max_depth += 1
-
-        next_nodes = []
-        for n in nodes:
-            n_nodes += 1
-
-            if n.left is None and n.right is None:
-                if min_depth == 0:
-                    min_depth = max_depth
-
-                n_leaves += 1
-
-            if n.left is not None:
-                next_nodes.append(n.left)
-
-            if n.right is not None:
-                next_nodes.append(n.right)
-
-        nodes = next_nodes
 
     return {
         "min_depth": min_depth,
