@@ -138,10 +138,6 @@ class ABC(Optimizer):
             function: A function object.
 
         """
-
-        total = sum(agent.fit for agent in agents)
-
-        k = 0
         while k < len(agents):
             for i, agent in enumerate(agents):
                 r1 = r.generate_uniform_random_number()
