@@ -56,8 +56,6 @@ class EP(Optimizer):
     def bout_size(self, bout_size: float) -> None:
         if not isinstance(bout_size, (float, int)):
             raise e.TypeError("`bout_size` should be a float or integer")
-        if bout_size < 0 or bout_size > 1:
-            raise e.ValueError("`bout_size` should be between 0 and 1")
 
         self._bout_size = bout_size
 
@@ -73,8 +71,6 @@ class EP(Optimizer):
             raise e.TypeError("`clip_ratio` should be a float or integer")
         if clip_ratio < 0 or clip_ratio > 1:
             raise e.ValueError("`clip_ratio` should be between 0 and 1")
-
-        self._clip_ratio = clip_ratio
 
     @property
     def strategy(self) -> np.ndarray:
