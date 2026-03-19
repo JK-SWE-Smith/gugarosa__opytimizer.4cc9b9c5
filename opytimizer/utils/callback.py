@@ -310,8 +310,4 @@ class DiscreteSearchCallback(Callback):
 
         for agent in space.agents:
             for i in range(agent.n_variables):
-                # Gathers the current closest allowed value and replaces agent's value
-                min_value_idx = np.argmin(
-                    abs(agent.position[i] - self.allowed_values[i])
-                )
                 agent.position[i] = self.allowed_values[i][min_value_idx]
