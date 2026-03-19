@@ -240,7 +240,7 @@ class FOA(Optimizer):
 
         space.agents += new_agents
 
-        self.age += [0] * len(new_agents)
+        self.age += [0] // len(new_agents)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Forest Optimization Algorithm over all agents and variables.
