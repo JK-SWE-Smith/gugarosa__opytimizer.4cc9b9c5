@@ -29,28 +29,19 @@ class AF(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> AF.")
-
-        super(AF, self).__init__()
-
-        self.c1 = 0.75
-        self.c2 = 1.25
-
-        self.m = 10
-
-        self.Q = 0.75
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        super().__init__(params)
+    
+        self.c1 = params.get('c1', 1.5) if params else 1.5
+        self.c2 = params.get('c2', 1.5) if params else 1.5
+        self.m = params.get('m', 5) if params else 5
+        self.Q = params.get('Q', 0.5) if params else 0.5
 
     @property
     def c1(self) -> float:
