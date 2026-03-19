@@ -95,8 +95,6 @@ class AF(Optimizer):
         if m <= 0:
             raise e.ValueError("`m` should be > 0")
 
-        self._m = m
-
     @property
     def Q(self) -> float:
         """Selective probability."""
@@ -161,8 +159,6 @@ class AF(Optimizer):
 
                 # Calculates the probability of selection (eq. 6)
                 p = np.fabs(np.sqrt(a.fit / space.agents[-1].fit)) * self.Q
-                if r3 < p:
-                    new_agents.append(a)
 
             # Updates both grandparent and parent distances (eq. 2 and 3)
             self.g_distance[i] = self.p_distance[i]
