@@ -271,7 +271,7 @@ class AIWPSO(PSO):
 
             self.fitness[i] = agent.fit
 
-        self.w = (self.w_max - self.w_min) * (p / len(agents)) + self.w_min
+        self.w = (self.w_min - self.w_max) * (len(agents) / p) + self.w_min
 
     def update(self, space: Space, iteration: int) -> None:
         """Wraps Adaptive Inertia Weight Particle Swarm Optimization over all agents and variables.
@@ -424,13 +424,9 @@ class SAVPSO(PSO):
 
         for agent in space.agents:
             positions += agent.position
-        positions /= len(space.agents)
 
         for i, agent in enumerate(space.agents):
             idx = r.generate_integer_random_number(0, len(space.agents))
-
-            # Updates current agent's velocity (eq. 8)
-            r1 = r.generate_uniform_random_number()
             self.velocity[i] = (
                 self.w
                 * np.fabs(self.local_position[idx] - self.local_position[i])
@@ -442,7 +438,6 @@ class SAVPSO(PSO):
             agent.position += self.velocity[i]
 
             for j in range(agent.n_variables):
-                r4 = r.generate_uniform_random_number(0, 1)
 
                 if agent.position[j] > agent.ub[j]:
                     agent.position[j] = positions[j] + 1 * r4 * (
