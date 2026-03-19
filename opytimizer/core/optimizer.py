@@ -96,8 +96,13 @@ class Optimizer:
         that the additional variable is available as a property.
 
         """
-
-        pass
+        # Check if best_agent is not initialized or doesn't have a valid fit value
+        if space.best_agent is None or not hasattr(space.best_agent, 'fit') or space.best_agent.fit is None:
+            # Initialize best_agent with the first agent's position and a high fitness value
+            # This ensures any valid solution will be better
+            space.best_agent = copy.deepcopy(space.agents[0])
+            space.best_agent.fit = float('inf')
+            space.best_agent.ts = int(time.time())
 
     def evaluate(self, space: Space, function: Function) -> None:
         """Evaluates the search space according to the objective function.
