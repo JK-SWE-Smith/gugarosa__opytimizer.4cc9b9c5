@@ -107,17 +107,17 @@ class SSO(Optimizer):
 
         self._local_position = local_position
 
-    def compile(self, space: Space) -> None:
+    def compile(self, space: Space) ->None:
         """Compiles additional information that is used by this optimizer.
 
         Args:
             space: A Space object containing meta-information.
 
         """
-
-        self.local_position = np.zeros(
-            (space.n_agents, space.n_variables, space.n_dimensions)
-        )
+        n_agents = len(space.agents)
+        n_variables = space.agents[0].n_variables
+    
+        self.local_position = np.zeros((n_agents, n_variables))
 
     def evaluate(self, space: Space, function: Function) -> None:
         """Evaluates the search space according to the objective function.
