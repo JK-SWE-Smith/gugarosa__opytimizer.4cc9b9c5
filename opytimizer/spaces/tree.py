@@ -116,8 +116,6 @@ class TreeSpace(Space):
         if max_depth < self.min_depth:
             raise e.ValueError("`max_depth` should be >= `min_depth`")
 
-        self._max_depth = max_depth
-
     @property
     def functions(self) -> List[str]:
         """Function nodes."""
