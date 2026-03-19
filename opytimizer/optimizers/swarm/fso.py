@@ -30,38 +30,11 @@ class FSO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> FSO.")
-
-        super(FSO, self).__init__()
-
-        self.beta = 0.5
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def beta(self) -> float:
         """Lévy distribution parameter."""
 
         return self._beta
-
-    @beta.setter
-    def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta <= 0 or beta > 2:
-            raise e.ValueError("`beta` should be between 0 and 2")
-
-        self._beta = beta
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
