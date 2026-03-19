@@ -42,7 +42,7 @@ class SearchSpace(Space):
         n_dimensions = 1
 
         super(SearchSpace, self).__init__(
-            n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
+            n_agents, n_variables, n_dimensions, upper_bound, lower_bound, mapping
         )
 
         self.build()
