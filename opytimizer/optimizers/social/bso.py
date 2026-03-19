@@ -107,6 +107,7 @@ class BSO(Optimizer):
         return self._p_single_best
 
     @p_single_best.setter
+    @p_single_best.setter
     def p_single_best(self, p_single_best: float) -> None:
         if not isinstance(p_single_best, (float, int)):
             raise e.TypeError("`p_single_best` should be a float or integer")
