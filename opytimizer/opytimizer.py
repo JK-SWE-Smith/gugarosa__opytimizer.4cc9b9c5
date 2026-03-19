@@ -157,7 +157,7 @@ class Opytimizer:
 
         args = signature(self.optimizer.evaluate).parameters
 
-        return [getattr(self, v) for v in args]
+        return [getattr(self.optimizer, v) for v in args]
 
     @property
     def update_args(self) -> List[Any]:
