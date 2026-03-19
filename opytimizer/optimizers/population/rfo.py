@@ -93,8 +93,6 @@ class RFO(Optimizer):
         if p_replacement < 0 or p_replacement > 1:
             raise e.ValueError("`p_replacement` should be between 0 and 1")
 
-        self._p_replacement = p_replacement
-
     @property
     def n_replacement(self) -> int:
         """Number of foxes to be replaced."""
