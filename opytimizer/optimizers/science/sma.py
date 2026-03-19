@@ -58,8 +58,6 @@ class SMA(Optimizer):
     def z(self, z: float) -> None:
         if not isinstance(z, (float, int)):
             raise e.TypeError("`z` should be a float or integer")
-        if z < 0:
-            raise e.ValueError("`z` should be >= 0")
 
         self._z = z
 
@@ -120,13 +118,6 @@ class SMA(Optimizer):
 
         """
 
-        space.agents.sort(key=lambda x: x.fit)
-
-        self._update_weight(space.agents)
-
-        a = np.arctanh(-((iteration + 1) / (n_iterations + 1)) + 1)
-        b = 1 - (iteration + 1) / (n_iterations + 1)
-
         for i, agent in enumerate(space.agents):
 
             r2 = r.generate_uniform_random_number()
@@ -151,3 +142,10 @@ class SMA(Optimizer):
                     )
                 else:
                     agent.position *= vc
+
+        space.agents.sort(key=lambda x: x.fit)
+        b = 1 - (iteration + 1) / (n_iterations + 1)
+
+        a = np.arctanh(-((iteration + 1) / (n_iterations + 1)) + 1)
+
+        self._update_weight(space.agents)
