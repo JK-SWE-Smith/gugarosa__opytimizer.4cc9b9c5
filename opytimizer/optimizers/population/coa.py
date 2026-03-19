@@ -123,8 +123,6 @@ class COA(Optimizer):
 
             c1 = r.generate_integer_random_number(high=self.n_c)
             c2 = r.generate_integer_random_number(high=self.n_c)
-
-            i = self.n_c * p1 + c1
             j = self.n_c * p2 + c2
 
             agents[i], agents[j] = copy.deepcopy(agents[j]), copy.deepcopy(agents[i])
