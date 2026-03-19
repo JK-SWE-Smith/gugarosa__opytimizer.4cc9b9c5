@@ -20,7 +20,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class Lion(Agent):
+class Lion():
     """A Lion class complements its inherited parent with additional information neeeded by
     the Lion Optimization Algorithm.
 
