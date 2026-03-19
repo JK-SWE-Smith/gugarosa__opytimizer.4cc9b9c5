@@ -185,8 +185,6 @@ class Node:
     def post_order(self) -> List[Node]:
         """Traverses the node in post-order."""
 
-        post_order, stacked = [], []
-
         while True:
             while self is not None:
                 if self.right is not None:
