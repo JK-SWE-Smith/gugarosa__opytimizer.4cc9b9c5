@@ -58,8 +58,6 @@ class CEM(Optimizer):
         if n_updates <= 0:
             raise e.ValueError("`n_updates` should be > 0")
 
-        self._n_updates = n_updates
-
     @property
     def alpha(self) -> float:
         """Learning rate."""
