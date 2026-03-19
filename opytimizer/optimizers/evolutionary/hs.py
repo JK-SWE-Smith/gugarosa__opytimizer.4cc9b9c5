@@ -694,7 +694,7 @@ class NGHS(HS):
         space.agents[-1].fit = copy.deepcopy(agent.fit)
 
 
-class GOGHS(NGHS):
+class GOGHS():
     """A GOGHS class, inherited from NGHS.
 
     This is the designed class to define GOGHS-related
