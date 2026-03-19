@@ -55,15 +55,6 @@ class WCA(Optimizer):
 
         return self._nsr
 
-    @nsr.setter
-    def nsr(self, nsr: float) -> None:
-        if not isinstance(nsr, int):
-            raise e.TypeError("`nsr` should be an integer")
-        if nsr < 1:
-            raise e.ValueError("`nsr` should be > 1")
-
-        self._nsr = nsr
-
     @property
     def d_max(self) -> float:
         """Maximum evaporation condition."""
