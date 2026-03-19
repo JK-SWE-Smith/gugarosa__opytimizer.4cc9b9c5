@@ -61,8 +61,6 @@ class SMA(Optimizer):
         if z < 0:
             raise e.ValueError("`z` should be >= 0")
 
-        self._z = z
-
     @property
     def weight(self) -> np.ndarray:
         """Array of weights."""
