@@ -84,9 +84,10 @@ class TWO(Optimizer):
         self._mu_k = mu_k
 
     @property
-    def delta_t(self) -> float:
+    @property
+    def delta_t(self) ->float:
         """Time displacement."""
-
+        """TODO: Implement this function"""
         return self._delta_t
 
     @delta_t.setter
@@ -123,8 +124,6 @@ class TWO(Optimizer):
     def beta(self, beta: float) -> None:
         if not isinstance(beta, (float, int)):
             raise e.TypeError("`beta` should be a float or integer")
-        if beta <= 0 or beta > 1:
-            raise e.ValueError("`beta` should be greater than 0 and less than 1")
 
         self._beta = beta
 
