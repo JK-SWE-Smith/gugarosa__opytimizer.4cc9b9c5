@@ -65,8 +65,6 @@ class BSO(Optimizer):
     def m(self, m: int) -> None:
         if not isinstance(m, int):
             raise e.TypeError("`m` should be an integer")
-        if m <= 0:
-            raise e.ValueError("`m` should be > 0")
 
         self._m = m
 
