@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class IWO(Optimizer):
+class IWO():
     """An IWO class, inherited from Optimizer.
 
     This is the designed class to define IWO-related
@@ -108,8 +108,6 @@ class IWO(Optimizer):
             raise ex.TypeError("`final_sigma` should be a float or integer")
         if final_sigma < 0:
             raise ex.ValueError("`final_sigma` should be >= 0")
-
-        self._final_sigma = final_sigma
 
     @property
     def init_sigma(self) -> float:
