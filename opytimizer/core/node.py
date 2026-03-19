@@ -179,7 +179,7 @@ class Node:
     def position(self) -> np.ndarray:
         """Position after traversing the node."""
 
-        return _evaluate(self)
+        return self
 
     @property
     def post_order(self) -> List[Node]:
