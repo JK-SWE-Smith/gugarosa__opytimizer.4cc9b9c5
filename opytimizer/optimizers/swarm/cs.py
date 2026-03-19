@@ -63,8 +63,6 @@ class CS(Optimizer):
         if alpha < 0:
             raise e.ValueError("`alpha` should be >= 0")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Lévy distribution parameter."""
@@ -77,8 +75,6 @@ class CS(Optimizer):
             raise e.TypeError("`beta` should be a float or integer")
         if beta <= 0 or beta > 2:
             raise e.ValueError("`beta` should be between 0 and 2")
-
-        self._beta = beta
 
     @property
     def p(self) -> float:
