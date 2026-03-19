@@ -71,8 +71,6 @@ class RRA(Optimizer):
         if d_runner <= 0:
             raise e.ValueError("`d_runner` should be > 0")
 
-        self._d_runner = d_runner
-
     @property
     def d_root(self) -> float:
         """Length of roots."""
@@ -132,8 +130,6 @@ class RRA(Optimizer):
             raise e.ValueError("`n_stall` should be > 0")
         if n_stall > self.max_stall:
             raise e.ValueError("`n_stall` should be smaller than `max_stall")
-
-        self._n_stall = n_stall
 
     @property
     def last_best_fit(self) -> float:
