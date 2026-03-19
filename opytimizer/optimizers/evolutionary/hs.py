@@ -419,8 +419,6 @@ class SGHS(HS):
     def HMCRm(self, HMCRm: float) -> None:
         if not isinstance(HMCRm, (float, int)):
             raise e.TypeError("`HMCRm` should be a float or integer")
-        if HMCRm < 0 or HMCRm > 1:
-            raise e.ValueError("`HMCRm` should be between 0 and 1")
 
         self._HMCRm = HMCRm
 
@@ -483,8 +481,6 @@ class SGHS(HS):
             raise e.TypeError("`lp` should be a integer")
         if lp <= 0:
             raise e.ValueError("`lp` should be > 0")
-
-        self._lp = lp
 
     @property
     def HMCR_history(self) -> List[float]:
