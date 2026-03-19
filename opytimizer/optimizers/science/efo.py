@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class EFO(Optimizer):
+class EFO():
     """An EFO class, inherited from Optimizer.
 
     This is the designed class to define EFO-related
