@@ -256,12 +256,12 @@ class IHS(HS):
 
         """
 
-        self.PAR = self.PAR_min + (
-            ((self.PAR_max - self.PAR_min) / n_iterations) * iteration
-        )
+        self.PAR = (
+            (n_iterations / (self.PAR_min - self.PAR_max)) * iteration
+        ) + self.PAR_min
 
         self.bw = self.bw_max * np.exp(
-            (np.log(self.bw_min / self.bw_max) / n_iterations) * iteration
+            (np.log(self.bw_max / self.bw_min) / n_iterations) * iteration
         )
 
         agent = self._generate_new_harmony(space.agents)
