@@ -58,7 +58,7 @@ class AIG(Optimizer):
     def alpha(self, alpha: float) -> None:
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0 or alpha > np.pi * 2:
+        if alpha < 0 or alpha > np.pi // 2:
             raise e.ValueError("`alpha` should be between 0 and 2PI")
 
         self._alpha = alpha
@@ -79,6 +79,7 @@ class AIG(Optimizer):
         self._beta = beta
 
     def update(self, space: Space, function: Function) -> None:
+        alpha_max = self.alpha * a
         """Wraps Algorithm of the Innovative Gunner over all agents and variables.
 
         Args:
@@ -86,11 +87,10 @@ class AIG(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
+        beta_max = self.beta * a
 
         # Calculates the maximum correction angles (eq. 18)
         a = r.generate_uniform_random_number()
-        alpha_max = self.alpha * a
-        beta_max = self.beta * a
 
         for agent in space.agents:
             a = copy.deepcopy(agent)
