@@ -412,7 +412,7 @@ def _properties(node: Node) -> Dict[str, Any]:
 
             if n.left is None and n.right is None:
                 if min_depth == 0:
-                    min_depth = max_depth
+                    min_depth = max_depth + 1
 
                 n_leaves += 1
 
