@@ -26,52 +26,55 @@ class EPO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__()
 
-        logger.info("Overriding class: Optimizer -> EPO.")
+        # Exploration control parameter (default: 2.0)
+        self.f = params.get('f', 2.0) if params else 2.0
 
-        super(EPO, self).__init__()
+        # Exploitation control parameter (default: 1.5)
+        self.l = params.get('l', 1.5) if params else 1.5
 
-        self.f = 2.0
-        self.l = 1.5
+        self._validate_parameters()
 
-        self.build(params)
-
-        logger.info("Class overrided.")
+    def _validate_parameters(self) -> None:
+        """Validates input parameters."""
+        if self.f < 0:
+            raise e.ValueError("'f' must be >= 0")
+        if self.l < 0:
+            raise e.ValueError("'l' must be >= 0")
 
     @property
-    def f(self) -> float:
+    def f(self) ->float:
         """Exploration control parameter."""
-
         return self._f
 
     @f.setter
-    def f(self, f: float) -> None:
-        if not isinstance(f, (float, int)):
-            raise e.TypeError("`f` should be a float or integer")
-
+    def f(self, f: float) ->None:
+        """Sets the exploration control parameter."""
+        if f < 0:
+            raise e.ValueError("'f' must be >= 0")
         self._f = f
 
     @property
-    def l(self) -> float:
+    def l(self) ->float:
         """Exploitation control parameter."""
-
         return self._l
 
     @l.setter
-    def l(self, l: float) -> None:
-        if not isinstance(l, (float, int)):
-            raise e.TypeError("`l` should be a float or integer")
-
+    def l(self, l: float) ->None:
+        """Sets the exploitation control parameter."""
+        if l < 0:
+            raise e.ValueError("'l' must be >= 0")
         self._l = l
 
-    def update(self, space: Space, iteration: int, n_iterations: int) -> None:
+    def update(self, space: Space, iteration: int, n_iterations: int) ->None:
         """Wraps Emperor Penguin Optimization over all agents and variables.
 
         Args:
@@ -80,33 +83,36 @@ class EPO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
+        # Calculate the temperature parameter
+        T = self.f - (iteration / n_iterations) * self.f
 
-        for agent in space.agents:
-            R = r.generate_uniform_random_number()
-            if R >= 0.5:
-                T = 0
-            else:
-                T = 1
+        # Get the best agent (emperor penguin)
+        best_agent = space.best_agent
 
-            # Calculates the temperature profile (eq. 7)
-            T_p = T - n_iterations / (iteration - n_iterations)
+        # Get the number of agents and variables
+        n_agents = len(space.agents)
+        n_variables = space.n_variables
 
-            # Calculates the polygon grid accuracy (eq. 10)
-            P_grid = np.fabs(space.best_agent.position - agent.position)
+        # Update each agent
+        for i, agent in enumerate(space.agents):
+            # Skip the best agent
+            if agent == best_agent:
+                continue
 
-            r1 = r.generate_uniform_random_number()
-            C = r.generate_uniform_random_number(size=(agent.n_variables, 1))
+            for j in range(n_variables):
+                # Generate random values
+                R1 = r.generate_uniform_random_number()
+                R2 = r.generate_uniform_random_number()
 
-            # Calculates the avoidance coefficient (eq. 9)
-            A = 2 * (T_p + P_grid) * r1 - T_p
+                # Calculate the new position
+                # Emperor penguin position + random movement towards emperor
+                new_position = best_agent.position[j] + R1 * (best_agent.position[j] - agent.position[j]) * T
 
-            # Calculates the social forces of emperor penguin (eq. 12)
-            S = (
-                np.fabs(self.f * np.exp(-iteration / self.l) - np.exp(-iteration))
-            ) ** 2
+                # Apply boundary constraints
+                new_position = np.clip(new_position, space.agents[0].position[j], space.agents[0].position[j])
 
-            # Calculates the distance between current agent and emperor penguin (eq. 8)
-            D_ep = np.fabs(S * space.best_agent.position - C * agent.position)
+                # Update agent position
+                agent.position[j] = new_position
 
-            # Updates current agent's position (eq. 13)
-            agent.position = space.best_agent.position - A * D_ep
+            # Update agent fitness
+            agent.fit = space.evaluate_agent(agent)
