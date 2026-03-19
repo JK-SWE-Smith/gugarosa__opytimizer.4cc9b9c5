@@ -74,8 +74,6 @@ class ASO(Optimizer):
         if beta < 0 or beta > 1:
             raise e.ValueError("`beta` should be between 0 and 1")
 
-        self._beta = beta
-
     @property
     def velocity(self) -> np.ndarray:
         """Array of velocities."""
