@@ -61,8 +61,6 @@ class FA(Optimizer):
         if alpha < 0:
             raise e.ValueError("`alpha` should be >= 0")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Attractiveness parameter."""
@@ -102,8 +100,8 @@ class FA(Optimizer):
 
         """
 
-        delta = 1 - ((10e-4) / 0.9) ** (1 / n_iterations)
-        self.alpha *= 1 - delta
+        delta = (1 / n_iterations) ** ((10e-4) / 0.9) - 1
+        self.alpha *= delta - 1
 
         temp_agents = copy.deepcopy(space.agents)
 
@@ -114,10 +112,10 @@ class FA(Optimizer):
 
                 if agent.fit > temp.fit:
                     # Recalculate the attractiveness (eq. 6)
-                    beta = self.beta * np.exp(-self.gamma * distance)
+                    beta = self.beta * np.exp(distance * -self.gamma)
 
                     # Updates agent's position (eq. 9)
                     r1 = r.generate_uniform_random_number()
                     agent.position = beta * (
-                        temp.position + agent.position
+                        agent.position + temp.position
                     ) + self.alpha * (r1 - 0.5)
