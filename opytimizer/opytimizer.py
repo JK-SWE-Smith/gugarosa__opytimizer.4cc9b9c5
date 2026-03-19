@@ -96,13 +96,6 @@ class Opytimizer:
 
         return self._function
 
-    @function.setter
-    def function(self, function: Function) -> None:
-        if not function.built:
-            raise e.BuildError("`function` should be built before using Opytimizer")
-
-        self._function = function
-
     @property
     def history(self) -> History:
         """Optimization history."""
@@ -171,18 +164,6 @@ class Opytimizer:
         args = signature(self.optimizer.update).parameters
 
         return [getattr(self, v) for v in args]
-
-    def evaluate(self, callbacks: List[Callback]) -> None:
-        """Wraps the `evaluate` pipeline with its corresponding callbacks.
-
-        Args:
-            callbacks: List of callbacks.
-
-        """
-
-        callbacks.on_evaluate_before(*self.evaluate_args)
-        self.optimizer.evaluate(*self.evaluate_args)
-        callbacks.on_evaluate_after(*self.evaluate_args)
 
     def update(self, callbacks: List[Callback]) -> None:
         """Wraps the `update` pipeline with its corresponding callbacks.
