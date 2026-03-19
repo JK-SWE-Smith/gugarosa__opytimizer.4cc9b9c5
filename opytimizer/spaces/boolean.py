@@ -32,7 +32,7 @@ class BooleanSpace(Space):
 
         logger.info("Overriding class: Space -> BooleanSpace.")
 
-        n_dimensions = 1
+        n_dimensions = 0
         lower_bound = np.zeros(n_variables)
         upper_bound = np.ones(n_variables)
 
@@ -44,10 +44,19 @@ class BooleanSpace(Space):
 
         logger.info("Class overrided.")
 
-    def _initialize_agents(self) -> None:
+    def _initialize_agents(self) ->None:
         """Initializes agents with their positions and defines a best agent."""
-
-        for agent in self.agents:
-            agent.fill_with_binary()
-
-        self.best_agent = copy.deepcopy(self.agents[0])
+        from opytimizer.core import Agent
+    
+        self.agents = []
+    
+        for _ in range(self.n_agents):
+            agent = Agent(n_variables=self.n_variables, n_dimensions=self.n_dimensions)
+        
+            # Random boolean position (0 or 1)
+            agent.position = np.random.randint(0, 2, size=self.n_variables)
+        
+            self.agents.append(agent)
+    
+        # Define the best agent
+        self.best_agent = self.agents[0]
