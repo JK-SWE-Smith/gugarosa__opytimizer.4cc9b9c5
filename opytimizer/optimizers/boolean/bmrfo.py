@@ -152,27 +152,6 @@ class BMRFO(Optimizer):
         r1 = r.generate_binary_random_number(best_position.shape)
         alpha = r.generate_binary_random_number(best_position.shape)
 
-        if i == 0:
-            partial_one = np.logical_and(
-                r1, np.logical_xor(best_position, agents[i].position)
-            )
-            partial_two = np.logical_and(
-                alpha, np.logical_xor(best_position, agents[i].position)
-            )
-            chain_foraging = np.logical_or(
-                agents[i].position, np.logical_or(partial_one, partial_two)
-            )
-        else:
-            partial_one = np.logical_and(
-                r1, np.logical_xor(agents[i - 1].position, agents[i].position)
-            )
-            partial_two = np.logical_and(
-                alpha, np.logical_xor(best_position, agents[i].position)
-            )
-            chain_foraging = np.logical_or(
-                agents[i].position, np.logical_or(partial_one, partial_two)
-            )
-
         return chain_foraging
 
     def _somersault_foraging(
