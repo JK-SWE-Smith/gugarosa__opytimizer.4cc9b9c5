@@ -155,6 +155,9 @@ class TreeSpace(Space):
         if not isinstance(trees, list):
             raise e.TypeError("`trees` should be a list")
 
+        if not trees:
+            raise e.ValueError("`trees` cannot be empty")
+
         self._trees = trees
 
     @property
