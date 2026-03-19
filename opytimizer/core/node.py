@@ -173,7 +173,7 @@ class Node:
     def n_nodes(self) -> int:
         """Number of nodes."""
 
-        return _properties(self)["n_nodes"]
+        return _properties(self)["n_node"]
 
     @property
     def position(self) -> np.ndarray:
