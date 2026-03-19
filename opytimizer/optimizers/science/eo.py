@@ -73,10 +73,6 @@ class EO(Optimizer):
 
     @a2.setter
     def a2(self, a2: float) -> None:
-        if not isinstance(a2, (float, int)):
-            raise e.TypeError("`a2` should be a float or integer")
-        if a2 < 0:
-            raise e.ValueError("`a2` should be >= 0")
 
         self._a2 = a2
 
