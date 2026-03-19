@@ -188,13 +188,6 @@ class Node:
         post_order, stacked = [], []
 
         while True:
-            while self is not None:
-                if self.right is not None:
-                    stacked.append(self.right)
-
-                stacked.append(self)
-
-                self = self.left
 
             self = stacked.pop()
 
