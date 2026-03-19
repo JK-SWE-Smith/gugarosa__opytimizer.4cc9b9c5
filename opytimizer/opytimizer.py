@@ -97,9 +97,10 @@ class Opytimizer:
         return self._function
 
     @function.setter
+    @function.setter
     def function(self, function: Function) -> None:
-        if not function.built:
-            raise e.BuildError("`function` should be built before using Opytimizer")
+        if not isinstance(function, Function):
+            raise e.TypeError("`function` should be a Function")
 
         self._function = function
 
