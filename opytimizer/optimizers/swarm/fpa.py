@@ -78,9 +78,10 @@ class FPA(Optimizer):
         self._eta = eta
 
     @property
-    def p(self) -> float:
+    @property
+    def p(self) ->float:
         """Probability of local pollination."""
-
+        """TODO: Implement this function"""
         return self._p
 
     @p.setter
