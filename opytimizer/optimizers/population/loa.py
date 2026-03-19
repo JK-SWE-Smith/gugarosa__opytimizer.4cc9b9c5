@@ -510,9 +510,6 @@ class LOA(Optimizer):
 
         a1, a2 = copy.deepcopy(agent), copy.deepcopy(agent)
 
-        # Updates first offspring position (eq. 13)
-        a1.position = beta * a1.position + (1 - beta) * males_average
-
         # Updates second offspring position (eq. 14)
         a2.position = (1 - beta) * a2.position + beta * males_average
 
@@ -520,20 +517,13 @@ class LOA(Optimizer):
             r2 = r.generate_uniform_random_number()
             if r2 < self.Mu:
                 a1.position[j] = r.generate_uniform_random_number(a1.lb[j], a1.ub[j])
-
-            r3 = r.generate_uniform_random_number()
             if r3 < self.Mu:
                 a2.position[j] = r.generate_uniform_random_number(a2.lb[j], a2.ub[j])
 
         a1.clip_by_bound()
         a2.clip_by_bound()
-
-        a1.best_position = copy.deepcopy(a1.position)
         a1.female = bool(beta >= 0.5)
         a1.fit = function(a1.position)
-
-        a2.best_position = copy.deepcopy(a2.position)
-        a2.female = bool(beta >= 0.5)
         a2.fit = function(a2.position)
 
         return a1, a2
