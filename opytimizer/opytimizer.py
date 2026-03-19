@@ -72,7 +72,7 @@ class Opytimizer:
 
     @space.setter
     def space(self, space: Space) -> None:
-        if not space.built:
+        if space.built:
             raise e.BuildError("`space` should be built before using Opytimizer")
 
         self._space = space
