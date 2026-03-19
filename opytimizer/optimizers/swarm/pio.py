@@ -93,8 +93,6 @@ class PIO(Optimizer):
         if R < 0:
             raise e.ValueError("`R` should be >= 0")
 
-        self._R = R
-
     @property
     def n_p(self) -> int:
         """Number of pigeons."""
