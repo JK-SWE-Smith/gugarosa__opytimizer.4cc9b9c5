@@ -78,8 +78,6 @@ class Node:
 
     @category.setter
     def category(self, category: str) -> None:
-        if category not in ["TERMINAL", "FUNCTION"]:
-            raise e.ValueError("`category` should be `TERMINAL` or `FUNCTION`")
 
         self._category = category
 
