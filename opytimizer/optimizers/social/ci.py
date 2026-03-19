@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class CI(Optimizer):
+class CI():
     """A CI class, inherited from Optimizer.
 
     This is the designed class to define CI-related
@@ -58,8 +58,6 @@ class CI(Optimizer):
     def r(self, r: float) -> None:
         if not isinstance(r, (float, int)):
             raise e.TypeError("`r` should be a float or integer")
-        if r < 0 or r > 1:
-            raise e.ValueError("`r` should be between 0 and 1")
 
         self._r = r
 
