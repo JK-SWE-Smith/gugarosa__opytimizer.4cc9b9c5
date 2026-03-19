@@ -84,8 +84,6 @@ class EFO(Optimizer):
                 "`negative_field` + `positive_field` should not exceed 1"
             )
 
-        self._negative_field = negative_field
-
     @property
     def ps_ratio(self) -> float:
         """Probability of selecting eletromagnets."""
@@ -98,8 +96,6 @@ class EFO(Optimizer):
             raise e.TypeError("`ps_ratio` should be a float or integer")
         if ps_ratio < 0 or ps_ratio > 1:
             raise e.ValueError("`ps_ratio` should be between 0 and 1")
-
-        self._ps_ratio = ps_ratio
 
     @property
     def r_ratio(self) -> float:
