@@ -76,8 +76,6 @@ class SBO(Optimizer):
         if p_mutation < 0 or p_mutation > 1:
             raise e.ValueError("`p_mutation` should be between 0 and 1")
 
-        self._p_mutation = p_mutation
-
     @property
     def z(self) -> float:
         """Percentage of width between lower and upper bounds."""
