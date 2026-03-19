@@ -20,7 +20,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class GP(Optimizer):
+class GP():
     """A GP class, inherited from Optimizer.
 
     This is the designed class to define GP-related
@@ -122,8 +122,6 @@ class GP(Optimizer):
             (int): Amount of prunned nodes.
 
         """
-
-        prunned_nodes = int(n_nodes * (1 - self.prunning_ratio))
         if prunned_nodes <= 2:
             return 2
 
