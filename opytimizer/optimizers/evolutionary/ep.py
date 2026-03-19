@@ -119,17 +119,25 @@ class EP(Optimizer):
             (Agent): A mutated child.
 
         """
+        # Create a deep copy of the agent to serve as the child
+        child = copy.deepcopy(agent)
 
-        a = copy.deepcopy(agent)
+        # Get the shape of the strategy for this agent
+        n_variables, n_dimensions = self.strategy[index].shape
 
-        r1 = r.generate_gaussian_random_number()
+        # Generate Gaussian noise for mutation
+        noise = r.generate_gaussian_random_number(size=(n_variables, n_dimensions))
 
-        a.position += self.strategy[index] * r1
-        a.clip_by_bound()
+        # Apply mutation: child.position = parent.position + strategy * noise
+        child.position += self.strategy[index] * noise
 
-        a.fit = function(a.position)
+        # Clip the position to stay within bounds
+        child.clip_by_bound()
 
-        return a
+        # Evaluate the fitness of the child
+        child.fit = function(child.position)
+
+        return child
 
     def _update_strategy(
         self, index: int, lower_bound: np.ndarray, upper_bound: np.ndarray
@@ -165,8 +173,6 @@ class EP(Optimizer):
 
         """
 
-        n_agents = len(space.agents)
-
         children = []
         for i, agent in enumerate(space.agents):
             a = self._mutate_parent(agent, i, function)
@@ -177,7 +183,6 @@ class EP(Optimizer):
         space.agents += children
 
         n_individuals = int(n_agents * self.bout_size)
-        wins = np.zeros(len(space.agents))
 
         for i, agent in enumerate(space.agents):
             for _ in range(n_individuals):
