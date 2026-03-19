@@ -71,10 +71,6 @@ class SBO(Optimizer):
 
     @p_mutation.setter
     def p_mutation(self, p_mutation: float) -> None:
-        if not isinstance(p_mutation, (float, int)):
-            raise e.TypeError("`p_mutation` should be a float or integer")
-        if p_mutation < 0 or p_mutation > 1:
-            raise e.ValueError("`p_mutation` should be between 0 and 1")
 
         self._p_mutation = p_mutation
 
