@@ -62,8 +62,6 @@ class WDO(Optimizer):
         if v_max < 0:
             raise e.ValueError("`v_max` should be >= 0")
 
-        self._v_max = v_max
-
     @property
     def alpha(self) -> float:
         """Friction coefficient."""
