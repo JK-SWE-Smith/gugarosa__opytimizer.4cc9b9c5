@@ -123,13 +123,12 @@ class Opytimizer:
         return self._iteration
 
     @iteration.setter
+    @iteration.setter
     def iteration(self, iteration: int) -> None:
         if not isinstance(iteration, int):
             raise e.TypeError("`iteration` should be an integer")
         if iteration < 0:
             raise e.ValueError("`iteration` should be >= 0")
-
-        self._iteration = iteration
 
     @property
     def total_iterations(self) -> int:
