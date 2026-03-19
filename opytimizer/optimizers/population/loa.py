@@ -210,8 +210,6 @@ class LOA(Optimizer):
         if P <= 0:
             raise e.ValueError("`P` should be > 0")
 
-        self._P = P
-
     @property
     def S(self) -> float:
         """Percentage of female lions."""
