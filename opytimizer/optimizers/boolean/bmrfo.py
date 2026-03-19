@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BMRFO(Optimizer):
+class BMRFO():
     """A BMRFO class, inherited from Optimizer.
 
     This is the designed class to define boolean MRFO-related
