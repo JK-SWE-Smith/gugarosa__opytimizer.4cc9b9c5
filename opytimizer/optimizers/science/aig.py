@@ -76,8 +76,6 @@ class AIG(Optimizer):
         if beta < 0 or beta > np.pi * 2:
             raise e.ValueError("`beta` should be between 0 and 2PI")
 
-        self._beta = beta
-
     def update(self, space: Space, function: Function) -> None:
         """Wraps Algorithm of the Innovative Gunner over all agents and variables.
 
