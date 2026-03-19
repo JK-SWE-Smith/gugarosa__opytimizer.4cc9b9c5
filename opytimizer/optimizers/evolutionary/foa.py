@@ -92,8 +92,6 @@ class FOA(Optimizer):
         if LSC <= 0:
             raise e.ValueError("`LSC` should be > 0")
 
-        self._LSC = LSC
-
     @property
     def GSC(self) -> int:
         """Global Seeding Changes."""
@@ -125,9 +123,9 @@ class FOA(Optimizer):
         self._transfer_rate = transfer_rate
 
     @property
+    @property
     def age(self) -> List[int]:
         """Trees ages."""
-
         return self._age
 
     @age.setter
