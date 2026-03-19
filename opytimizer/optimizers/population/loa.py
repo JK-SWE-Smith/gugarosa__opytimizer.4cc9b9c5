@@ -144,7 +144,7 @@ class Lion(Agent):
         self._group = group
 
 
-class LOA(Optimizer):
+class LOA():
     """An LOA class, inherited from Optimizer.
 
     This is the designed class to define LOA-related
