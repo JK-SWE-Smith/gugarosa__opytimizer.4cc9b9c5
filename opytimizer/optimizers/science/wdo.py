@@ -149,7 +149,7 @@ class WDO(Optimizer):
             (space.n_agents, space.n_variables, space.n_dimensions)
         )
 
-    def update(self, space: Space, function: Function) -> None:
+    def update(self, space: Space, function: Function) ->None:
         """Wraps Wind Driven Optimization over all agents and variables.
 
         Args:
@@ -157,26 +157,40 @@ class WDO(Optimizer):
             function: A function object.
 
         """
+        for i in range(space.n_agents):
+            # Get current position and velocity for the agent
+            x = space.agents[i].position
+            v = self.velocity[i]
 
-        for i, agent in enumerate(space.agents):
-            index = r.generate_integer_random_number(0, len(space.agents))
+            # Find the best position in the population
+            best_idx = np.argmin([agent.fit for agent in space.agents])
+            best_pos = space.agents[best_idx].position
 
-            # Updates velocity (eq. 15)
-            self.velocity[i] = (
-                (1 - self.alpha) * self.velocity[i]
-                - self.g * agent.position
-                + (
-                    self.RT
-                    * np.abs(1 / (index + 1) - 1)
-                    * (space.best_agent.position - agent.position)
-                )
-                + (self.c * self.velocity[index] / (index + 1))
+            # Generate random values
+            r1 = r.generate_uniform_random_number()
+            r2 = r.generate_uniform_random_number()
+
+            # Update velocity using WDO formula
+            # v_new = (1 - alpha) * v - g * x + RT * (best_pos - x) + c * r1 * v
+            self.velocity[i] = (1 - self.alpha) * v - self.g * x + self.RT * (best_pos - x) + self.c * r1 * v
+
+            # Clip velocity to v_max
+            self.velocity[i] = np.clip(self.velocity[i], -self.v_max, self.v_max)
+
+            # Update position
+            space.agents[i].position = x + self.velocity[i]
+
+            # Clip position to bounds
+            space.agents[i].position = np.clip(
+                space.agents[i].position,
+                space.agents[i].lb,
+                space.agents[i].ub
             )
 
-            self.velocity = np.clip(self.velocity, -self.v_max, self.v_max)
+            # Evaluate the function
+            space.agents[i].fit = function(space.agents[i].position)
 
-            # Updates agent's position (eq. 16)
-            agent.position += self.velocity[i]
-            agent.clip_by_bound()
-
-            agent.fit = function(agent.position)
+            # Update agent's best position if current is better
+            if space.agents[i].fit < space.agents[i].best_fit:
+                space.agents[i].best_position = space.agents[i].position.copy()
+                space.agents[i].best_fit = space.agents[i].fit
