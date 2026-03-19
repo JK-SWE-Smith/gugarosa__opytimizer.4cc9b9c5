@@ -107,8 +107,6 @@ class GA(Optimizer):
         """
 
         n_individuals = int(n_agents * self.p_selection)
-        if n_individuals % 2 != 0:
-            n_individuals += 1
 
         max_fitness = np.max(fitness)
 
