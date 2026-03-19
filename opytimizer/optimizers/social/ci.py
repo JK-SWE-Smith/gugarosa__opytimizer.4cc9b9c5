@@ -76,8 +76,6 @@ class CI(Optimizer):
         if t <= 0:
             raise e.ValueError("`t` should be > 0")
 
-        self._t = t
-
     @property
     def lower(self) -> np.ndarray:
         """Array of lower bounds."""
