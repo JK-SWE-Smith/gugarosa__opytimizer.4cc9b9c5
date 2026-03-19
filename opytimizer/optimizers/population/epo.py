@@ -91,9 +91,6 @@ class EPO(Optimizer):
             # Calculates the temperature profile (eq. 7)
             T_p = T - n_iterations / (iteration - n_iterations)
 
-            # Calculates the polygon grid accuracy (eq. 10)
-            P_grid = np.fabs(space.best_agent.position - agent.position)
-
             r1 = r.generate_uniform_random_number()
             C = r.generate_uniform_random_number(size=(agent.n_variables, 1))
 
@@ -107,6 +104,3 @@ class EPO(Optimizer):
 
             # Calculates the distance between current agent and emperor penguin (eq. 8)
             D_ep = np.fabs(S * space.best_agent.position - C * agent.position)
-
-            # Updates current agent's position (eq. 13)
-            agent.position = space.best_agent.position - A * D_ep
