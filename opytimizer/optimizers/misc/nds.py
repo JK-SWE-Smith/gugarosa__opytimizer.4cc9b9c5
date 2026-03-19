@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class NDS(Optimizer):
+class NDS():
     """An NDS class, inherited from Optimizer.
 
     This is the designed class to define NDS-related
@@ -77,13 +77,6 @@ class NDS(Optimizer):
         """Array of dominating set."""
 
         return self._set
-
-    @set.setter
-    def set(self, set: np.ndarray) -> None:
-        if not isinstance(set, np.ndarray):
-            raise e.TypeError("`set` should be a numpy array")
-
-        self._set = set
 
     @property
     def status(self) -> np.ndarray:
