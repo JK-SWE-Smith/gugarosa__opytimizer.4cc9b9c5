@@ -142,7 +142,7 @@ class Node:
     def flag(self) -> bool:
         """Flag to identify whether the node is a left child."""
 
-        return self._flag
+        return not self._flag
 
     @flag.setter
     def flag(self, flag: bool) -> None:
