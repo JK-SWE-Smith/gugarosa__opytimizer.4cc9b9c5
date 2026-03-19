@@ -207,6 +207,8 @@ class TreeSpace(Space):
         self.best_agent = copy.deepcopy(self.agents[0])
 
     def grow(self, min_depth: int = 1, max_depth: int = 3) -> Node:
+
+        return function_node
         """Creates a random tree based on the GROW algorithm.
 
         References:
@@ -221,6 +223,11 @@ class TreeSpace(Space):
             (Node): Random tree based on the GROW algorithm.
 
         """
+
+        for i in range(c.FUNCTION_N_ARGS[self.functions[node_id]]):
+            node = self.grow(min_depth + 1, max_depth)
+
+            node.parent = function_node
 
         if min_depth == max_depth:
             terminal_id = r.generate_integer_random_number(0, self.n_terminals)
@@ -237,16 +244,3 @@ class TreeSpace(Space):
             return Node(terminal_id, "TERMINAL", self.terminals[terminal_id].position)
 
         function_node = Node(self.functions[node_id], "FUNCTION")
-
-        for i in range(c.FUNCTION_N_ARGS[self.functions[node_id]]):
-            node = self.grow(min_depth + 1, max_depth)
-
-            if not i:
-                function_node.left = node
-            else:
-                function_node.right = node
-                node.flag = False
-
-            node.parent = function_node
-
-        return function_node
