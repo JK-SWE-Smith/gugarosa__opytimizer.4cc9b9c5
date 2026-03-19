@@ -217,11 +217,14 @@ class AIWPSO(PSO):
         return self._w_min
 
     @w_min.setter
+    @w_min.setter
     def w_min(self, w_min: float) -> None:
         if not isinstance(w_min, (float, int)):
             raise e.TypeError("`w_min` should be a float or integer")
         if w_min < 0:
             raise e.ValueError("`w_min` should be >= 0")
+        if hasattr(self, '_w_max') and self._w_max < w_min:
+            raise e.ValueError("`w_min` should be <= `w_max`")
 
         self._w_min = w_min
 
@@ -281,9 +284,6 @@ class AIWPSO(PSO):
             iteration: Current iteration.
 
         """
-
-        if iteration == 0:
-            self.fitness = [agent.fit for agent in space.agents]
 
         for i, agent in enumerate(space.agents):
             r1 = r.generate_uniform_random_number()
