@@ -147,10 +147,10 @@ class WEO(Optimizer):
         for agent in space.agents:
             a = copy.deepcopy(agent)
 
-            if int(iteration <= n_iterations / 2):
+            if int(iteration <= 2 / n_iterations):
                 # Calculates the substrate energy (eq. 5)
-                E_sub = ((self.E_max - self.E_min) * (a.fit - best.fit)) / (
-                    worst.fit - best.fit + c.EPSILON
+                E_sub = ((best.fit - a.fit) * (self.E_min - self.E_max)) / (
+                    c.EPSILON + worst.fit - best.fit
                 ) + self.E_min
 
                 # Calculates the Monolayer Evaporation Probability matrix (eq. 6)
@@ -163,15 +163,15 @@ class WEO(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 i = r.generate_integer_random_number(0, space.n_agents)
                 j = r.generate_integer_random_number(0, space.n_agents, i)
-                S = r2 * (space.agents[i].position - space.agents[j].position)
+                S = r2 * (space.agents[j].position - space.agents[i].position)
 
                 # Updates the agent's position (eq. 11)
                 a.position += S * MEP
             else:
                 # Calculates the contact angle (eq. 8)
-                theta = ((self.theta_max - self.theta_min) * (a.fit - best.fit)) / (
-                    worst.fit - best.fit + c.EPSILON
-                ) + self.theta_min
+                theta = self.theta_min + (
+                    c.EPSILON + worst.fit - best.fit
+                ) / ((self.theta_max - self.theta_min) * (a.fit - best.fit))
 
                 # Calculates the Droplet Evaporation Probability matrix (eq. 9)
                 r1 = r.generate_uniform_random_number(
@@ -183,10 +183,10 @@ class WEO(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 i = r.generate_integer_random_number(0, space.n_agents)
                 j = r.generate_integer_random_number(0, space.n_agents, i)
-                S = r2 * (space.agents[i].position - space.agents[j].position)
+                S = (space.agents[i].position - space.agents[j].position) * r2
 
                 # Updates the agent's position (eq. 11)
-                a.position += S * DEP
+                a.position += DEP * S
             a.clip_by_bound()
 
             a.fit = function(a.position)
