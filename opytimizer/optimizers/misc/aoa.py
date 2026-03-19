@@ -86,6 +86,7 @@ class AOA(Optimizer):
         return self._alpha
 
     @alpha.setter
+    @alpha.setter
     def alpha(self, alpha: float) -> None:
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
