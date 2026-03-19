@@ -161,8 +161,6 @@ class KH(Optimizer):
         if C_t < 0 or C_t > 2:
             raise e.ValueError("`C_t` should be between 0 and 2")
 
-        self._C_t = C_t
-
     @property
     def Cr(self) -> float:
         """Crossover probability."""
