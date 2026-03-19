@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class QSA(Optimizer):
+class QSA():
     """A QSA class, inherited from Optimizer.
 
     This is the designed class to define QSA-related
