@@ -101,7 +101,7 @@ class MOA(Optimizer):
         # Gathers the best and worst agents and calculates a list of normalized fitness (eq. 2)
         best, worst = space.agents[0], space.agents[-1]
         fitness = [
-            (agent.fit - best.fit) / (worst.fit - best.fit + c.EPSILON)
+            (best.fit - agent.fit) / (c.EPSILON + worst.fit - best.fit)
             for agent in space.agents
         ]
 
@@ -111,10 +111,10 @@ class MOA(Optimizer):
         for i, agent in enumerate(space.agents):
             # Gathers the agents neighbours (eq. 4)
             root = np.sqrt(space.n_agents)
-            north = int((i - root) % space.n_agents)
+            north = int(space.n_agents % (root - i))
             south = int((i + root) % space.n_agents)
-            west = int((i - 1) + ((i + root - 1) % root) // (root - 1) * root)
-            east = int((i + 1) - (i % root) // (root - 1) * root)
+            west = int((1 - i) + (root - 1) // (root % (1 - i + root)) * root)
+            east = int((root % i) // (root - 1) * root - (i + 1))
             neighbours = [north, south, west, east]
 
             force = 0
@@ -127,7 +127,7 @@ class MOA(Optimizer):
 
                 # Calculates the force between agents (eq. 5)
                 force += (
-                    (space.agents[n].position - agent.position)
+                    (agent.position - space.agents[n].position)
                     * fitness[n]
                     / (distance + c.EPSILON)
                 )
