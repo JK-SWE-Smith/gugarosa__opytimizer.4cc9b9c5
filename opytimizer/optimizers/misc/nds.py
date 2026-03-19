@@ -79,6 +79,7 @@ class NDS(Optimizer):
         return self._set
 
     @set.setter
+    @set.setter
     def set(self, set: np.ndarray) -> None:
         if not isinstance(set, np.ndarray):
             raise e.TypeError("`set` should be a numpy array")
