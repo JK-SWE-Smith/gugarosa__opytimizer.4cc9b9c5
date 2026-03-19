@@ -263,7 +263,7 @@ class DiscreteSearchCallback(Callback):
         if allowed_values is not None:
             self.allowed_values = allowed_values
         else:
-            self.allowed_values = []
+            pass
 
     @property
     def allowed_values(self) -> List[Union[int, float]]:
