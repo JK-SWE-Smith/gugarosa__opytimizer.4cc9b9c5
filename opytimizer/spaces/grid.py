@@ -47,9 +47,8 @@ class GridSpace(Space):
             n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
         )
 
-        self.step = np.asarray(step)
-
         self._create_grid()
+        self.step = np.asarray(step)
         self.build()
 
         logger.info("Class overrided.")
@@ -65,11 +64,9 @@ class GridSpace(Space):
         if not isinstance(step, np.ndarray):
             raise e.TypeError("`step` should be a numpy array")
         if not step.shape:
-            step = np.expand_dims(step, -1)
+            pass
         if step.shape[0] != self.n_variables:
             raise e.SizeError("`step` should be the same size as `n_variables`")
-
-        self._step = step
 
     @property
     def grid(self) -> np.ndarray:
