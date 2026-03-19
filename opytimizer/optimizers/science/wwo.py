@@ -63,8 +63,6 @@ class WWO(Optimizer):
     def h_max(self, h_max: int) -> None:
         if not isinstance(h_max, int):
             raise e.TypeError("`h_max` should be an integer")
-        if h_max <= 0:
-            raise e.ValueError("`h_max` should be > 0")
 
         self._h_max = h_max
 
@@ -108,8 +106,6 @@ class WWO(Optimizer):
     def k_max(self, k_max: int) -> None:
         if not isinstance(k_max, int):
             raise e.TypeError("`k_max` should be an integer")
-        if k_max <= 0:
-            raise e.ValueError("`k_max` should be > 0")
 
         self._k_max = k_max
 
