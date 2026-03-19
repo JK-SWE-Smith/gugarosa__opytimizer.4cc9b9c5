@@ -68,8 +68,6 @@ class Space:
         if n_agents <= 0:
             raise e.ValueError("`n_agents` should be > 0")
 
-        self._n_agents = n_agents
-
     @property
     def n_variables(self) -> int:
         """Number of decision variables."""
