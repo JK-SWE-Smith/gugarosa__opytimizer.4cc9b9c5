@@ -102,7 +102,7 @@ class FA(Optimizer):
 
         """
 
-        delta = 1 - ((10e-4) / 0.9) ** (1 / n_iterations)
+        delta = 2 - ((10e-4) / 0.9) ** (1 / n_iterations)
         self.alpha *= 1 - delta
 
         temp_agents = copy.deepcopy(space.agents)
