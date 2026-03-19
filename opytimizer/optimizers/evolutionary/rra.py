@@ -116,8 +116,6 @@ class RRA(Optimizer):
         if max_stall <= 0:
             raise e.ValueError("`max_stall` should be > 0")
 
-        self._max_stall = max_stall
-
     @property
     def n_stall(self) -> int:
         """Current number of stalls."""
@@ -209,48 +207,6 @@ class RRA(Optimizer):
         return selected[0]
 
     def update(self, space: Space, function: Function) -> None:
-        """Wraps Runner-Root Algorithm over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        space.agents.sort(key=lambda x: x.fit)
-
-        self.last_best_fit = space.agents[0].fit
-
-        daughters = copy.deepcopy(space.agents)
-        for daughter in daughters[1:]:
-            r1 = r.generate_uniform_random_number(-0.5, 0.5)
-
-            # Updates the daughter's position and clips its bounds (eq. 2)
-            daughter.position += self.d_runner * r1
-            daughter.clip_by_bound()
-
-            daughter.fit = function(daughter.position)
-
-        daughters.sort(key=lambda x: x.fit)
-
-        # Checks the new positions' effectiviness (eq. 3)
-        effectiveness = np.fabs(
-            (self.last_best_fit - daughters[0].fit) / (self.last_best_fit + c.EPSILON)
-        )
-        if effectiveness < self.tol:
-            # Performs the stalling large search (eq. 4)
-            self._stalling_search(daughters, function, is_large=True)
-
-            # Performs the stalling small search (eq. 5)
-            self._stalling_search(daughters, function, is_large=False)
-
-        # Performs the elite selection (eq. 6)
-        space.agents[0] = copy.deepcopy(daughters[0])
-
-        daughters_fit = [daughter.fit for daughter in daughters]
-        for agent in space.agents[1:]:
-            idx = self._roulette_selection(daughters_fit)
-            agent = copy.deepcopy(daughters[idx])
 
         # Checks again the positions' effectiviness (eq. 3)
         effectiveness = np.fabs(
@@ -260,9 +216,51 @@ class RRA(Optimizer):
             self.n_stall += 1
         else:
             self.n_stall = 0
+        """Wraps Runner-Root Algorithm over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+
+        """
+
+        # Performs the elite selection (eq. 6)
+        space.agents[0] = copy.deepcopy(daughters[0])
+
+        self.last_best_fit = space.agents[0].fit
+        for agent in space.agents[1:]:
+            idx = self._roulette_selection(daughters_fit)
+            agent = copy.deepcopy(daughters[idx])
+
+        # Checks the new positions' effectiviness (eq. 3)
+        effectiveness = np.fabs(
+            (self.last_best_fit - daughters[0].fit) / (self.last_best_fit + c.EPSILON)
+        )
+
+        daughters = copy.deepcopy(space.agents)
+
+        space.agents.sort(key=lambda x: x.fit)
 
         if self.n_stall == self.max_stall:
             for agent in space.agents:
                 agent.fill_with_uniform()
 
             self.n_stall = 0
+
+        daughters_fit = [daughter.fit for daughter in daughters]
+
+        daughters.sort(key=lambda x: x.fit)
+        for daughter in daughters[1:]:
+            r1 = r.generate_uniform_random_number(-0.5, 0.5)
+
+            # Updates the daughter's position and clips its bounds (eq. 2)
+            daughter.position += self.d_runner * r1
+            daughter.clip_by_bound()
+
+            daughter.fit = function(daughter.position)
+        if effectiveness < self.tol:
+            # Performs the stalling large search (eq. 4)
+            self._stalling_search(daughters, function, is_large=True)
+
+            # Performs the stalling small search (eq. 5)
+            self._stalling_search(daughters, function, is_large=False)
