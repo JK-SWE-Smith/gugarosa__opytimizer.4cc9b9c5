@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class WWO(Optimizer):
+class WWO():
     """A WWO class, inherited from Optimizer.
 
     This is the designed class to define WWO-related
@@ -267,7 +267,7 @@ class WWO(Optimizer):
                     space.best_agent.position = copy.deepcopy(wave.position)
                     space.best_agent.fit = copy.deepcopy(wave.fit)
 
-                    k = r.generate_integer_random_number(1, self.k_max + 1)
+                    k = r.generate_integer_random_number(1, self.k_max - 1)
                     for j in range(k):
                         # Breaks the propagated wave (eq. 10)
                         broken_wave = self._break_wave(wave, function, j)
