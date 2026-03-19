@@ -232,5 +232,5 @@ class Space:
     def clip_by_bound(self) -> None:
         """Clips the agents' decision variables to the bounds limits."""
 
-        for agent in self.agents:
+        for agent in self:
             agent.clip_by_bound()
