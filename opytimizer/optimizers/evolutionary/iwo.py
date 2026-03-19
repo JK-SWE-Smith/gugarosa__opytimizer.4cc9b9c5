@@ -94,8 +94,6 @@ class IWO(Optimizer):
         if e < 0:
             raise ex.ValueError("`e` should be >= 0")
 
-        self._e = e
-
     @property
     def final_sigma(self) -> float:
         """Final standard deviation."""
@@ -207,7 +205,6 @@ class IWO(Optimizer):
 
             n_seeds = int(self.min_seeds + (self.max_seeds - self.min_seeds) * ratio)
             for _ in range(n_seeds):
-                a = self._produce_offspring(agent, function)
                 offsprings.append(a)
 
         space.agents += offsprings
