@@ -29,25 +29,6 @@ class BSA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> BSA.")
-
-        super(BSA, self).__init__()
-
-        self.F = 3.0
-        self.mix_rate = 1
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def F(self) -> float:
         """Experience from previous generation."""
@@ -119,67 +100,6 @@ class BSA(Optimizer):
         self.old_agents[i], self.old_agents[j] = copy.deepcopy(
             self.old_agents[j]
         ), copy.deepcopy(self.old_agents[i])
-
-    def _mutate(self, agents: List[Agent]) -> List[Agent]:
-        """Performs the mutation operator.
-
-        Args:
-            agents: List of agents.
-
-        Returns:
-            (List[Agent]): A list holding the trial agents.
-
-        """
-
-        trial_agents = copy.deepcopy(agents)
-
-        r1 = r.generate_uniform_random_number()
-
-        for (trial_agent, agent, old_agent) in zip(
-            trial_agents, agents, self.old_agents
-        ):
-            trial_agent.position = agent.position + self.F * r1 * (
-                old_agent.position - agent.position
-            )
-            trial_agent.clip_by_bound()
-
-        return trial_agents
-
-    def _crossover(self, agents: List[Agent], trial_agents: List[Agent]) -> None:
-        """Performs the crossover operator.
-
-        Args:
-            agents: List of agents.
-            trial_agents: List of trial agents.
-
-        """
-
-        n_agents = len(agents)
-        n_variables = agents[0].n_variables
-
-        cross_map = np.ones((n_agents, n_variables))
-
-        a = r.generate_uniform_random_number()
-        b = r.generate_uniform_random_number()
-
-        if a < b:
-            for i in range(n_agents):
-                r1 = r.generate_uniform_random_number()
-
-                non_crosses = int(self.mix_rate * r1 * n_variables)
-
-                for _ in range(non_crosses):
-                    u = r.generate_integer_random_number(high=n_variables)
-                    cross_map[i][u] = 0
-        else:
-            for i in range(n_agents):
-                j = r.generate_integer_random_number(high=n_variables)
-                cross_map[i][j] = 0
-
-        for i in range(n_agents):
-            for j in range(n_variables):
-                if cross_map[i][j]:
-                    trial_agents[i].position[j] = copy.deepcopy(agents[i].position[j])
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Backtracking Search Optimization Algorithm over all agents and variables.
