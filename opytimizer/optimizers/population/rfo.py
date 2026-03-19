@@ -93,8 +93,6 @@ class RFO(Optimizer):
         if p_replacement < 0 or p_replacement > 1:
             raise e.ValueError("`p_replacement` should be between 0 and 1")
 
-        self._p_replacement = p_replacement
-
     @property
     def n_replacement(self) -> int:
         """Number of foxes to be replaced."""
@@ -129,8 +127,6 @@ class RFO(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        temp = copy.deepcopy(agent)
 
         # Calculates the square root of euclidean distance between agent and best agent (eq. 1)
         distance = np.sqrt(g.euclidean_distance(temp.position, best_agent.position))
