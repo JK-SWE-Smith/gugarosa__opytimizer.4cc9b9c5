@@ -72,8 +72,6 @@ class DE(Optimizer):
     def F(self, F: float) -> None:
         if not isinstance(F, (float, int)):
             raise e.TypeError("`F` should be a float or integer")
-        if F < 0 or F > 2:
-            raise e.ValueError("`F` should be between 0 and 2")
 
         self._F = F
 
