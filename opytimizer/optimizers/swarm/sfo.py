@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SFO(Optimizer):
+class SFO():
     """A SFO class, inherited from Optimizer.
 
     This is the designed class to define SFO-related
@@ -63,8 +63,6 @@ class SFO(Optimizer):
             raise ex.TypeError("`PP` should be a float or integer")
         if PP < 0 or PP > 1:
             raise ex.ValueError("`PP` should be between 0 and 1")
-
-        self._PP = PP
 
     @property
     def A(self) -> int:
