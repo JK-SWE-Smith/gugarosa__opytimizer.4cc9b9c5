@@ -721,40 +721,6 @@ class GOGHS(NGHS):
 
         logger.info("Class overrided.")
 
-    def _generate_opposition_harmony(
-        self, new_agent: Agent, agents: List[Agent]
-    ) -> Agent:
-        """It generates a new opposition-based harmony.
-
-        Args:
-            new_agent: Newly created agent.
-            agents: List of agents.
-
-        Returns:
-            (Agent): A new agent (harmony) based on opposition generation process.
-
-        """
-
-        a = copy.deepcopy(agents[0])
-
-        A = np.zeros((a.n_variables))
-        B = np.zeros((a.n_variables))
-
-        k = r.generate_uniform_random_number()
-
-        for j in range(a.n_variables):
-            A[j], B[j] = c.FLOAT_MAX, -c.FLOAT_MAX
-
-            for agent in agents:
-                if A[j] > agent.position[j]:
-                    A[j] = agent.position[j]
-                elif B[j] < agent.position[j]:
-                    B[j] = agent.position[j]
-
-            a.position[j] = k * (A[j] + B[j]) - new_agent.position[j]
-
-        return a
-
     def update(self, space: Space, function: Function) -> None:
         """Wraps Generalized Opposition Global-Best Harmony Search over all agents and variables.
 
