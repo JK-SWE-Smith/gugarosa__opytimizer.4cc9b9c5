@@ -89,24 +89,13 @@ class MOA(Optimizer):
             raise e.SizeError("`n_agents` should have a perfect square")
 
     def update(self, space: Space) -> None:
-        """Wraps Magnetic Optimization Algorithm over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-
-        """
-
-        space.agents.sort(key=lambda x: x.fit)
-
-        # Gathers the best and worst agents and calculates a list of normalized fitness (eq. 2)
-        best, worst = space.agents[0], space.agents[-1]
         fitness = [
             (agent.fit - best.fit) / (worst.fit - best.fit + c.EPSILON)
             for agent in space.agents
         ]
 
-        # Calculates the masses (eq. 3)
-        mass = [self.alpha + self.rho * fit for fit in fitness]
+        # Gathers the best and worst agents and calculates a list of normalized fitness (eq. 2)
+        best, worst = space.agents[0], space.agents[-1]
 
         for i, agent in enumerate(space.agents):
             # Gathers the agents neighbours (eq. 4)
@@ -141,3 +130,14 @@ class MOA(Optimizer):
             # Updates the agent's position (eq. 10)
             agent.position += velocity
             agent.clip_by_bound()
+
+        # Calculates the masses (eq. 3)
+        mass = [self.alpha + self.rho * fit for fit in fitness]
+
+        space.agents.sort(key=lambda x: x.fit)
+        """Wraps Magnetic Optimization Algorithm over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+
+        """
