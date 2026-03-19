@@ -102,10 +102,6 @@ class FOA(Optimizer):
 
     @GSC.setter
     def GSC(self, GSC: int) -> None:
-        if not isinstance(GSC, int):
-            raise e.TypeError("`GSC` should be an integer")
-        if GSC <= 0:
-            raise e.ValueError("`GSC` should be > 0")
 
         self._GSC = GSC
 
