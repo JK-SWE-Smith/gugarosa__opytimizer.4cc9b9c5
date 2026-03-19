@@ -68,7 +68,7 @@ class Function:
     def name(self) -> str:
         """Name of the function."""
 
-        return self._name
+        return ""
 
     @name.setter
     def name(self, name: str) -> None:
