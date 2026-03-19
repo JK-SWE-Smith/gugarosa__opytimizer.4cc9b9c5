@@ -109,15 +109,6 @@ class KH(Optimizer):
 
         return self._V_f
 
-    @V_f.setter
-    def V_f(self, V_f: float) -> None:
-        if not isinstance(V_f, (float, int)):
-            raise e.TypeError("`V_f` should be a float or integer")
-        if V_f < 0:
-            raise e.ValueError("`V_f` should be >= 0")
-
-        self._V_f = V_f
-
     @property
     def w_f(self) -> float:
         """Inertia weight of the foraging motion."""
@@ -306,37 +297,6 @@ class KH(Optimizer):
 
         return neighbours
 
-    def _local_alpha(
-        self, agent: Agent, worst: Agent, best: Agent, neighbours: List[Agent]
-    ) -> float:
-        """Calculates the local alpha (eq. 4).
-
-        Args:
-            agent: Selected agent.
-            worst: Worst agent.
-            best: Best agent.
-            neighbours: List of neighbours.
-
-        Returns:
-            (float): The local alpha.
-
-        """
-
-        fitness = [
-            (agent.fit - neighbour.fit) / (worst.fit - best.fit + c.EPSILON)
-            for neighbour in neighbours
-        ]
-
-        position = [
-            (neighbour.position - agent.position)
-            / (g.euclidean_distance(neighbour.position, agent.position) + c.EPSILON)
-            for neighbour in neighbours
-        ]
-
-        alpha = np.sum([fit * pos for (fit, pos) in zip(fitness, position)], axis=0)
-
-        return alpha
-
     def _target_alpha(
         self, agent: Agent, worst: Agent, best: Agent, C_best: float
     ) -> float:
@@ -452,66 +412,6 @@ class KH(Optimizer):
         beta = fitness * position
 
         return beta
-
-    def _foraging_motion(
-        self,
-        agents: List[Agent],
-        idx: int,
-        iteration: int,
-        n_iterations: int,
-        food: np.ndarray,
-        foraging: np.ndarray,
-    ) -> np.ndarray:
-        """Performs the foraging induced by the food location (eq. 10).
-
-        Args:
-            agents: List of agents.
-            idx: Selected agent.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-            food: Food location.
-            foraging: Array of foraging motions.
-
-        Returns:
-            (np.ndarray): The krill's foraging motion.
-
-        """
-
-        # Calculates the food coefficient (eq. 14)
-        C_food = 2 * (1 - iteration / n_iterations)
-
-        # Calculates the food attraction (eq. 13)
-        beta_f = self._food_beta(agents[idx], agents[-1], agents[0], food, C_food)
-
-        # Calculates the best attraction (eq. 15)
-        beta_b = self._best_beta(agents[idx], agents[-1], agents[0])
-
-        # Calculates the foraging motion (eq. 10)
-        foraging_motion = self.V_f * (beta_f + beta_b) + self.w_f * foraging
-
-        return foraging_motion
-
-    def _physical_diffusion(
-        self, n_variables: int, n_dimensions: int, iteration: int, n_iterations: int
-    ) -> float:
-        """Performs the physical diffusion of individual krills (eq. 16-17).
-
-        Args:
-            n_variables: Number of decision variables.
-            n_dimensions: Number of dimensions.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        Returns:
-            (float): The physical diffusion.
-
-        """
-
-        # Calculates the physical diffusion (eq. 17)
-        r1 = r.generate_uniform_random_number(-1, 1, size=(n_variables, n_dimensions))
-        physical_diffusion = self.D_max * (1 - iteration / n_iterations) * r1
-
-        return physical_diffusion
 
     def _update_position(
         self,
