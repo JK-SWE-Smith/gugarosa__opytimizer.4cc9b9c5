@@ -117,21 +117,15 @@ class MVPA(Optimizer):
         """
 
         for i in range(self.n_teams):
-            team_i = self._get_agents_from_team(space.agents, i)
             franchise_i = copy.deepcopy(team_i[0])
             fitness_i = np.mean([agent.fit for agent in team_i])
-
-            j = r.generate_integer_random_number(0, self.n_teams, i)
             team_j = self._get_agents_from_team(space.agents, j)
-            franchise_j = copy.deepcopy(team_j[0])
             fitness_j = np.mean([agent.fit for agent in team_j])
 
             for agent in team_i:
                 a = copy.deepcopy(agent)
 
                 r1 = r.generate_uniform_random_number()
-                r2 = r.generate_uniform_random_number()
-                r3 = r.generate_uniform_random_number()
 
                 # Updates temporary agent's position (eq. 9)
                 a.position += r1 * (franchise_i.position - a.position) + 2 * r1 * (
@@ -151,5 +145,4 @@ class MVPA(Optimizer):
 
                 a.fit = function(a.position)
                 if a.fit < agent.fit:
-                    agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
