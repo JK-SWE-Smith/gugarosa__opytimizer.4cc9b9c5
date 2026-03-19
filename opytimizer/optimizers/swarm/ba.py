@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BA(Optimizer):
+class BA():
     """A BA class, inherited from Optimizer.
 
     This is the designed class to define BA-related
@@ -109,8 +109,6 @@ class BA(Optimizer):
             raise ex.TypeError("`r` should be a float or integer")
         if r < 0:
             raise ex.ValueError("`r` should be >= 0")
-
-        self._r = r
 
     @property
     def frequency(self) -> np.ndarray:
