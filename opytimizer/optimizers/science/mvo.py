@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class MVO(Optimizer):
+class MVO():
     """A MVO class, inherited from Optimizer.
 
     This is the designed class to define MVO-related
@@ -92,8 +92,6 @@ class MVO(Optimizer):
             raise e.TypeError("`p` should be a float or integer")
         if p < 0:
             raise e.ValueError("`p` should be >= 0")
-
-        self._p = p
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
