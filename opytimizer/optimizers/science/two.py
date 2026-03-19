@@ -106,10 +106,6 @@ class TWO(Optimizer):
 
     @alpha.setter
     def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0.9 or alpha > 1:
-            raise e.ValueError("`alpha` should be between 0.9 and 1")
 
         self._alpha = alpha
 
@@ -165,8 +161,6 @@ class TWO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
-
-        space.agents.sort(key=lambda x: x.fit)
         best_fit, worst_fit = space.agents[0].fit, space.agents[-1].fit
 
         weights = [
@@ -174,9 +168,12 @@ class TWO(Optimizer):
             for agent in space.agents
         ]
 
-        temp_agents = copy.deepcopy(space.agents)
+        for agent, temp in zip(space.agents, temp_agents):
+            if temp.fit < agent.fit:
+                agent.position = copy.deepcopy(temp.position)
+                agent.fit = copy.deepcopy(temp.fit)
 
-        mu_k = self.mu_k - (self.mu_k - 0.1) * (iteration / n_iterations)
+        self._constraint_handle(temp_agents, space.best_agent, function, iteration + 1)
 
         for i, temp1 in enumerate(temp_agents):
             delta = 0.0
@@ -210,9 +207,8 @@ class TWO(Optimizer):
             # Updates the temporary agent's position (eq. 11)
             temp1.position += delta
 
-        self._constraint_handle(temp_agents, space.best_agent, function, iteration + 1)
+        mu_k = self.mu_k - (self.mu_k - 0.1) * (iteration / n_iterations)
 
-        for agent, temp in zip(space.agents, temp_agents):
-            if temp.fit < agent.fit:
-                agent.position = copy.deepcopy(temp.position)
-                agent.fit = copy.deepcopy(temp.fit)
+        temp_agents = copy.deepcopy(space.agents)
+
+        space.agents.sort(key=lambda x: x.fit)
