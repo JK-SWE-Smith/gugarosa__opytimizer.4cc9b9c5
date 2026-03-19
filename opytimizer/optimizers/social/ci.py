@@ -73,8 +73,6 @@ class CI(Optimizer):
     def t(self, t: int) -> None:
         if not isinstance(t, int):
             raise e.TypeError("`t` should be an integer")
-        if t <= 0:
-            raise e.ValueError("`t` should be > 0")
 
         self._t = t
 
@@ -127,8 +125,6 @@ class CI(Optimizer):
 
         """
 
-        fitness = [agent.fit for agent in space.agents]
-
         for i, agent in enumerate(space.agents):
             s = g.weighted_wheel_selection(fitness)
 
@@ -148,3 +144,5 @@ class CI(Optimizer):
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
+
+        fitness = [agent.fit for agent in space.agents]
