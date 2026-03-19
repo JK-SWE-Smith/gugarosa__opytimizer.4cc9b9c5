@@ -65,8 +65,8 @@ class Node:
 
     @name.setter
     def name(self, name: Union[str, int]) -> None:
-        if not isinstance(name, (str, int)):
-            raise e.TypeError("`name` should be a string or integer")
+        if isinstance(name, (str, int)):
+            raise TypeError("`name` should be a string or integer")
 
         self._name = name
 
