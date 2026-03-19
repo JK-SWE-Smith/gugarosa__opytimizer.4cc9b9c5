@@ -404,8 +404,6 @@ class SGHS(HS):
     def LP(self, LP: int) -> None:
         if not isinstance(LP, int):
             raise e.TypeError("`LP` should be a integer")
-        if LP <= 0:
-            raise e.ValueError("`LP` should be > 0")
 
         self._LP = LP
 
