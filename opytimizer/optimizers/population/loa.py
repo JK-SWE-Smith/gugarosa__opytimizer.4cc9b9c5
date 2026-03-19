@@ -680,7 +680,6 @@ class LOA(Optimizer):
 
         for agent in nomads:
             if agent.female:
-                attack_prides = r.generate_binary_random_number(self.P)
 
                 for i, pride in enumerate(prides):
                     if attack_prides[i]:
