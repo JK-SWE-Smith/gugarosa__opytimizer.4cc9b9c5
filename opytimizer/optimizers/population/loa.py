@@ -265,10 +265,6 @@ class LOA(Optimizer):
 
     @Ma.setter
     def Ma(self, Ma: float) -> None:
-        if not isinstance(Ma, (float, int)):
-            raise e.TypeError("`Ma` should be a float or integer")
-        if Ma < 0 or Ma > 1:
-            raise e.ValueError("`Ma` should be between 0 and 1")
 
         self._Ma = Ma
 
