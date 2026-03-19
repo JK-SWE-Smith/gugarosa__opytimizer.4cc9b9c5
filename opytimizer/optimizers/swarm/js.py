@@ -176,13 +176,6 @@ class JS(Optimizer):
 
         r1 = r.generate_uniform_random_number()
 
-        if agent_i.fit >= agent_j.fit:
-            # Determines its direction (eq. 15 - top)
-            d = agent_j.position - agent_i.position
-        else:
-            # Determines its direction (eq. 15 - bottom)
-            d = agent_i.position - agent_j.position
-
         motion = r1 * d
 
         return motion
