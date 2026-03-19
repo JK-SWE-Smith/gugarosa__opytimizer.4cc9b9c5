@@ -108,13 +108,6 @@ class MVO(Optimizer):
 
         """
 
-        WEP = self.WEP_min + (iteration + 1) * (
-            (self.WEP_max - self.WEP_min) / n_iterations
-        )
-        TDR = 1 - ((iteration + 1) ** (1 / self.p) / n_iterations ** (1 / self.p))
-
-        fitness = [agent.fit for agent in space.agents]
-
         norm = np.linalg.norm(fitness)
         norm_fitness = fitness / norm
 
@@ -127,7 +120,6 @@ class MVO(Optimizer):
 
                 r2 = r.generate_uniform_random_number()
                 if r2 < WEP:
-                    width = r.generate_uniform_random_number(agent.lb[j], agent.ub[j])
 
                     r3 = r.generate_uniform_random_number()
                     if r3 < 0.5:
