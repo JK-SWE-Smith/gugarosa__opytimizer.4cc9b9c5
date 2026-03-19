@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SMA(Optimizer):
+class SMA():
     """A SMA class, inherited from Optimizer.
 
     This is the designed class to define SMA-related
