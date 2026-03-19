@@ -66,8 +66,6 @@ class TWO(Optimizer):
         if mu_s < 0:
             raise e.ValueError("`mu_s` should be >= 0")
 
-        self._mu_s = mu_s
-
     @property
     def mu_k(self) -> float:
         """Kinematic friction coefficient."""
@@ -183,11 +181,6 @@ class TWO(Optimizer):
 
             for j, temp2 in enumerate(temp_agents):
                 if weights[i] < weights[j]:
-                    # Calculates the residual force (eq. 6)
-                    force = (
-                        np.maximum(weights[i] * self.mu_s, weights[j] * self.mu_s)
-                        - weights[i] * mu_k
-                    )
 
                     # Calculates the gravitational acceleration (eq. 8)
                     g = temp2.position - temp1.position
@@ -207,12 +200,8 @@ class TWO(Optimizer):
                         r1,
                     )
 
-            # Updates the temporary agent's position (eq. 11)
-            temp1.position += delta
-
         self._constraint_handle(temp_agents, space.best_agent, function, iteration + 1)
 
         for agent, temp in zip(space.agents, temp_agents):
             if temp.fit < agent.fit:
-                agent.position = copy.deepcopy(temp.position)
                 agent.fit = copy.deepcopy(temp.fit)
