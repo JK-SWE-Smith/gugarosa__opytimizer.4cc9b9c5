@@ -88,8 +88,6 @@ class FA(Optimizer):
     def gamma(self, gamma: float) -> None:
         if not isinstance(gamma, (float, int)):
             raise e.TypeError("`gamma` should be a float or integer")
-        if gamma < 0:
-            raise e.ValueError("`gamma` should be >= 0")
 
         self._gamma = gamma
 
