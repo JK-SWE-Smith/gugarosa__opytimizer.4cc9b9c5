@@ -64,8 +64,6 @@ class GOA(Optimizer):
         if c_min < 0:
             raise e.ValueError("`c_min` should be >= 0")
 
-        self._c_min = c_min
-
     @property
     def c_max(self) -> float:
         """Maximum comfort zone."""
