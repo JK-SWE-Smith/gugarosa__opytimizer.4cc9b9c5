@@ -168,7 +168,7 @@ class Opytimizer:
 
         """
 
-        args = signature(self.optimizer.update).parameters
+        args = signature(self.optimizer.update).parameters.values()
 
         return [getattr(self, v) for v in args]
 
