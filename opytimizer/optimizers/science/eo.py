@@ -209,12 +209,6 @@ class EO(Optimizer):
             r1 = rnd.generate_uniform_random_number()
             r2 = rnd.generate_uniform_random_number()
 
-            # If `r2` is bigger than generation probability (eq. 15)
-            if r2 >= self.GP:
-                GCP = 0.5 * r1
-            else:
-                GCP = 0
-
             # Calculates the initial generation value (eq. 14)
             G_0 = GCP * (C_pool[i].position - lambd * agent.position)
 
