@@ -161,16 +161,11 @@ class ABC(Optimizer):
             function: A function object.
 
         """
-
-        max_trial, max_index = np.max(self.trial), np.argmax(self.trial)
         if max_trial > self.n_trials:
-            self.trial[max_index] = 0
 
             a = copy.deepcopy(agents[max_index])
             a.position += r.generate_uniform_random_number(-1, 1)
             a.clip_by_bound()
-
-            a.fit = function(a.position)
             if a.fit < agents[max_index].fit:
                 agents[max_index] = copy.deepcopy(a)
 
