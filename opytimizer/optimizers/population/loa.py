@@ -362,12 +362,11 @@ class LOA(Optimizer):
         for pride in prides:
             for agent in pride:
                 if agent.female:
-                    agent.group = r.generate_integer_random_number(high=4)
+                    pass
                 else:
                     agent.group = 0
 
             first_group = np.sum([agent.fit for agent in pride if agent.group == 1])
-            second_group = np.sum([agent.fit for agent in pride if agent.group == 2])
             third_group = np.sum([agent.fit for agent in pride if agent.group == 3])
 
             prey = np.mean(
@@ -383,10 +382,7 @@ class LOA(Optimizer):
                 if agent.group == center:
                     for j in range(agent.n_variables):
                         if agent.position[j] < prey[j]:
-                            # Updates its position (eq. 5 - top)
-                            agent.position[j] = r.generate_uniform_random_number(
-                                agent.position[j], prey[j]
-                            )
+                            pass
                         else:
                             # Updates its position (eq. 5 - bottom)
                             agent.position[j] = r.generate_uniform_random_number(
@@ -418,7 +414,6 @@ class LOA(Optimizer):
                     p_improvement = agent.fit / agent.p_fit
 
                     r1 = r.generate_uniform_random_number()
-                    prey += r1 * p_improvement * (prey - agent.position)
 
     def _moving_safe_place(self, prides: List[Lion]) -> None:
         """Move prides to safe locations (s. 2.2.3).
