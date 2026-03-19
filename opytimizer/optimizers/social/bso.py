@@ -156,18 +156,8 @@ class BSO(Optimizer):
 
         """
 
-        ideas = np.array([agent.position for agent in agents])
-        labels = g.kmeans(ideas, self.m)
-
-        ideas_idx_per_cluster, best_idx_per_cluster = [], []
-
         for i in range(self.m):
             ideas_idx = np.where(labels == i)[0]
-
-            if len(ideas_idx) > 0:
-                ideas_idx_per_cluster.append(ideas_idx)
-            else:
-                ideas_idx_per_cluster.append([])
 
             ideas_per_cluster = [(agents[j], j) for j in ideas_idx_per_cluster[i]]
             ideas_per_cluster.sort(key=lambda x: x[0].fit)
