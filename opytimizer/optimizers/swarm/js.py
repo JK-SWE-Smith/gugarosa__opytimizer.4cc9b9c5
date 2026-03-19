@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class JS(Optimizer):
+class JS():
     """A JS class, inherited from Optimizer.
 
     This is the designed class to define JS-related
@@ -52,30 +52,6 @@ class JS(Optimizer):
         """Chaotic map coefficient."""
 
         return self._eta
-
-    @eta.setter
-    def eta(self, eta: float) -> None:
-        if not isinstance(eta, (float, int)):
-            raise e.TypeError("`eta` should be a float or integer")
-        if eta <= 0:
-            raise e.ValueError("`eta` should be > 0")
-
-        self._eta = eta
-
-    @property
-    def beta(self) -> float:
-        """Distribution coeffiecient."""
-
-        return self._beta
-
-    @beta.setter
-    def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta <= 0:
-            raise e.ValueError("`beta` should be > 0")
-
-        self._beta = beta
 
     @property
     def gamma(self) -> float:
