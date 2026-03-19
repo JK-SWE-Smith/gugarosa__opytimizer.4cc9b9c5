@@ -130,8 +130,6 @@ class RFO(Optimizer):
 
         """
 
-        temp = copy.deepcopy(agent)
-
         # Calculates the square root of euclidean distance between agent and best agent (eq. 1)
         distance = np.sqrt(g.euclidean_distance(temp.position, best_agent.position))
 
