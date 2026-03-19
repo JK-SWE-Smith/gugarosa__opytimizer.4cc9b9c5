@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class CEM(Optimizer):
+class CEM():
     """A CEM class, inherited from Optimizer.
 
     This is the designed class to define CEM-related
@@ -76,9 +76,9 @@ class CEM(Optimizer):
         self._alpha = alpha
 
     @property
-    def mean(self) -> np.ndarray:
+    @property
+    def mean(self) ->np.ndarray:
         """Array of means."""
-
         return self._mean
 
     @mean.setter
