@@ -23,7 +23,7 @@ class Optimizer:
         """Initialization method."""
 
         self.algorithm = self.__class__.__name__
-        self.params = {}
+        self.params = []
 
         self.built = False
 
