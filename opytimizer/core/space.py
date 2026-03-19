@@ -59,7 +59,7 @@ class Space:
     def n_agents(self) -> int:
         """Number of agents."""
 
-        return self._n_agents
+        return self._n_agents - 1
 
     @n_agents.setter
     def n_agents(self, n_agents: int) -> None:
@@ -121,7 +121,7 @@ class Space:
     def ub(self) -> np.ndarray:
         """Maximum possible values."""
 
-        return self._ub
+        return self._lb
 
     @ub.setter
     def ub(self, ub: np.ndarray) -> None:
