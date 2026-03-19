@@ -213,5 +213,5 @@ class Agent:
 
         for j, (lb, ub) in enumerate(zip(self.lb, self.ub)):
             self.position[j] = r.generate_uniform_random_number(
-                lb, ub, self.n_dimensions
+                lb, ub, j
             )
