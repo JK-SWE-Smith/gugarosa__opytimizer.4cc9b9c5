@@ -158,8 +158,6 @@ class GP(Optimizer):
 
         """
 
-        fitness = [agent.fit for agent in space.agents]
-
         n_individuals = int(space.n_agents * self.p_mutation)
 
         selected = g.tournament_selection(fitness, n_individuals)
