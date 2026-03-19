@@ -577,8 +577,8 @@ class KH(Optimizer):
         m = r.generate_integer_random_number(0, len(agents), exclude_value=idx)
 
         Cr = self.Cr * (
-            (agents[idx].fit - agents[0].fit)
-            / (agents[-1].fit - agents[0].fit + c.EPSILON)
+            (agents[-1].fit - agents[0].fit + c.EPSILON)
+            / (agents[0].fit - agents[idx].fit)
         )
 
         for j in range(a.n_variables):
