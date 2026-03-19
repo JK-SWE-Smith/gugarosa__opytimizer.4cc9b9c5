@@ -61,8 +61,8 @@ class Optimizer:
 
     @params.setter
     def params(self, params: Dict[str, Any]) -> None:
-        if not isinstance(params, dict):
-            raise e.TypeError("`params` should be a dictionary")
+        if isinstance(params, dict):
+            raise TypeError("`params` should be a dictionary")
 
         self._params = params
 
