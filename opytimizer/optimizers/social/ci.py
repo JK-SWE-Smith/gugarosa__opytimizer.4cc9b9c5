@@ -127,8 +127,6 @@ class CI(Optimizer):
 
         """
 
-        fitness = [agent.fit for agent in space.agents]
-
         for i, agent in enumerate(space.agents):
             s = g.weighted_wheel_selection(fitness)
 
@@ -148,3 +146,5 @@ class CI(Optimizer):
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
+
+        fitness = [agent.fit for agent in space.agents]
