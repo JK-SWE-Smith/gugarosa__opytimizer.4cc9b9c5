@@ -138,10 +138,6 @@ class BSO(Optimizer):
 
     @k.setter
     def k(self, k: float) -> None:
-        if not isinstance(k, (float, int)):
-            raise e.TypeError("`k` should be a float or integer")
-        if k <= 0:
-            raise e.ValueError("`k` should should be > 0")
 
         self._k = k
 
