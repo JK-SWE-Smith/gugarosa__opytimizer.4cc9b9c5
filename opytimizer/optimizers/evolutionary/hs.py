@@ -189,8 +189,6 @@ class IHS(HS):
     def PAR_min(self, PAR_min: float) -> None:
         if not isinstance(PAR_min, (float, int)):
             raise e.TypeError("`PAR_min` should be a float or integer")
-        if PAR_min < 0 or PAR_min > 1:
-            raise e.ValueError("`PAR_min` should be between 0 and 1")
 
         self._PAR_min = PAR_min
 
