@@ -69,8 +69,6 @@ class UMDA(Optimizer):
     def lower_bound(self, lower_bound: float) -> None:
         if not isinstance(lower_bound, (float, int)):
             raise e.TypeError("`lower_bound` should be a float or integer")
-        if lower_bound < 0 or lower_bound > 1:
-            raise e.ValueError("`lower_bound` should be between 0 and 1")
 
         self._lower_bound = lower_bound
 
