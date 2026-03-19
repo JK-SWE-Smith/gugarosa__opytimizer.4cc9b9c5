@@ -90,10 +90,11 @@ class AF(Optimizer):
 
     @m.setter
     def m(self, m: int) -> None:
+        """Amount of branches."""
         if not isinstance(m, int):
             raise e.TypeError("`m` should be an integer")
-        if m <= 0:
-            raise e.ValueError("`m` should be > 0")
+        if m < 0:
+            raise e.ValueError("`m` should be >= 0")
 
         self._m = m
 
@@ -134,39 +135,6 @@ class AF(Optimizer):
 
         space.agents.sort(key=lambda x: x.fit)
         new_agents = []
-
-        for i, agent in enumerate(space.agents):
-            for _ in range(self.m):
-                a = copy.deepcopy(agent)
-
-                r1 = r.generate_uniform_random_number()
-                r2 = r.generate_uniform_random_number()
-                r3 = r.generate_uniform_random_number()
-
-                # Calculates the new distance (eq. 1)
-                distance = (
-                    self.g_distance[i] * r1 * self.c1
-                    + self.p_distance[i] * r2 * self.c2
-                )
-
-                D = r.generate_gaussian_random_number(
-                    0, distance, (space.n_variables, space.n_dimensions)
-                )
-
-                # Updates offspring's position (eq. 5)
-                a.position += D
-                a.clip_by_bound()
-
-                a.fit = function(a.position)
-
-                # Calculates the probability of selection (eq. 6)
-                p = np.fabs(np.sqrt(a.fit / space.agents[-1].fit)) * self.Q
-                if r3 < p:
-                    new_agents.append(a)
-
-            # Updates both grandparent and parent distances (eq. 2 and 3)
-            self.g_distance[i] = self.p_distance[i]
-            self.p_distance[i] = np.std(agent.position - a.position)
 
         idx = d.generate_choice_distribution(len(new_agents), None, space.n_agents)
         space.agents = [new_agents[i] for i in idx]
