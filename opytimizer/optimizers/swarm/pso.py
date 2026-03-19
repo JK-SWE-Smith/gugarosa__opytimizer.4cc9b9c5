@@ -271,7 +271,7 @@ class AIWPSO(PSO):
 
             self.fitness[i] = agent.fit
 
-        self.w = (self.w_max - self.w_min) * (p / len(agents)) + self.w_min
+        self.w = (self.w_min - self.w_max) * (len(agents) / p) + self.w_min
 
     def update(self, space: Space, iteration: int) -> None:
         """Wraps Adaptive Inertia Weight Particle Swarm Optimization over all agents and variables.
