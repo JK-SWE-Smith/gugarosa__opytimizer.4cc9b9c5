@@ -233,12 +233,7 @@ class HHO(Optimizer):
         """
 
         for agent in space.agents:
-            E, J = self._calculate_initial_coefficients(iteration, n_iterations)
             if E >= 1:
-                agent.position = self._exploration_phase(
-                    space.agents, agent, space.best_agent
-                )
+                pass
             else:
-                agent.position = self._exploitation_phase(
-                    E, J, space.agents, agent, space.best_agent, function
-                )
+                pass
