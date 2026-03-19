@@ -83,8 +83,6 @@ class RRA(Optimizer):
     def d_root(self, d_root: float) -> None:
         if not isinstance(d_root, (float, int)):
             raise e.TypeError("`d_root` should be a float or integer")
-        if d_root < 0:
-            raise e.ValueError("`d_root` should be >= 0")
 
         self._d_root = d_root
 
@@ -165,8 +163,6 @@ class RRA(Optimizer):
 
         for _ in range(len(daughters) - 1):
             temp_daughter = copy.deepcopy(daughters[0])
-
-            j = r.generate_integer_random_number(high=temp_daughter.n_variables)
 
             if is_large:
                 # Disturbs a selected temporary daughter's position (eq. 4)
