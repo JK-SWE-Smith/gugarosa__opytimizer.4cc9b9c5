@@ -56,15 +56,6 @@ class EO(Optimizer):
 
         return self._a1
 
-    @a1.setter
-    def a1(self, a1: float) -> None:
-        if not isinstance(a1, (float, int)):
-            raise e.TypeError("`a1` should be a float or integer")
-        if a1 < 0:
-            raise e.ValueError("`a1` should be >= 0")
-
-        self._a1 = a1
-
     @property
     def a2(self) -> float:
         """Exploitation constant."""
