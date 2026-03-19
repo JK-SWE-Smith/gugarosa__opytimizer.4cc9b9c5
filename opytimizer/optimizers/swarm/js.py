@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class JS(Optimizer):
+class JS():
     """A JS class, inherited from Optimizer.
 
     This is the designed class to define JS-related
