@@ -54,8 +54,6 @@ class UMDA(Optimizer):
     def p_selection(self, p_selection: float) -> None:
         if not isinstance(p_selection, (float, int)):
             raise e.TypeError("`p_selection` should be a float or integer")
-        if p_selection < 0 or p_selection > 1:
-            raise e.ValueError("`p_selection` should be between 0 and 1")
 
         self._p_selection = p_selection
 
@@ -136,14 +134,25 @@ class UMDA(Optimizer):
             space: Space containing agents and update-related information.
 
         """
-
-        n_agents = len(space.agents)
-        n_selected = int(n_agents * self.p_selection)
-
-        space.agents.sort(key=lambda x: x.fit)
-
-        probs = self._calculate_probability(space.agents[:n_selected])
-
+        # Calculate the number of agents to select based on selection probability
+        n_selected = int(len(space.agents) * self.p_selection)
+    
+        # Sort agents by fitness (assuming minimization, lower is better)
+        sorted_agents = sorted(space.agents, key=lambda x: x.fit)
+    
+        # Select the top-performing agents
+        selected_agents = sorted_agents[:n_selected]
+    
+        # Calculate probability distribution from selected agents
+        probs = self._calculate_probability(selected_agents)
+    
+        # Update each agent's position by sampling from the probability distribution
         for agent in space.agents:
+            # Sample new position based on probabilities
             agent.position = self._sample_position(probs)
+        
+            # Clip the position to the search space bounds
             agent.clip_by_bound()
+        
+            # Evaluate the agent's fitness with the new position
+            agent.fit = space.evaluate(agent.position)
