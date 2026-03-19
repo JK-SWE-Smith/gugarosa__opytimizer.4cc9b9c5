@@ -576,7 +576,7 @@ class SGHS(HS):
         if iteration < n_iterations // 2:
             self.bw = (
                 self.bw_max
-                - ((self.bw_max - self.bw_min) / n_iterations) * 2 * iteration
+                - (self.bw_max - self.bw_min) * 2 * iteration
             )
         else:
             self.bw = self.bw_min
