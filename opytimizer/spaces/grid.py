@@ -47,9 +47,8 @@ class GridSpace(Space):
             n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
         )
 
-        self.step = np.asarray(step)
-
         self._create_grid()
+        self.step = np.asarray(step)
         self.build()
 
         logger.info("Class overrided.")
