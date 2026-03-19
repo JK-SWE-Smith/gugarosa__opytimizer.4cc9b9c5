@@ -120,8 +120,6 @@ class Agent:
         if lb.shape[0] != self.n_variables:
             raise e.SizeError("`lb` should be the same size as `n_variables`")
 
-        self._lb = lb
-
     @property
     def ub(self) -> np.ndarray:
         """Upper bounds."""
