@@ -67,9 +67,10 @@ class SFO(Optimizer):
         self._PP = PP
 
     @property
+    @property
     def A(self) -> int:
         """Attack power coefficient."""
-
+        """TODO: Implement this function"""
         return self._A
 
     @A.setter
