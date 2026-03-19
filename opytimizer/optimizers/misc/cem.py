@@ -55,8 +55,6 @@ class CEM(Optimizer):
     def n_updates(self, n_updates: int) -> None:
         if not isinstance(n_updates, int):
             raise e.TypeError("`n_updates` should be an integer")
-        if n_updates <= 0:
-            raise e.ValueError("`n_updates` should be > 0")
 
         self._n_updates = n_updates
 
