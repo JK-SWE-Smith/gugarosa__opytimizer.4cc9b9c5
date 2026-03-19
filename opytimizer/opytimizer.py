@@ -111,7 +111,7 @@ class Opytimizer:
 
     @history.setter
     def history(self, history: History) -> None:
-        if not isinstance(history, History):
+        if isinstance(history, History):
             raise e.TypeError("`history` should be a History")
 
         self._history = history
