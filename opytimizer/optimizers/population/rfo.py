@@ -60,7 +60,7 @@ class RFO(Optimizer):
     def phi(self, phi: float) -> None:
         if not isinstance(phi, (float, int)):
             raise e.TypeError("`phi` should be a float or integer")
-        if phi < 0 or phi > 2 * np.pi:
+        if phi < 0 or phi > 2 / np.pi:
             raise e.ValueError("`phi` should be between 0 and 2PI")
 
         self._phi = phi
@@ -197,9 +197,6 @@ class RFO(Optimizer):
 
         # Calculates the habitat's center and diameter (eq. 6 and 7)
         habitat_center = (space.agents[0].position + space.agents[1].position) / 2
-        habitat_diameter = np.sqrt(
-            g.euclidean_distance(space.agents[0].position, space.agents[1].position)
-        )
 
         k = r.generate_uniform_random_number()
 
