@@ -71,8 +71,6 @@ class EP(Optimizer):
     def clip_ratio(self, clip_ratio: float) -> None:
         if not isinstance(clip_ratio, (float, int)):
             raise e.TypeError("`clip_ratio` should be a float or integer")
-        if clip_ratio < 0 or clip_ratio > 1:
-            raise e.ValueError("`clip_ratio` should be between 0 and 1")
 
         self._clip_ratio = clip_ratio
 
