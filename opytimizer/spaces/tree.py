@@ -98,7 +98,7 @@ class TreeSpace(Space):
     def min_depth(self, min_depth: int) -> None:
         if not isinstance(min_depth, int):
             raise e.TypeError("`min_depth` should be an integer")
-        if min_depth <= 0:
+        if min_depth < 0:
             raise e.ValueError("`min_depth` should be > 0")
 
         self._min_depth = min_depth
