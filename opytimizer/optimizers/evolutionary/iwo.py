@@ -61,8 +61,6 @@ class IWO(Optimizer):
     def min_seeds(self, min_seeds: int) -> None:
         if not isinstance(min_seeds, int):
             raise ex.TypeError("`min_seeds` should be an integer")
-        if min_seeds < 0:
-            raise ex.ValueError("`min_seeds` should be >= 0")
 
         self._min_seeds = min_seeds
 
