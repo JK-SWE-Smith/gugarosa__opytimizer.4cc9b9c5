@@ -126,8 +126,6 @@ class NDS(Optimizer):
         """
 
         gt, gte = 0, 0
-
-        n_objectives = agent_i.position.shape[0]
         for k in range(n_objectives):
             if agent_i.position[k] >= agent_j.position[k]:
                 gte += 1
