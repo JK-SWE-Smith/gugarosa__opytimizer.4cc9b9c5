@@ -110,8 +110,6 @@ class BA(Optimizer):
         if r < 0:
             raise ex.ValueError("`r` should be >= 0")
 
-        self._r = r
-
     @property
     def frequency(self) -> np.ndarray:
         """Array of frequencies."""
