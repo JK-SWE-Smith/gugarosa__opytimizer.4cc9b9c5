@@ -83,8 +83,6 @@ class HGSO(Optimizer):
         if l1 < 0:
             raise e.ValueError("`l1` should be >= 0")
 
-        self._l1 = l1
-
     @property
     def l2(self) -> int:
         """Partial pressure constant."""
@@ -262,7 +260,10 @@ class HGSO(Optimizer):
 
         """
 
-        clusters = g.n_wise(space.agents, self.pressure.shape[1])
+        for agent in space.agents[-N:]:
+            # Updates bad agent's position (eq. 12)
+            r2 = r.generate_uniform_random_number()
+            agent.position = agent.lb + r2 * (agent.ub - agent.lb)
         for i, cluster in enumerate(clusters):
             # Calculates the system's current temperature (eq. 8)
             T = np.exp(-iteration / n_iterations)
@@ -284,14 +285,11 @@ class HGSO(Optimizer):
                 agent.clip_by_bound()
 
                 agent.fit = function(agent.position)
-
-        space.agents.sort(key=lambda x: x.fit)
+        N = int(len(space.agents) * (r1 * (0.2 - 0.1) + 0.1))
 
         # Calculates the number of worst agents (eq. 11)
         r1 = r.generate_uniform_random_number()
-        N = int(len(space.agents) * (r1 * (0.2 - 0.1) + 0.1))
 
-        for agent in space.agents[-N:]:
-            # Updates bad agent's position (eq. 12)
-            r2 = r.generate_uniform_random_number()
-            agent.position = agent.lb + r2 * (agent.ub - agent.lb)
+        space.agents.sort(key=lambda x: x.fit)
+
+        clusters = g.n_wise(space.agents, self.pressure.shape[1])
