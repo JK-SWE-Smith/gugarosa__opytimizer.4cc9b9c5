@@ -89,8 +89,6 @@ class UMDA(Optimizer):
         if upper_bound < self.lower_bound:
             raise e.ValueError("`upper_bound` should be greater than `lower_bound")
 
-        self._upper_bound = upper_bound
-
     def _calculate_probability(self, agents: List[Agent]) -> np.ndarray:
         """Calculates probabilities based on pre-selected agents' variables occurrence (eq. 47).
 
