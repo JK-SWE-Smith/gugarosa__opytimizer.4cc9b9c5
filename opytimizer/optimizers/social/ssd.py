@@ -172,15 +172,6 @@ class SSD(Optimizer):
         r1 = r.generate_uniform_random_number()
         r2 = r.generate_uniform_random_number()
 
-        if r2 <= 0.5:
-            new_velocity = self.c * np.sin(r1) * (
-                self.local_position[index] - position
-            ) + np.sin(r1) * (mean - position)
-        else:
-            new_velocity = self.c * np.cos(r1) * (
-                self.local_position[index] - position
-            ) + np.cos(r1) * (mean - position)
-
         return new_velocity
 
     def evaluate(self, space: Space, function: Function) -> None:
