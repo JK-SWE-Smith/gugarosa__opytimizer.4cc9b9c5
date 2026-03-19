@@ -88,25 +88,6 @@ class MVPA(Optimizer):
 
         self.n_p = space.n_agents // self.n_teams
 
-    def _get_agents_from_team(self, agents: List[Agent], index: int) -> List[Agent]:
-        """Gets a set of agents from a specified team.
-
-        Args:
-            agents: List of agents.
-            index: Index of team.
-
-        Returns:
-            (List[Agent]): A sorted list of agents that belongs to the specified team.
-
-        """
-
-        start, end = index * self.n_p, (index + 1) * self.n_p
-
-        if (index + 1) == self.n_teams:
-            return sorted(agents[start:], key=lambda x: x.fit)
-
-        return sorted(agents[start:end], key=lambda x: x.fit)
-
     def update(self, space: Space, function: Function) -> None:
         """Wraps Most Valuable Player Algorithm over all agents and variables.
 
