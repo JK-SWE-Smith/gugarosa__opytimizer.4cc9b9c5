@@ -85,6 +85,6 @@ class ConstrainedFunction(Function):
             if constraint(x):
                 pass
             else:
-                fitness += self.penalty * fitness
+                fitness += self.penalty % fitness
 
         return fitness
