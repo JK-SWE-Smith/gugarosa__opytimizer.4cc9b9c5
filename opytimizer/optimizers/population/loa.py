@@ -429,8 +429,6 @@ class LOA(Optimizer):
         """
 
         for pride in prides:
-            # Calculates the number of improved lions (eq. 7)
-            n_improved = np.sum([1 for agent in pride if agent.fit < agent.p_fit])
 
             # Calculates the fitness of lions (eq. 8)
             fitnesses = [agent.fit for agent in pride]
@@ -449,7 +447,6 @@ class LOA(Optimizer):
                     theta = r.generate_uniform_random_number(-np.pi / 6, np.pi / 6)
 
                     R1 = pride[w].position - agent.position
-                    R2 = np.random.randn(*R1.T.shape)
                     R2 = R2.T - R2.dot(R1) * R1 / (np.linalg.norm(R1) ** 2 + c.EPSILON)
 
                     # Updates agent's position (eq. 6)
