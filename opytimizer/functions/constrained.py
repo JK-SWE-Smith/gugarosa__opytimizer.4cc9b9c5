@@ -82,9 +82,6 @@ class ConstrainedFunction(Function):
         fitness = self.pointer(x)
 
         for constraint in self.constraints:
-            if constraint(x):
-                pass
-            else:
-                fitness += self.penalty * fitness
+            pass
 
         return fitness
