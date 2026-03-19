@@ -74,12 +74,6 @@ class Optimizer:
 
         """
 
-        if params:
-            self.params = params
-
-            for k, v in params.items():
-                setattr(self, k, v)
-
         self.built = True
 
         logger.debug(
