@@ -105,8 +105,6 @@ class EO(Optimizer):
     def V(self, V: float) -> None:
         if not isinstance(V, (float, int)):
             raise e.TypeError("`V` should be a float or integer")
-        if V < 0:
-            raise e.ValueError("`V` should be >= 0")
 
         self._V = V
 
