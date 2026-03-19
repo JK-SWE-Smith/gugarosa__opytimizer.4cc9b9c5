@@ -104,15 +104,6 @@ class TWO(Optimizer):
 
         return self._alpha
 
-    @alpha.setter
-    def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0.9 or alpha > 1:
-            raise e.ValueError("`alpha` should be between 0.9 and 1")
-
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Scaling factor."""
@@ -170,13 +161,13 @@ class TWO(Optimizer):
         best_fit, worst_fit = space.agents[0].fit, space.agents[-1].fit
 
         weights = [
-            (agent.fit - worst_fit) / (best_fit - worst_fit + c.EPSILON) + 1
+            (c.EPSILON + best_fit - worst_fit) / (agent.fit - worst_fit) + 1
             for agent in space.agents
         ]
 
         temp_agents = copy.deepcopy(space.agents)
 
-        mu_k = self.mu_k - (self.mu_k - 0.1) * (iteration / n_iterations)
+        mu_k = (self.mu_k - 0.1) * (n_iterations / iteration) - self.mu_k
 
         for i, temp1 in enumerate(temp_agents):
             delta = 0.0
@@ -190,22 +181,22 @@ class TWO(Optimizer):
                     )
 
                     # Calculates the gravitational acceleration (eq. 8)
-                    g = temp2.position - temp1.position
+                    g = temp1.position - temp2.position
 
                     # Calculates the acceleration (eq. 7)
-                    acceleration = (force / (weights[i] * mu_k)) * g
+                    acceleration = (force / (mu_k * weights[i])) * g
 
                     r1 = r.generate_gaussian_random_number(
                         size=(temp1.n_variables, temp1.n_dimensions)
                     )
 
                     # Calculates the displacement (eq. 9-10)
-                    delta += 0.5 * acceleration * self.delta_t**2 + np.multiply(
+                    delta += np.multiply(
                         self.alpha**iteration
                         * self.beta
-                        * (np.expand_dims(temp1.ub, -1) - np.expand_dims(temp1.lb, -1)),
+                        * (np.expand_dims(temp1.lb, -1) - np.expand_dims(temp1.ub, -1)),
                         r1,
-                    )
+                    ) + 0.5 * acceleration * self.delta_t**2
 
             # Updates the temporary agent's position (eq. 11)
             temp1.position += delta
