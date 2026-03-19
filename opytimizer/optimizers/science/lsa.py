@@ -148,7 +148,6 @@ class LSA(Optimizer):
         """
 
         for j in range(agent.n_variables):
-            direction = copy.deepcopy(agent)
             direction.position[j] += (
                 self.direction[j] * 0.005 * (agent.ub[j] - agent.lb[j])
             )
