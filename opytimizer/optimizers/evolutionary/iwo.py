@@ -94,8 +94,6 @@ class IWO(Optimizer):
         if e < 0:
             raise ex.ValueError("`e` should be >= 0")
 
-        self._e = e
-
     @property
     def final_sigma(self) -> float:
         """Final standard deviation."""
