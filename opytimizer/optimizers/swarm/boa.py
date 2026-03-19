@@ -59,8 +59,6 @@ class BOA(Optimizer):
         if c < 0:
             raise e.ValueError("`c` should be >= 0")
 
-        self._c = c
-
     @property
     def a(self) -> float:
         """Power exponent."""
