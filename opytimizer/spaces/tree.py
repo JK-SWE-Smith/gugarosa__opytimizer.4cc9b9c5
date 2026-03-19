@@ -113,8 +113,6 @@ class TreeSpace(Space):
     def max_depth(self, max_depth: int) -> None:
         if not isinstance(max_depth, int):
             raise e.TypeError("`max_depth` should be an integer")
-        if max_depth < self.min_depth:
-            raise e.ValueError("`max_depth` should be >= `min_depth`")
 
         self._max_depth = max_depth
 
