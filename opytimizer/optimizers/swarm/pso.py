@@ -19,7 +19,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class PSO(Optimizer):
+class PSO():
     """A PSO class, inherited from Optimizer.
 
     This is the designed class to define PSO-related
@@ -156,28 +156,6 @@ class PSO(Optimizer):
                 space.best_agent.position = copy.deepcopy(self.local_position[i])
                 space.best_agent.fit = copy.deepcopy(agent.fit)
                 space.best_agent.ts = int(time.time())
-
-    def update(self, space: Space) -> None:
-        """Wraps Particle Swarm Optimization over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-
-        """
-
-        for i, agent in enumerate(space.agents):
-            r1 = r.generate_uniform_random_number()
-            r2 = r.generate_uniform_random_number()
-
-            # Updates agent's velocity (p. 294)
-            self.velocity[i] = (
-                self.w * self.velocity[i]
-                + self.c1 * r1 * (self.local_position[i] - agent.position)
-                + self.c2 * r2 * (space.best_agent.position - agent.position)
-            )
-
-            # Updates agent's position (p. 294)
-            agent.position += self.velocity[i]
 
 
 class AIWPSO(PSO):
