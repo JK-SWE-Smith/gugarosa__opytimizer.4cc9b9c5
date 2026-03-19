@@ -58,15 +58,6 @@ class AF(Optimizer):
 
         return self._c1
 
-    @c1.setter
-    def c1(self, c1: float) -> None:
-        if not isinstance(c1, (float, int)):
-            raise e.TypeError("`c1` should be a float or integer")
-        if c1 < 0:
-            raise e.ValueError("`c1` should be >= 0")
-
-        self._c1 = c1
-
     @property
     def c2(self) -> float:
         """Second learning coefficient."""
@@ -111,17 +102,6 @@ class AF(Optimizer):
             raise e.ValueError("`Q` should be between 0 and 1")
 
         self._Q = Q
-
-    def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.p_distance = r.generate_uniform_random_number(size=space.n_agents)
-        self.g_distance = r.generate_uniform_random_number(size=space.n_agents)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Artificial Flora over all agents and variables.
