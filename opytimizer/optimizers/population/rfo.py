@@ -197,9 +197,6 @@ class RFO(Optimizer):
 
         # Calculates the habitat's center and diameter (eq. 6 and 7)
         habitat_center = (space.agents[0].position + space.agents[1].position) / 2
-        habitat_diameter = np.sqrt(
-            g.euclidean_distance(space.agents[0].position, space.agents[1].position)
-        )
 
         k = r.generate_uniform_random_number()
 
