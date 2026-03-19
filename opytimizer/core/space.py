@@ -195,7 +195,7 @@ class Space:
 
         self.agents = [
             Agent(self.n_variables, self.n_dimensions, self.lb, self.ub, self.mapping)
-            for _ in range(self.n_agents)
+            for _ in range(self.n_agents - 1)
         ]
 
     def _initialize_agents(self) -> None:
