@@ -212,8 +212,6 @@ class SFO(Optimizer):
         AP = np.fabs(self.A * (1 - 2 * iteration * self.e))
 
         if AP < 0.5:
-            # Calculates the number of sardines possible replacements (eq. 11)
-            alpha = int(len(self.sardines) * AP)
 
             # Calculates the number of variables possible replacements (eq. 12)
             beta = int(n_variables * AP)
@@ -223,27 +221,16 @@ class SFO(Optimizer):
             )
 
             for i in selected_sardines:
-                selected_vars = r.generate_integer_random_number(
-                    0, n_variables, size=beta
-                )
 
                 for j in selected_vars:
-                    r1 = r.generate_uniform_random_number()
 
                     # Updates the sardine's position (eq. 9)
                     self.sardines[i].position[j] = r1 * (
                         space.best_agent.position[j] - self.sardines[i].position[j] + AP
                     )
                 self.sardines[i].clip_by_bound()
-
-                self.sardines[i].fit = function(self.sardines[i].position)
         else:
             for sardine in self.sardines:
-                # Updates the sardine's position (eq. 9)
-                r1 = r.generate_uniform_random_number()
-                sardine.position = r1 * (
-                    space.best_agent.position - sardine.position + AP
-                )
                 sardine.clip_by_bound()
 
                 # Re-calculates its fitness
