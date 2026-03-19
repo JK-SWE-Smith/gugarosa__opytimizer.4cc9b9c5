@@ -314,11 +314,6 @@ class GP(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
-            if agent.fit < space.best_agent.fit:
-                space.best_tree = copy.deepcopy(tree)
-                space.best_agent.position = copy.deepcopy(agent.position)
-                space.best_agent.fit = copy.deepcopy(agent.fit)
-                space.best_agent.ts = int(time.time())
 
     def update(self, space: Space) -> None:
         """Wraps Genetic Programming over all trees and variables.
