@@ -89,8 +89,6 @@ class STOA(Optimizer):
         if v < 0:
             raise e.ValueError("`v` should be >= 0")
 
-        self._v = v
-
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Sooty Tern Optimization Algorithm over all agents and variables.
 
