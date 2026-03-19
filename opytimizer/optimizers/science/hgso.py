@@ -98,8 +98,6 @@ class HGSO(Optimizer):
         if l2 <= 0:
             raise e.ValueError("`l2` should be > 0")
 
-        self._l2 = l2
-
     @property
     def l3(self) -> float:
         """Constant."""
