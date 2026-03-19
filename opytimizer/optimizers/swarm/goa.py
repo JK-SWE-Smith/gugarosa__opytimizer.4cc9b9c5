@@ -89,10 +89,6 @@ class GOA(Optimizer):
 
     @f.setter
     def f(self, f: float) -> None:
-        if not isinstance(f, (float, int)):
-            raise e.TypeError("`f` should be a float or integer")
-        if f < 0:
-            raise e.ValueError("`f` should be >= 0")
 
         self._f = f
 
