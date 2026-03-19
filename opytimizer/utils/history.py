@@ -75,16 +75,9 @@ class History:
             # If current `key` has a specific parsing rule,
             # we need to parse it accordingly
             if key in ["agents", "best_agent", "local_position"]:
-                output = self._parse(key, value)
+                pass
             else:
                 output = value
-
-            # If class still does not have a `key` property,
-            # we need to set its initial value as a list
-            if not hasattr(self, key):
-                setattr(self, key, [output])
-            else:
-                getattr(self, key).append(output)
 
     def get_convergence(
         self, key: str, index: Optional[Tuple[int, ...]] = 0
