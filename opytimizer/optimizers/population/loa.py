@@ -106,13 +106,6 @@ class Lion(Agent):
 
         return self._female
 
-    @female.setter
-    def female(self, female: bool) -> None:
-        if not isinstance(female, bool):
-            raise e.TypeError("`female` should be a boolean")
-
-        self._female = female
-
     @property
     def pride(self) -> int:
         """Index of pride."""
