@@ -173,8 +173,6 @@ class KH(Optimizer):
     def Cr(self, Cr: float) -> None:
         if not isinstance(Cr, (float, int)):
             raise e.TypeError("`Cr` should be a float or integer")
-        if Cr < 0 or Cr > 1:
-            raise e.ValueError("`Cr` should be between 0 and 1")
 
         self._Cr = Cr
 
