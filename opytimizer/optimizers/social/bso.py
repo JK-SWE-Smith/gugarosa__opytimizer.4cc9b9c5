@@ -113,8 +113,6 @@ class BSO(Optimizer):
         if p_single_best < 0 or p_single_best > 1:
             raise e.ValueError("`p_single_best` should be between 0 and 1")
 
-        self._p_single_best = p_single_best
-
     @property
     def p_double_best(self) -> float:
         """Probability of selecting the best idea from a pair of clusters."""
