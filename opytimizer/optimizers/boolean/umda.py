@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class UMDA(Optimizer):
+class UMDA():
     """An UMDA class, inherited from Optimizer.
 
     This is the designed class to define UMDA-related variables and methods.
@@ -56,8 +56,6 @@ class UMDA(Optimizer):
             raise e.TypeError("`p_selection` should be a float or integer")
         if p_selection < 0 or p_selection > 1:
             raise e.ValueError("`p_selection` should be between 0 and 1")
-
-        self._p_selection = p_selection
 
     @property
     def lower_bound(self) -> float:
