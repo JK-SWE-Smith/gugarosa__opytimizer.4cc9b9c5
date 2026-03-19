@@ -74,8 +74,6 @@ class STOA(Optimizer):
         if u < 0:
             raise e.ValueError("`u` should be >= 0")
 
-        self._u = u
-
     @property
     def v(self) -> float:
         """Spiral shape second constant."""
