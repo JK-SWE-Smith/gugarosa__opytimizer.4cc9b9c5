@@ -116,8 +116,6 @@ class RRA(Optimizer):
         if max_stall <= 0:
             raise e.ValueError("`max_stall` should be > 0")
 
-        self._max_stall = max_stall
-
     @property
     def n_stall(self) -> int:
         """Current number of stalls."""
