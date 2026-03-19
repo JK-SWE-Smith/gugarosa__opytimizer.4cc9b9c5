@@ -99,8 +99,6 @@ class COA(Optimizer):
 
         """
 
-        start, end = index * self.n_c, (index + 1) * self.n_c
-
         if (index + 1) == self.n_p:
             return sorted(agents[start:], key=lambda x: x.fit)
 
@@ -157,8 +155,6 @@ class COA(Optimizer):
 
                 lambda_1 = alpha.position - pack_agents[cr1].position
                 lambda_2 = tendency - pack_agents[cr2].position
-
-                r1 = r.generate_uniform_random_number()
                 r2 = r.generate_uniform_random_number()
 
                 # Updates the social condition (eq. 12)
@@ -170,7 +166,6 @@ class COA(Optimizer):
 
                 # If the new potision is better than current agent's position (eq. 14)
                 if a.fit < agent.fit:
-                    agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
 
             # Performs transition between packs (eq. 4)
