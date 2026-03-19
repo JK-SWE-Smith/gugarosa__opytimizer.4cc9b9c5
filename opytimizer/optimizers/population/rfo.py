@@ -154,8 +154,6 @@ class RFO(Optimizer):
             alpha: Scaling parameter.
 
         """
-
-        mu = r.generate_uniform_random_number()
         if mu > 0.75:
             if self.phi != 0:
                 # Calculates fox observation radius (eq. 4 - top)
@@ -177,6 +175,8 @@ class RFO(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
+
+        mu = r.generate_uniform_random_number()
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Red Fox Optimization over all agents and variables.
