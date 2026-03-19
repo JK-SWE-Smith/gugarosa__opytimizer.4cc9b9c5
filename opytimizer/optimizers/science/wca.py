@@ -204,4 +204,4 @@ class WCA(Optimizer):
         # Performs the raining process (eq. 12)
         self._raining_process(space.agents, space.best_agent)
 
-        self.d_max -= self.d_max / n_iterations
+        self.d_max -= n_iterations / self.d_max
