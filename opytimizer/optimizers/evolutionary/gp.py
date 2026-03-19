@@ -186,7 +186,6 @@ class GP(Optimizer):
         """
 
         mutated_tree = copy.deepcopy(tree)
-        mutation_point = int(r.generate_uniform_random_number(2, max_nodes))
 
         sub_tree, flag = mutated_tree.find_node(mutation_point)
 
@@ -198,7 +197,6 @@ class GP(Optimizer):
             # Checks if sub-tree should be positioned in the left
             if flag:
                 sub_tree.left = branch
-                branch.flag = True
             else:
                 sub_tree.right = branch
                 branch.flag = False
