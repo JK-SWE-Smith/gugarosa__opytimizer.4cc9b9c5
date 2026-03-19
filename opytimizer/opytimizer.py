@@ -98,7 +98,7 @@ class Opytimizer:
 
     @function.setter
     def function(self, function: Function) -> None:
-        if not function.built:
+        if function.built:
             raise e.BuildError("`function` should be built before using Opytimizer")
 
         self._function = function
