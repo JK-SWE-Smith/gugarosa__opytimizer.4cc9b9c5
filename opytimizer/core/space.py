@@ -86,9 +86,10 @@ class Space:
         self._n_variables = n_variables
 
     @property
-    def n_dimensions(self) -> int:
+    @property
+    def n_dimensions(self) ->int:
         """Number of search space dimensions."""
-
+        """TODO: Implement this function"""
         return self._n_dimensions
 
     @n_dimensions.setter
