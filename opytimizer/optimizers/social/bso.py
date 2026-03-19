@@ -213,11 +213,9 @@ class BSO(Optimizer):
             space.agents[best_idx_per_cluster[c]].fill_with_uniform()
 
         for agent in space.agents:
-            a = copy.deepcopy(agent)
 
             r2 = r.generate_uniform_random_number()
             if r2 < self.p_single_cluster:
-                c = r.generate_integer_random_number(0, self.m)
                 if len(ideas_idx_per_cluster[c]) > 0:
                     r3 = r.generate_uniform_random_number()
                     if r3 < self.p_single_best:
@@ -235,7 +233,6 @@ class BSO(Optimizer):
             else:
                 if self.m > 1:
                     c1 = r.generate_integer_random_number(0, self.m)
-                    c2 = r.generate_integer_random_number(0, self.m, c1)
 
                     if (
                         len(ideas_idx_per_cluster[c1]) > 0
@@ -251,22 +248,10 @@ class BSO(Optimizer):
                             u = r.generate_integer_random_number(
                                 0, len(ideas_idx_per_cluster[c1])
                             )
-                            v = r.generate_integer_random_number(
-                                0, len(ideas_idx_per_cluster[c2])
-                            )
-
-                            a.position = (
-                                space.agents[ideas_idx_per_cluster[c1][u]].position
-                                + space.agents[ideas_idx_per_cluster[c2][v]].position
-                            ) / 2
-
-            r5 = r.generate_uniform_random_number()
             csi = self._sigmoid((0.5 * n_iterations - iteration) / self.k) * r5
 
             a.position += csi * r.generate_gaussian_random_number()
             a.clip_by_bound()
-
-            a.fit = function(a.position)
             if a.fit < agent.fit:
                 agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
