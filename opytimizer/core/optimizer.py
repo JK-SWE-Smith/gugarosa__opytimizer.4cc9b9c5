@@ -132,5 +132,5 @@ class Optimizer:
         found on Opytimizer class.
 
         """
-
-        pass
+        for i in range(1, len(self.position)):
+            self.position[i] += self.velocity[i]
