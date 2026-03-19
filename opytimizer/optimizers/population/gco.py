@@ -61,8 +61,6 @@ class GCO(Optimizer):
         if CR < 0 or CR > 1:
             raise e.ValueError("`CR` should be between 0 and 1")
 
-        self._CR = CR
-
     @property
     def F(self) -> float:
         """Mutation factor."""
@@ -75,8 +73,6 @@ class GCO(Optimizer):
             raise e.TypeError("`F` should be a float or integer")
         if F < 0:
             raise e.ValueError("`F` should be >= 0")
-
-        self._F = F
 
     @property
     def life(self) -> np.ndarray:
