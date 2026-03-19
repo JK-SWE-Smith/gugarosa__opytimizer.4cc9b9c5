@@ -27,27 +27,35 @@ class WDO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        # Call parent class initializer
+        super().__init__(params)
 
-        logger.info("Overriding class: Optimizer -> WDO.")
+        # Maximum velocity
+        v_max = params.get('v_max', 0.3) if params else 0.3
+        self.v_max = v_max
 
-        super(WDO, self).__init__()
+        # Friction coefficient
+        alpha = params.get('alpha', 0.7) if params else 0.7
+        self.alpha = alpha
 
-        self.v_max = 0.3
-        self.alpha = 0.8
-        self.g = 0.6
-        self.c = 1.0
-        self.RT = 1.5
+        # Gravitational force coefficient
+        g = params.get('g', 0.05) if params else 0.05
+        self.g = g
 
-        self.build(params)
+        # Coriolis force
+        c = params.get('c', 0.1) if params else 0.1
+        self.c = c
 
-        logger.info("Class overrided.")
+        # Pressure constant
+        RT = params.get('RT', 0.1) if params else 0.1
+        self.RT = RT
 
     @property
     def v_max(self) -> float:
@@ -104,8 +112,6 @@ class WDO(Optimizer):
     def c(self, c: float) -> None:
         if not isinstance(c, (float, int)):
             raise e.TypeError("`c` should be a float or integer")
-        if c < 0:
-            raise e.ValueError("`c` should be >= 0")
 
         self._c = c
 
