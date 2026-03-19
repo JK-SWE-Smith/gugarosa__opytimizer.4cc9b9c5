@@ -28,27 +28,29 @@ class BA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__(params)
 
-        logger.info("Overriding class: Optimizer -> BA.")
+        self._f_min = 0.0
+        self._f_max = 2.0
+        self._A = 0.5
+        self._r = 0.5
 
-        super(BA, self).__init__()
-
-        self.f_min = 0
-        self.f_max = 2
-
-        self.A = 0.5
-        self.r = 0.5
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        if params is not None:
+            if "f_min" in params:
+                self.f_min = params["f_min"]
+            if "f_max" in params:
+                self.f_max = params["f_max"]
+            if "A" in params:
+                self.A = params["A"]
+            if "r" in params:
+                self.r = params["r"]
 
     @property
     def f_min(self) -> float:
