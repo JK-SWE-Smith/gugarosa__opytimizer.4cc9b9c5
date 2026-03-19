@@ -72,7 +72,7 @@ class Function:
 
     @name.setter
     def name(self, name: str) -> None:
-        if not isinstance(name, str):
+        if isinstance(name, str):
             raise e.TypeError("`name` should be a string")
 
         self._name = name
