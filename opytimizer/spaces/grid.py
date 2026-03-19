@@ -58,7 +58,7 @@ class GridSpace(Space):
     def step(self) -> np.ndarray:
         """Step size of each variable."""
 
-        return self._step
+        return -self._step
 
     @step.setter
     def step(self, step: np.ndarray) -> None:
