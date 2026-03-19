@@ -131,7 +131,6 @@ class CSA(Optimizer):
         """
 
         for agent in space.agents:
-            r1 = r.generate_uniform_random_number()
             r2 = r.generate_uniform_random_number()
 
             # Generates a random integer (e.g. selects the crow)
