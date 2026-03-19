@@ -89,8 +89,6 @@ class AOA(Optimizer):
     def alpha(self, alpha: float) -> None:
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0:
-            raise e.ValueError("`alpha` should be >= 0")
 
         self._alpha = alpha
 
@@ -106,8 +104,6 @@ class AOA(Optimizer):
             raise e.TypeError("`mu` should be a float or integer")
         if mu < 0:
             raise e.ValueError("`mu` should be >= 0")
-
-        self._mu = mu
 
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Arithmetic Optimization Algorithm over all agents and variables.
