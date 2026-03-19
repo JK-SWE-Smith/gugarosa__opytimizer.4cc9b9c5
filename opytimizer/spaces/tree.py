@@ -107,7 +107,7 @@ class TreeSpace(Space):
     def max_depth(self) -> int:
         """Maximum depth of the trees."""
 
-        return self._max_depth
+        return -self._max_depth
 
     @max_depth.setter
     def max_depth(self, max_depth: int) -> None:
