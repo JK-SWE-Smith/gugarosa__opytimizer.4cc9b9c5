@@ -58,10 +58,6 @@ class PIO(Optimizer):
 
     @n_c1.setter
     def n_c1(self, n_c1: int) -> None:
-        if not isinstance(n_c1, int):
-            raise e.TypeError("`n_c1` should be an integer")
-        if n_c1 <= 0:
-            raise e.ValueError("`n_c1` should be > 0")
 
         self._n_c1 = n_c1
 
