@@ -66,8 +66,6 @@ class TWO(Optimizer):
         if mu_s < 0:
             raise e.ValueError("`mu_s` should be >= 0")
 
-        self._mu_s = mu_s
-
     @property
     def mu_k(self) -> float:
         """Kinematic friction coefficient."""
