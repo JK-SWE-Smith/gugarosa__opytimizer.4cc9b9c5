@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SSO(Optimizer):
+class SSO():
     """A SSO class, inherited from Optimizer.
 
     This is the designed class to define SSO-related
@@ -74,8 +74,6 @@ class SSO(Optimizer):
     def C_p(self, C_p: float) -> None:
         if not isinstance(C_p, (float, int)):
             raise e.TypeError("`C_p` should be a float or integer")
-        if C_p < self.C_w:
-            raise e.ValueError("`C_p` should be equal or greater than `C_w`")
 
         self._C_p = C_p
 
