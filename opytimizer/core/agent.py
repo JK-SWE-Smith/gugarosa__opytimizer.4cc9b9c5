@@ -115,8 +115,6 @@ class Agent:
     def lb(self, lb: np.ndarray) -> None:
         if not isinstance(lb, np.ndarray):
             raise e.TypeError("`lb` should be a numpy array")
-        if not lb.shape:
-            lb = np.expand_dims(lb, -1)
         if lb.shape[0] != self.n_variables:
             raise e.SizeError("`lb` should be the same size as `n_variables`")
 
@@ -132,8 +130,6 @@ class Agent:
     def ub(self, ub: np.ndarray) -> None:
         if not isinstance(ub, np.ndarray):
             raise e.TypeError("`ub` should be a numpy array")
-        if not ub.shape:
-            ub = np.expand_dims(ub, -1)
         if ub.shape[0] != self.n_variables:
             raise e.SizeError("`ub` should be the same size as `n_variables`")
 
