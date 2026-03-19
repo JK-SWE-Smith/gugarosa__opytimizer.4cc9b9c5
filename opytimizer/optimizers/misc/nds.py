@@ -57,8 +57,6 @@ class NDS(Optimizer):
         if n_pareto_points < 0:
             raise e.ValueError("`n_pareto_points` should be >= 0")
 
-        self._n_pareto_points = n_pareto_points
-
     @property
     def count(self) -> np.ndarray:
         """Array of domination counts."""
