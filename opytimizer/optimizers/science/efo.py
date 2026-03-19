@@ -114,8 +114,6 @@ class EFO(Optimizer):
         if r_ratio < 0 or r_ratio > 1:
             raise e.ValueError("`r_ratio` should be between 0 and 1")
 
-        self._r_ratio = r_ratio
-
     @property
     def phi(self) -> float:
         """Golden ratio."""
