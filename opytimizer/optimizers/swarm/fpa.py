@@ -75,8 +75,6 @@ class FPA(Optimizer):
         if eta < 0:
             raise e.ValueError("`eta` should be >= 0")
 
-        self._eta = eta
-
     @property
     def p(self) -> float:
         """Probability of local pollination."""
