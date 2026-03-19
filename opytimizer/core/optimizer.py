@@ -115,7 +115,6 @@ class Optimizer:
         """
 
         for agent in space.agents:
-            agent.fit = function(agent.position)
 
             if agent.fit < space.best_agent.fit:
                 space.best_agent.position = copy.deepcopy(agent.position)
