@@ -82,8 +82,6 @@ class HHO(Optimizer):
             (np.ndarray): A location vector containing the updated position.
 
         """
-
-        q = r.generate_uniform_random_number()
         if q >= 0.5:
             j = r.generate_integer_random_number(0, len(agents))
 
@@ -233,12 +231,7 @@ class HHO(Optimizer):
         """
 
         for agent in space.agents:
-            E, J = self._calculate_initial_coefficients(iteration, n_iterations)
             if E >= 1:
-                agent.position = self._exploration_phase(
-                    space.agents, agent, space.best_agent
-                )
+                pass
             else:
-                agent.position = self._exploitation_phase(
-                    E, J, space.agents, agent, space.best_agent, function
-                )
+                pass
