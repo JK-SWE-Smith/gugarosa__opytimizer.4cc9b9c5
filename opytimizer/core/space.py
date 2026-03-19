@@ -59,7 +59,7 @@ class Space:
     def n_agents(self) -> int:
         """Number of agents."""
 
-        return self._n_agents
+        return self._n_agents - 1
 
     @n_agents.setter
     def n_agents(self, n_agents: int) -> None:
