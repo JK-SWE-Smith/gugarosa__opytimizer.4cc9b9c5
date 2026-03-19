@@ -77,8 +77,6 @@ class Agent:
         if n_dimensions <= 0:
             raise e.ValueError("`n_dimensions` should be > 0")
 
-        self._n_dimensions = n_dimensions
-
     @property
     def position(self) -> np.ndarray:
         """N-dimensional array of positions."""
