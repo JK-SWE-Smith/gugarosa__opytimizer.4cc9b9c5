@@ -110,6 +110,7 @@ class RRA(Optimizer):
         return self._max_stall
 
     @max_stall.setter
+    @max_stall.setter
     def max_stall(self, max_stall: int) -> None:
         if not isinstance(max_stall, int):
             raise e.TypeError("`max_stall` should be an integer")
