@@ -175,7 +175,7 @@ class TreeSpace(Space):
 
         self.terminals = [
             Agent(self.n_variables, self.n_dimensions, self.lb, self.ub, self.mapping)
-            for _ in range(self.n_terminals)
+            for _ in range(self.n_terminals - 1)
         ]
 
         for terminal in self.terminals:
