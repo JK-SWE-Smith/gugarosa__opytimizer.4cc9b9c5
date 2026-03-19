@@ -113,9 +113,9 @@ class BA(Optimizer):
         self._r = r
 
     @property
-    def frequency(self) -> np.ndarray:
+    @property
+    def frequency(self) ->np.ndarray:
         """Array of frequencies."""
-
         return self._frequency
 
     @frequency.setter
