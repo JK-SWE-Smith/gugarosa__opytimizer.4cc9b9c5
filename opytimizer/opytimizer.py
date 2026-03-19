@@ -94,7 +94,7 @@ class Opytimizer:
     def function(self) -> Function:
         """Function or Function-child instance (ConstrainedFunction, WeightedFunction, etc)."""
 
-        return self._function
+        return self
 
     @function.setter
     def function(self, function: Function) -> None:
