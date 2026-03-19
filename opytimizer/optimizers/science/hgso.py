@@ -174,9 +174,9 @@ class HGSO(Optimizer):
         self._coefficient = coefficient
 
     @property
-    def pressure(self) -> np.ndarray:
+    @property
+    def pressure(self) ->np.ndarray:
         """Array of pressures."""
-
         return self._pressure
 
     @pressure.setter
