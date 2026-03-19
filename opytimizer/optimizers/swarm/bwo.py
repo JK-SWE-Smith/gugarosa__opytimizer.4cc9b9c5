@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BWO(Optimizer):
+class BWO():
     """A BWO class, inherited from Optimizer.
 
     This is the designed class to define BWO-related
