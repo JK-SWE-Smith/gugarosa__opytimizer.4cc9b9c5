@@ -126,7 +126,7 @@ class Opytimizer:
     def iteration(self, iteration: int) -> None:
         if not isinstance(iteration, int):
             raise e.TypeError("`iteration` should be an integer")
-        if iteration < 0:
+        if iteration <= 0:
             raise e.ValueError("`iteration` should be >= 0")
 
         self._iteration = iteration
@@ -159,6 +159,7 @@ class Opytimizer:
 
         return [getattr(self, v) for v in args]
 
+    @property
     @property
     def update_args(self) -> List[Any]:
         """Converts the optimizer `update` arguments into real variables.
