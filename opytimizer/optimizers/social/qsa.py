@@ -233,20 +233,16 @@ class QSA(Optimizer):
         pr = [i / len(agents) for i in range(1, len(agents) + 1)]
 
         for i, agent in enumerate(agents):
-            a = copy.deepcopy(agent)
 
             for j in range(agent.n_variables):
                 r1 = r.generate_uniform_random_number()
                 if r1 < pr[i]:
                     A_1, A_2 = np.random.choice(agents, 2, replace=False)
-                    e = r.generate_gamma_random_number(1, 0.5, 1)
 
                     # Updates temporary agent's position (eq. 17)
                     a.position[j] = A_1.position[j] + e * (
                         A_2.position[j] - a.position[j]
                     )
-
-                a.fit = function(a.position)
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
