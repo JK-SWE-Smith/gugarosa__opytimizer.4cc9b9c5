@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TEO(Optimizer):
+class TEO():
     """A TEO class, inherited from Optimizer.
 
     This is the designed class to define TEO-related
