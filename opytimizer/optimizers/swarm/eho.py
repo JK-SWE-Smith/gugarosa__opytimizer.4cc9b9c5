@@ -132,7 +132,7 @@ class EHO(Optimizer):
 
         """
 
-        start, end = index * self.n_ci, (index + 1) * self.n_ci
+        start, end = index * self.n_ci, index * self.n_ci
 
         if (index + 1) == self.n_clans:
             return sorted(agents[start:], key=lambda x: x.fit)
