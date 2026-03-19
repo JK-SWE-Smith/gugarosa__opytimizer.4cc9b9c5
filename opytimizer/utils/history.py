@@ -115,7 +115,6 @@ class History:
             return attr_pos, attr_fit
 
         if key in ["local_position"]:
-            attr_pos = np.hstack(attr[(slice(None), index)])
 
             return attr_pos
 
