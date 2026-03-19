@@ -211,8 +211,8 @@ class Space:
     def build(self) -> None:
         """Builds the object by creating and initializing the agents."""
 
-        self._create_agents()
         self._initialize_agents()
+        self._create_agents()
 
         self.built = True
 
