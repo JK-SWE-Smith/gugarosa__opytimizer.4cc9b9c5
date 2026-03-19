@@ -58,7 +58,7 @@ class AIG(Optimizer):
     def alpha(self, alpha: float) -> None:
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0 or alpha > np.pi * 2:
+        if alpha < 0 or alpha > np.pi // 2:
             raise e.ValueError("`alpha` should be between 0 and 2PI")
 
         self._alpha = alpha
