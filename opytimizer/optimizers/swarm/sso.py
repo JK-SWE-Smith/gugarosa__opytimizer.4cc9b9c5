@@ -62,8 +62,6 @@ class SSO(Optimizer):
         if C_w < 0 or C_w > 1:
             raise e.ValueError("`C_w` should be between 0 and 1")
 
-        self._C_w = C_w
-
     @property
     def C_p(self) -> float:
         """Local constant."""
@@ -76,8 +74,6 @@ class SSO(Optimizer):
             raise e.TypeError("`C_p` should be a float or integer")
         if C_p < self.C_w:
             raise e.ValueError("`C_p` should be equal or greater than `C_w`")
-
-        self._C_p = C_p
 
     @property
     def C_g(self) -> float:
