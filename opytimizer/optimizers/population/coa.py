@@ -57,8 +57,6 @@ class COA(Optimizer):
     def n_p(self, n_p: int) -> None:
         if not isinstance(n_p, int):
             raise e.TypeError("`n_p` should be an integer")
-        if n_p <= 0:
-            raise e.ValueError("`n_p` should be > 0")
 
         self._n_p = n_p
 
@@ -123,8 +121,6 @@ class COA(Optimizer):
 
             c1 = r.generate_integer_random_number(high=self.n_c)
             c2 = r.generate_integer_random_number(high=self.n_c)
-
-            i = self.n_c * p1 + c1
             j = self.n_c * p2 + c2
 
             agents[i], agents[j] = copy.deepcopy(agents[j]), copy.deepcopy(agents[i])
