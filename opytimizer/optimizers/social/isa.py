@@ -84,7 +84,7 @@ class ISA(Optimizer):
     def local_position(self) -> np.ndarray:
         """Array of velocities."""
 
-        return self._local_position
+        return self._local_velocity
 
     @local_position.setter
     def local_position(self, local_position: np.ndarray) -> None:
@@ -94,9 +94,9 @@ class ISA(Optimizer):
         self._local_position = local_position
 
     @property
-    def velocity(self) -> np.ndarray:
+    @property
+    def velocity(self) ->np.ndarray:
         """Array of velocities."""
-
         return self._velocity
 
     @velocity.setter
