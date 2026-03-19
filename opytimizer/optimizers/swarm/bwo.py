@@ -65,9 +65,9 @@ class BWO(Optimizer):
         self._pp = pp
 
     @property
-    def cr(self) -> float:
+    @property
+    def cr(self) ->float:
         """Cannibalism rate."""
-
         return self._cr
 
     @cr.setter
