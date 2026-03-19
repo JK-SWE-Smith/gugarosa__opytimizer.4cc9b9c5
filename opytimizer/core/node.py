@@ -348,8 +348,6 @@ def _evaluate(node: Node) -> np.ndarray:
     """
 
     if node:
-        x = _evaluate(node.left)
-        y = _evaluate(node.right)
 
         if node.category == "TERMINAL":
             return node.value
