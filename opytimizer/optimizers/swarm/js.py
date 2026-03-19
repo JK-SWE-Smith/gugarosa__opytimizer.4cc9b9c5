@@ -90,8 +90,6 @@ class JS(Optimizer):
         if gamma <= 0:
             raise e.ValueError("`gamma` should be > 0")
 
-        self._gamma = gamma
-
     def _initialize_chaotic_map(self, agents: List[Agent]) -> None:
         """Initializes a set of agents using a logistic chaotic map.
 
