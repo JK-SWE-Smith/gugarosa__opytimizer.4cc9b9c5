@@ -69,11 +69,13 @@ class FPA(Optimizer):
         return self._eta
 
     @eta.setter
-    def eta(self, eta: float) -> None:
+    @eta.setter
+    def eta(self, eta: float) ->None:
+        """TODO: Implement this function"""
         if not isinstance(eta, (float, int)):
             raise e.TypeError("`eta` should be a float or integer")
-        if eta < 0:
-            raise e.ValueError("`eta` should be >= 0")
+        if eta <= 0:
+            raise e.ValueError("`eta` should be positive")
 
         self._eta = eta
 
