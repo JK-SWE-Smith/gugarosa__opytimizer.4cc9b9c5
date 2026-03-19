@@ -31,23 +31,23 @@ class GA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        super(GA, self).__init__()
-
-        self.p_selection = 0.75
-        self.p_mutation = 0.25
-        self.p_crossover = 0.5
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Call the parent class initializer
+        super().__init__(params)
+    
+        # Set default values for GA parameters
+        # p_selection: probability of selection (default 0.75)
+        # p_mutation: probability of mutation (default 0.05)
+        # p_crossover: probability of crossover (default 0.9)
+        self.p_selection = params.get('p_selection', 0.75) if params else 0.75
+        self.p_mutation = params.get('p_mutation', 0.05) if params else 0.05
+        self.p_crossover = params.get('p_crossover', 0.9) if params else 0.9
 
     @property
     def p_selection(self) -> float:
@@ -107,8 +107,6 @@ class GA(Optimizer):
         """
 
         n_individuals = int(n_agents * self.p_selection)
-        if n_individuals % 2 != 0:
-            n_individuals += 1
 
         max_fitness = np.max(fitness)
 
