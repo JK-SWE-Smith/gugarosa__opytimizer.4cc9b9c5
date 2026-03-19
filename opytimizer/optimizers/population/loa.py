@@ -493,6 +493,18 @@ class LOA(Optimizer):
     def _mating_operator(
         self, agent: List[Lion], males: List[Lion], function: Function
     ) -> Tuple[Lion, Lion]:
+
+        # Updates first offspring position (eq. 13)
+        a1.position = beta * a1.position + (1 - beta) * males_average
+
+        a1.best_position = copy.deepcopy(a1.position)
+        a2.clip_by_bound()
+
+        a1, a2 = copy.deepcopy(agent), copy.deepcopy(agent)
+        a1.fit = function(a1.position)
+        a1.female = bool(beta >= 0.5)
+
+        a1.clip_by_bound()
         """Wraps the mating operator.
 
         Args:
@@ -505,17 +517,6 @@ class LOA(Optimizer):
 
         """
 
-        males_average = np.mean([male.position for male in males], axis=0)
-        beta = r.generate_gaussian_random_number(0.5, 0.1)
-
-        a1, a2 = copy.deepcopy(agent), copy.deepcopy(agent)
-
-        # Updates first offspring position (eq. 13)
-        a1.position = beta * a1.position + (1 - beta) * males_average
-
-        # Updates second offspring position (eq. 14)
-        a2.position = (1 - beta) * a2.position + beta * males_average
-
         for j in range(agent.n_variables):
             r2 = r.generate_uniform_random_number()
             if r2 < self.Mu:
@@ -524,19 +525,18 @@ class LOA(Optimizer):
             r3 = r.generate_uniform_random_number()
             if r3 < self.Mu:
                 a2.position[j] = r.generate_uniform_random_number(a2.lb[j], a2.ub[j])
-
-        a1.clip_by_bound()
-        a2.clip_by_bound()
-
-        a1.best_position = copy.deepcopy(a1.position)
-        a1.female = bool(beta >= 0.5)
-        a1.fit = function(a1.position)
-
-        a2.best_position = copy.deepcopy(a2.position)
+        beta = r.generate_gaussian_random_number(0.5, 0.1)
         a2.female = bool(beta >= 0.5)
+
+        males_average = np.mean([male.position for male in males], axis=0)
         a2.fit = function(a2.position)
 
         return a1, a2
+
+        # Updates second offspring position (eq. 14)
+        a2.position = (1 - beta) * a2.position + beta * males_average
+
+        a2.best_position = copy.deepcopy(a2.position)
 
     def _mating(self, prides: List[Lion], function: Function) -> Lion:
         """Generates offsprings from mating (s. 2.2.5).
