@@ -238,8 +238,6 @@ class IHS(HS):
             raise e.TypeError("`bw_max` should be a float or integer")
         if bw_max < 0:
             raise e.ValueError("`bw_max` should be >= 0")
-        if bw_max < self.bw_min:
-            raise e.ValueError("`bw_max` should be >= `bw_min`")
 
         self._bw_max = bw_max
 
