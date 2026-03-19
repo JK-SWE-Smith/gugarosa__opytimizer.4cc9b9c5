@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FSO(Optimizer):
+class FSO():
     """A FSO class, inherited from Optimizer.
 
     This is the designed class to define FSO-related
