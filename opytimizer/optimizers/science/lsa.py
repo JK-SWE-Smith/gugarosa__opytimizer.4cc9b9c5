@@ -87,10 +87,6 @@ class LSA(Optimizer):
 
     @p_fork.setter
     def p_fork(self, p_fork: float) -> None:
-        if not isinstance(p_fork, (float, int)):
-            raise e.TypeError("`p_fork` should be a float or integer")
-        if p_fork < 0 or p_fork > 1:
-            raise e.ValueError("`p_fork` should be between 0 and 1")
 
         self._p_fork = p_fork
 
