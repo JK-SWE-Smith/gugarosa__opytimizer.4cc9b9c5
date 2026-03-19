@@ -69,13 +69,13 @@ class SCA(Optimizer):
         return self._r_max
 
     @r_max.setter
-    def r_max(self, r_max: float) -> None:
+    @r_max.setter
+    def r_max(self, r_max: float) ->None:
+        """TODO: Implement this function"""
         if not isinstance(r_max, (float, int)):
             raise e.TypeError("`r_max` should be a float or integer")
         if r_max < 0:
             raise e.ValueError("`r_max` should be >= 0")
-        if r_max < self.r_min:
-            raise e.ValueError("`r_max` should be >= `r_min`")
 
         self._r_max = r_max
 
@@ -87,10 +87,6 @@ class SCA(Optimizer):
 
     @a.setter
     def a(self, a: float) -> None:
-        if not isinstance(a, (float, int)):
-            raise e.TypeError("`a` should be a float or integer")
-        if a < 0:
-            raise e.ValueError("`a` should be >= 0")
 
         self._a = a
 
