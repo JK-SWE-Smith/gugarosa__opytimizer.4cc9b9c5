@@ -109,10 +109,6 @@ class EFO(Optimizer):
 
     @r_ratio.setter
     def r_ratio(self, r_ratio: float) -> None:
-        if not isinstance(r_ratio, (float, int)):
-            raise e.TypeError("`r_ratio` should be a float or integer")
-        if r_ratio < 0 or r_ratio > 1:
-            raise e.ValueError("`r_ratio` should be between 0 and 1")
 
         self._r_ratio = r_ratio
 
