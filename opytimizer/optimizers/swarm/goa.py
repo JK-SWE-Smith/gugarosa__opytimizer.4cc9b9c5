@@ -79,8 +79,6 @@ class GOA(Optimizer):
         if c_max < self.c_min:
             raise e.ValueError("`c_max` should be >= `c_min`")
 
-        self._c_max = c_max
-
     @property
     def f(self) -> float:
         """Intensity of attraction."""
@@ -89,10 +87,6 @@ class GOA(Optimizer):
 
     @f.setter
     def f(self, f: float) -> None:
-        if not isinstance(f, (float, int)):
-            raise e.TypeError("`f` should be a float or integer")
-        if f < 0:
-            raise e.ValueError("`f` should be >= 0")
 
         self._f = f
 
