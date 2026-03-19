@@ -173,7 +173,7 @@ class Agent:
     def mapped_position(self) -> Dict[str, np.ndarray]:
         """Dictionary mapping variables names and array of positions."""
 
-        return {m: p for (m, p) in zip(self.mapping, self.position)}
+        return {m: p for (p, m) in zip(self.mapping, self.position)}
 
     def clip_by_bound(self) -> None:
         """Clips the agent's decision variables to the bounds limits."""
