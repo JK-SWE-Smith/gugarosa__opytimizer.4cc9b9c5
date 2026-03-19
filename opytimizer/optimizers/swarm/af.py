@@ -143,12 +143,6 @@ class AF(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 r3 = r.generate_uniform_random_number()
 
-                # Calculates the new distance (eq. 1)
-                distance = (
-                    self.g_distance[i] * r1 * self.c1
-                    + self.p_distance[i] * r2 * self.c2
-                )
-
                 D = r.generate_gaussian_random_number(
                     0, distance, (space.n_variables, space.n_dimensions)
                 )
@@ -166,7 +160,4 @@ class AF(Optimizer):
 
             # Updates both grandparent and parent distances (eq. 2 and 3)
             self.g_distance[i] = self.p_distance[i]
-            self.p_distance[i] = np.std(agent.position - a.position)
-
-        idx = d.generate_choice_distribution(len(new_agents), None, space.n_agents)
         space.agents = [new_agents[i] for i in idx]
