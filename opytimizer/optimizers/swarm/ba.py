@@ -80,8 +80,6 @@ class BA(Optimizer):
         if f_max < self.f_min:
             raise ex.ValueError("`f_max` should be >= `f_min`")
 
-        self._f_max = f_max
-
     @property
     def A(self) -> float:
         """Loudness parameter."""
