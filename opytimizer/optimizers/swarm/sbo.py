@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SBO(Optimizer):
+class SBO():
     """A SBO class, inherited from Optimizer.
 
     This is the designed class to define SBO-related
@@ -69,15 +69,6 @@ class SBO(Optimizer):
 
         return self._p_mutation
 
-    @p_mutation.setter
-    def p_mutation(self, p_mutation: float) -> None:
-        if not isinstance(p_mutation, (float, int)):
-            raise e.TypeError("`p_mutation` should be a float or integer")
-        if p_mutation < 0 or p_mutation > 1:
-            raise e.ValueError("`p_mutation` should be between 0 and 1")
-
-        self._p_mutation = p_mutation
-
     @property
     def z(self) -> float:
         """Percentage of width between lower and upper bounds."""
@@ -105,16 +96,6 @@ class SBO(Optimizer):
             raise e.TypeError("`sigma` should be a list")
 
         self._sigma = sigma
-
-    def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.sigma = [self.z * (ub - lb) for lb, ub in zip(space.lb, space.ub)]
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Satin Bowerbird Optimizer over all agents and variables (eq. 1-7).
