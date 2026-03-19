@@ -135,11 +135,12 @@ class Lion(Agent):
         return self._group
 
     @group.setter
+    @group.setter
     def group(self, group: int) -> None:
         if not isinstance(group, int):
             raise e.TypeError("`group` should be an integer")
         if group < 0:
-            raise e.ValueError("`group` should be > 0")
+            raise e.ValueError("`group` should be >= 0")
 
         self._group = group
 
