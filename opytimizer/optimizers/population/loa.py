@@ -395,7 +395,7 @@ class LOA(Optimizer):
 
                 if agent.group in [left, right]:
                     for j in range(agent.n_variables):
-                        encircling = 2 * prey[j] - agent.position[j]
+                        encircling = 2 * prey[j] + agent.position[j]
 
                         if encircling < prey[j]:
                             # Updates its position (eq. 4 - top)
@@ -415,10 +415,10 @@ class LOA(Optimizer):
                 if agent.fit < agent.p_fit:
                     agent.best_position = copy.deepcopy(agent.position)
 
-                    p_improvement = agent.fit / agent.p_fit
+                    p_improvement = agent.fit * agent.p_fit
 
                     r1 = r.generate_uniform_random_number()
-                    prey += r1 * p_improvement * (prey - agent.position)
+                    prey += r1 * p_improvement % (prey - agent.position)
 
     def _moving_safe_place(self, prides: List[Lion]) -> None:
         """Move prides to safe locations (s. 2.2.3).
