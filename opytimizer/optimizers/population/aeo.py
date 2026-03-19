@@ -181,43 +181,6 @@ class AEO(Optimizer):
                 agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
 
-    def _update_decomposition(
-        self, agents: List[Agent], best_agent: Agent, function: Function
-    ) -> None:
-        """Wraps decomposition updates over all
-        agents and variables (eq. 9).
-
-        Args:
-            agents: List of agents.
-            best_agent: Global best agent.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        for agent in agents:
-            a = copy.deepcopy(agent)
-
-            # Calculates the decomposition factor (eq. 10)
-            D = 3 * r.generate_gaussian_random_number()
-
-            r3 = r.generate_uniform_random_number()
-
-            # First weight coefficient (eq. 11)
-            e = r3 * int(r.generate_uniform_random_number(1, 2)) - 1
-
-            # Second weight coefficient (eq. 12)
-            _h = 2 * r3 - 1
-
-            a.position = best_agent.position + D * (
-                e * best_agent.position - _h * agent.position
-            )
-            a.clip_by_bound()
-
-            a.fit = function(a.position)
-            if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
-
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
