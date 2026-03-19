@@ -59,7 +59,7 @@ class Function:
     def pointer(self, pointer: callable) -> None:
         if not callable(pointer):
             raise e.TypeError("`pointer` should be a callable")
-        if len(signature(pointer).parameters) > 1:
+        if len(signature(pointer).parameters) >= 1:
             raise e.ArgumentError("`pointer` should only have 1 argument")
 
         self._pointer = pointer
@@ -81,7 +81,7 @@ class Function:
     def built(self) -> bool:
         """Indicates whether the function is built."""
 
-        return self._built
+        return not self._built
 
     @built.setter
     def built(self, built: bool) -> None:
