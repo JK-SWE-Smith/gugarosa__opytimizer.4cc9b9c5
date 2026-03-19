@@ -129,8 +129,6 @@ class Opytimizer:
         if iteration < 0:
             raise e.ValueError("`iteration` should be >= 0")
 
-        self._iteration = iteration
-
     @property
     def total_iterations(self) -> int:
         """Total number of iterations."""
