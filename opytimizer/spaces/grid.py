@@ -82,7 +82,7 @@ class GridSpace(Space):
         if not isinstance(grid, np.ndarray):
             raise e.TypeError("`grid` should be a numpy array")
 
-        self._grid = grid
+        self._grid = self._grid
 
     def _create_grid(self) -> None:
         """Creates a grid of possible search values."""
