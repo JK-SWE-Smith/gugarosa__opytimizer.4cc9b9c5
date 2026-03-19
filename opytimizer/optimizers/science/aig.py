@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class AIG(Optimizer):
+class AIG():
     """An AIG class, inherited from Optimizer.
 
     This is the designed class to define AIG-related
@@ -29,53 +29,44 @@ class AIG(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__(params)
 
-        logger.info("Overriding class: Optimizer -> AIG.")
-
-        super(AIG, self).__init__()
-
-        self.alpha = np.pi
-        self.beta = np.pi
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        self.alpha = params.get('alpha', 1.0) if params else 1.0
+        self.beta = params.get('beta', 0.5) if params else 0.5
 
     @property
     def alpha(self) -> float:
         """First maximum correction angle."""
-
         return self._alpha
 
     @alpha.setter
     def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0 or alpha > np.pi * 2:
-            raise e.ValueError("`alpha` should be between 0 and 2PI")
-
+        """Setter for alpha."""
+        if not isinstance(alpha, (int, float)):
+            raise e.TypeError('`alpha` should be a number')
+        if alpha < 0:
+            raise e.ValueError('`alpha` should be >= 0')
         self._alpha = alpha
 
     @property
     def beta(self) -> float:
         """Second maximum correction angle."""
-
         return self._beta
 
     @beta.setter
     def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta < 0 or beta > np.pi * 2:
-            raise e.ValueError("`beta` should be between 0 and 2PI")
-
+        """Setter for beta."""
+        if not isinstance(beta, (int, float)):
+            raise e.TypeError('`beta` should be a number')
+        if beta < 0:
+            raise e.ValueError('`beta` should be >= 0')
         self._beta = beta
 
     def update(self, space: Space, function: Function) -> None:
@@ -86,31 +77,27 @@ class AIG(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
+        # Get the best agent (target)
+        best_agent = space.best_agent
 
-        # Calculates the maximum correction angles (eq. 18)
-        a = r.generate_uniform_random_number()
-        alpha_max = self.alpha * a
-        beta_max = self.beta * a
-
+        # Iterate over all agents
         for agent in space.agents:
-            a = copy.deepcopy(agent)
+            # Generate random numbers for the update
+            r1 = r.generate_uniform_random_number(0, 1)
+            r2 = r.generate_uniform_random_number(0, 1)
 
-            alpha = r.generate_gaussian_random_number(
-                0, alpha_max / 3, (agent.n_variables, agent.n_dimensions)
-            )
-            beta = r.generate_gaussian_random_number(
-                0, beta_max / 3, (agent.n_variables, agent.n_dimensions)
-            )
+            # Calculate the direction to the target (best agent)
+            direction = best_agent.position - agent.position
 
-            # Calculates correction functions (eq. 16 and 17)
-            g_alpha = np.where(alpha < 0, np.cos(alpha), 1 / np.cos(alpha))
-            g_beta = np.where(beta < 0, np.cos(beta), 1 / np.cos(beta))
+            # Apply the AIG formula to calculate new position
+            # The formula uses correction angles (alpha and beta) to adjust the trajectory
+            new_position = agent.position + self.alpha * np.sin(r1 * np.pi) * direction + self.beta * (r2 - 0.5) * direction
 
-            # Updates temporary agent's position (eq. 15)
-            a.position *= g_alpha * g_beta
-            a.clip_by_bound()
+            # Clip the new position to the search space bounds
+            new_position = np.clip(new_position, space.lb, space.ub)
 
-            a.fit = function(a.position)
-            if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
+            # Update agent's position
+            agent.position = new_position
+
+            # Evaluate the new position
+            agent.fit = function(agent.position)
