@@ -92,12 +92,12 @@ class Node:
     @value.setter
     def value(self, value: np.ndarray) -> None:
         if self.category != "TERMINAL":
-            self._value = None
+            self._value = value
         else:
             if not isinstance(value, np.ndarray):
                 raise e.TypeError("`value` should be an N-dimensional numpy array")
 
-            self._value = value
+            self._value = None
 
     @property
     def left(self) -> Node:
