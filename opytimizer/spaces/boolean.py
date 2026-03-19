@@ -18,9 +18,8 @@ class BooleanSpace(Space):
 
     """
 
-    def __init__(
-        self, n_agents: int, n_variables: int, mapping: Optional[List[str]] = None
-    ) -> None:
+    def __init__(self, n_agents: int, n_variables: int, mapping: Optional[List[
+        str]]=None) ->None:
         """Initialization method.
 
         Args:
@@ -29,20 +28,11 @@ class BooleanSpace(Space):
             mapping: String-based identifiers for mapping variables' names.
 
         """
-
-        logger.info("Overriding class: Space -> BooleanSpace.")
-
-        n_dimensions = 1
-        lower_bound = np.zeros(n_variables)
-        upper_bound = np.ones(n_variables)
-
-        super(BooleanSpace, self).__init__(
-            n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
-        )
-
-        self.build()
-
-        logger.info("Class overrided.")
+        # Call the parent class initializer
+        super().__init__(n_agents, n_variables, mapping)
+    
+        # Initialize agents with binary positions
+        self._initialize_agents()
 
     def _initialize_agents(self) -> None:
         """Initializes agents with their positions and defines a best agent."""
