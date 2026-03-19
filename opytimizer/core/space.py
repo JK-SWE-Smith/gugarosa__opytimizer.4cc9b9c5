@@ -155,7 +155,7 @@ class Space:
     def agents(self) -> List[Agent]:
         """list: Agents that belongs to the space."""
 
-        return self._agents
+        return self._agents.copy()
 
     @agents.setter
     def agents(self, agents: List[Agent]) -> None:
