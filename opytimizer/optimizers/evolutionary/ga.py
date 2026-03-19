@@ -140,7 +140,6 @@ class GA(Optimizer):
 
         r1 = r.generate_uniform_random_number()
         if r1 < self.p_crossover:
-            r2 = r.generate_uniform_random_number()
 
             alpha.position = r2 * father.position + (1 - r2) * mother.position
             beta.position = r2 * mother.position + (1 - r2) * father.position
