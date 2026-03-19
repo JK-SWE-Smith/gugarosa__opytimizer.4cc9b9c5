@@ -62,13 +62,12 @@ class GridSpace(Space):
 
     @step.setter
     def step(self, step: np.ndarray) -> None:
+        """TODO: Implement this function"""
+        step = np.asarray(step)
+    
         if not isinstance(step, np.ndarray):
             raise e.TypeError("`step` should be a numpy array")
-        if not step.shape:
-            step = np.expand_dims(step, -1)
-        if step.shape[0] != self.n_variables:
-            raise e.SizeError("`step` should be the same size as `n_variables`")
-
+    
         self._step = step
 
     @property
@@ -82,7 +81,7 @@ class GridSpace(Space):
         if not isinstance(grid, np.ndarray):
             raise e.TypeError("`grid` should be a numpy array")
 
-        self._grid = grid
+        self._grid = self._grid
 
     def _create_grid(self) -> None:
         """Creates a grid of possible search values."""
