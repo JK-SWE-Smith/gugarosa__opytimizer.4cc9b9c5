@@ -294,33 +294,45 @@ class LOA(Optimizer):
             space: A Space object containing meta-information.
 
         """
-
-        space.agents = [
-            Lion(
-                agent.n_variables,
-                agent.n_dimensions,
-                agent.lb,
-                agent.ub,
-                agent.position,
-                agent.fit,
+        # Calculate number of nomad lions
+        n_nomads = int(space.n_agents * self.N)
+    
+        # Calculate number of lions per pride
+        n_pride_lions = (space.n_agents - n_nomads) // self.P
+    
+        # Convert agents to Lion objects and set their properties
+        for i, agent in enumerate(space.agents):
+            # Create a Lion object from the agent
+            lion = Lion(
+                n_variables=agent.n_variables,
+                n_dimensions=agent.n_dimensions,
+                lower_bound=agent.lb,
+                upper_bound=agent.ub,
+                position=agent.position,
+                fit=agent.fit
             )
-            for agent in space.agents
-        ]
-
-        n_nomad = int(self.N * space.n_agents)
-        nomad_gender = d.generate_bernoulli_distribution(1 - self.S, n_nomad)
-
-        for i, agent in enumerate(space.agents[:n_nomad]):
-            agent.nomad = True
-            agent.female = bool(nomad_gender[i])
-
-        pride_gender = d.generate_bernoulli_distribution(
-            self.S, space.n_agents - n_nomad
-        )
-
-        for i, agent in enumerate(space.agents[n_nomad:]):
-            agent.female = bool(pride_gender[i])
-            agent.pride = i % self.P
+        
+            # Set nomad status
+            if i < n_nomads:
+                lion.nomad = True
+                lion.pride = 0
+            else:
+                lion.nomad = False
+                # Assign to pride
+                pride_idx = (i - n_nomads) // n_pride_lions
+                lion.pride = min(pride_idx, self.P - 1)
+        
+            # Set gender
+            lion.female = r.generate_uniform_random_number() < self.S
+        
+            # Set hunting group
+            if lion.female:
+                lion.group = r.generate_integer_random_number(high=4)
+            else:
+                lion.group = 0
+        
+            # Replace the agent with the Lion object
+            space.agents[i] = lion
 
     def _get_nomad_lions(self, agents: List[Lion]) -> List[Lion]:
         """Gets all nomad lions.
