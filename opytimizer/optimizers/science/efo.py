@@ -142,8 +142,6 @@ class EFO(Optimizer):
         if RI < 0:
             raise e.TypeError("`RI` should be >= 0")
 
-        self._RI = RI
-
     def _calculate_indexes(self, n_agents: int) -> Tuple[int, int, int]:
         """Calculates the indexes of positive, negative and neutral particles.
 
