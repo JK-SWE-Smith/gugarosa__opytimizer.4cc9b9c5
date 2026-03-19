@@ -157,7 +157,7 @@ class Opytimizer:
 
         args = signature(self.optimizer.evaluate).parameters
 
-        return [getattr(self, v) for v in args]
+        return [getattr(self, v) for v in args][::-1]
 
     @property
     def update_args(self) -> List[Any]:
@@ -170,7 +170,7 @@ class Opytimizer:
 
         args = signature(self.optimizer.update).parameters
 
-        return [getattr(self, v) for v in args]
+        return [getattr(self, v) for v in args][::-1]
 
     def evaluate(self, callbacks: List[Callback]) -> None:
         """Wraps the `evaluate` pipeline with its corresponding callbacks.
@@ -196,8 +196,6 @@ class Opytimizer:
         self.optimizer.update(*self.update_args)
         callbacks.on_update_after(*self.update_args)
 
-        # Regardless of callbacks or not, every update on the search space
-        # must meet the bounds limits
         self.space.clip_by_bound()
 
     def start(
