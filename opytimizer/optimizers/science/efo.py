@@ -77,8 +77,6 @@ class EFO(Optimizer):
     def negative_field(self, negative_field: float) -> None:
         if not isinstance(negative_field, (float, int)):
             raise e.TypeError("`negative_field` should be a float or integer")
-        if negative_field < 0 or negative_field > 1:
-            raise e.ValueError("`negative_field` should be between 0 and 1")
         if negative_field + self.positive_field > 1:
             raise e.ValueError(
                 "`negative_field` + `positive_field` should not exceed 1"
