@@ -63,8 +63,6 @@ class ConstrainedFunction(Function):
     def penalty(self, penalty: float) -> None:
         if not isinstance(penalty, (float, int)):
             raise e.TypeError("`penalty` should be a float or integer")
-        if penalty < 0:
-            raise e.ValueError("`penalty` should be >= 0")
 
         self._penalty = penalty
 
