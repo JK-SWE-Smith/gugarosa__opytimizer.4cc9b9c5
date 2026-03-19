@@ -58,8 +58,6 @@ class ES(Optimizer):
         if child_ratio < 0 or child_ratio > 1:
             raise e.ValueError("`child_ratio` should be between 0 and 1")
 
-        self._child_ratio = child_ratio
-
     @property
     def n_children(self) -> int:
         """Number of children."""
