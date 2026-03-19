@@ -64,8 +64,6 @@ class IWO(Optimizer):
         if min_seeds < 0:
             raise ex.ValueError("`min_seeds` should be >= 0")
 
-        self._min_seeds = min_seeds
-
     @property
     def max_seeds(self) -> int:
         """Maximum number of seeds."""
