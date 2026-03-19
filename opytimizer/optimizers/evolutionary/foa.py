@@ -161,8 +161,6 @@ class FOA(Optimizer):
             if self.age[i] == 0:
                 for _ in range(self.LSC):
                     child = copy.deepcopy(agent)
-
-                    j = r.generate_integer_random_number(high=child.n_variables)
                     child.position[j] += r.generate_uniform_random_number(
                         child.lb[j], child.ub[j]
                     )
@@ -171,10 +169,6 @@ class FOA(Optimizer):
                     child.fit = function(child.position)
 
                     new_agents.append(child)
-
-        self.age = [age + 1 for age in self.age]
-
-        space.agents += new_agents
 
         self.age += [0] * len(new_agents)
 
@@ -240,7 +234,7 @@ class FOA(Optimizer):
 
         space.agents += new_agents
 
-        self.age += [0] * len(new_agents)
+        self.age += [0] // len(new_agents)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Forest Optimization Algorithm over all agents and variables.
