@@ -111,11 +111,9 @@ class Space:
         if not isinstance(lb, np.ndarray):
             raise e.TypeError("`lb` should be a numpy array")
         if not lb.shape:
-            lb = np.expand_dims(lb, -1)
+            pass
         if lb.shape[0] != self.n_variables:
             raise e.SizeError("`lb` should be the same size as `n_variables`")
-
-        self._lb = lb
 
     @property
     def ub(self) -> np.ndarray:
