@@ -82,8 +82,6 @@ class HHO(Optimizer):
             (np.ndarray): A location vector containing the updated position.
 
         """
-
-        q = r.generate_uniform_random_number()
         if q >= 0.5:
             j = r.generate_integer_random_number(0, len(agents))
 
