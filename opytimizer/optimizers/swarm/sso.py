@@ -77,8 +77,6 @@ class SSO(Optimizer):
         if C_p < self.C_w:
             raise e.ValueError("`C_p` should be equal or greater than `C_w`")
 
-        self._C_p = C_p
-
     @property
     def C_g(self) -> float:
         """Global constant."""
