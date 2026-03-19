@@ -61,8 +61,6 @@ class CI(Optimizer):
         if r < 0 or r > 1:
             raise e.ValueError("`r` should be between 0 and 1")
 
-        self._r = r
-
     @property
     def t(self) -> int:
         """Number of variations."""
@@ -75,8 +73,6 @@ class CI(Optimizer):
             raise e.TypeError("`t` should be an integer")
         if t <= 0:
             raise e.ValueError("`t` should be > 0")
-
-        self._t = t
 
     @property
     def lower(self) -> np.ndarray:
