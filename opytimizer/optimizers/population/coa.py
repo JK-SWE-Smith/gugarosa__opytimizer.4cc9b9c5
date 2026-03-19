@@ -29,65 +29,69 @@ class COA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__()
 
-        logger.info("Overriding class: Optimizer -> COA.")
+        # Number of packs
+        self.n_p = params.get('n_p', 5)
 
-        super(COA, self).__init__()
+        # Number of coyotes per pack
+        self.n_c = params.get('n_c', 5)
 
-        self.n_p = 2
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        self.compile(space=None)
 
     @property
-    def n_p(self) -> int:
+    def n_p(self) ->int:
         """Number of packs."""
-
         return self._n_p
 
     @n_p.setter
-    def n_p(self, n_p: int) -> None:
-        if not isinstance(n_p, int):
-            raise e.TypeError("`n_p` should be an integer")
-        if n_p <= 0:
-            raise e.ValueError("`n_p` should be > 0")
-
+    def n_p(self, n_p: int) ->None:
+        """Setter for number of packs."""
+        if n_p < 1:
+            raise e.ValueError("'n_p' must be > 0")
         self._n_p = n_p
 
     @property
-    def n_c(self) -> int:
+    def n_c(self) ->int:
         """Number of coyotes per pack."""
-
         return self._n_c
 
     @n_c.setter
-    def n_c(self, n_c: int) -> None:
-        if not isinstance(n_c, int):
-            raise e.TypeError("`n_c` should be an integer")
-        if n_c <= 0:
-            raise e.ValueError("`n_c` should be > 0")
-
+    def n_c(self, n_c: int) ->None:
+        """Setter for number of coyotes per pack."""
+        if n_c < 1:
+            raise e.ValueError("'n_c' must be > 0")
         self._n_c = n_c
 
-    def compile(self, space: Space) -> None:
+    def compile(self, space: Space) ->None:
         """Compiles additional information that is used by this optimizer.
 
         Args:
             space: A Space object containing meta-information.
 
         """
+        # Total number of coyotes should be n_p * n_c
+        if space.n_agents != self.n_p * self.n_c:
+            raise e.SizeError(
+                f"Total number of agents ({space.n_agents}) must be equal to n_p * n_c ({self.n_p * self.n_c})"
+            )
 
-        self.n_c = space.n_agents // self.n_p
+        # Create an array to hold the pack index for each coyote
+        self.pack_indices = np.zeros(space.n_agents, dtype=int)
 
-    def _get_agents_from_pack(self, agents: List[Agent], index: int) -> List[Agent]:
+        # Assign coyotes to packs
+        for i in range(space.n_agents):
+            self.pack_indices[i] = i // self.n_c
+
+    def _get_agents_from_pack(self, agents: List[Agent], index: int) ->List[
+        Agent]:
         """Gets a set of agents from a specified pack.
 
         Args:
@@ -98,38 +102,41 @@ class COA(Optimizer):
             (List[Agent]): A sorted list of agents that belongs to the specified pack.
 
         """
+        # Get agents that belong to the specified pack
+        pack_agents = [agents[i] for i in range(len(agents)) if self.pack_indices[i] == index]
 
-        start, end = index * self.n_c, (index + 1) * self.n_c
+        # Sort by fitness (best first)
+        pack_agents.sort(key=lambda x: x.fit)
 
-        if (index + 1) == self.n_p:
-            return sorted(agents[start:], key=lambda x: x.fit)
+        return pack_agents
 
-        return sorted(agents[start:end], key=lambda x: x.fit)
-
-    def _transition_packs(self, agents: List[Agent]) -> None:
+    def _transition_packs(self, agents: List[Agent]) ->None:
         """Transits coyotes between packs (eq. 4).
 
         Args:
             agents: List of agents.
 
         """
+        n_agents = len(agents)
 
-        p_e = 0.005 * len(agents)
-        r1 = r.generate_uniform_random_number()
+        # For each coyote, try to transition to another pack
+        for i in range(n_agents):
+            # Generate random probability
+            probs = r.generate_uniform_random_number(2, 1)
 
-        if r1 < p_e:
-            p1 = r.generate_integer_random_number(high=self.n_p)
-            p2 = r.generate_integer_random_number(high=self.n_p)
+            # If probability is less than 1/NC (eq. 4), transition to another pack
+            if probs[0] < 1.0 / self.n_c:
+                # Select a different pack
+                old_pack = self.pack_indices[i]
+                new_pack = old_pack
 
-            c1 = r.generate_integer_random_number(high=self.n_c)
-            c2 = r.generate_integer_random_number(high=self.n_c)
+                while new_pack == old_pack:
+                    new_pack = r.generate_integer_random_number(0, self.n_p)
 
-            i = self.n_c * p1 + c1
-            j = self.n_c * p2 + c2
+                # Move coyote to new pack
+                self.pack_indices[i] = new_pack
 
-            agents[i], agents[j] = copy.deepcopy(agents[j]), copy.deepcopy(agents[i])
-
-    def update(self, space: Space, function: Function) -> None:
+    def update(self, space: Space, function: Function) ->None:
         """Wraps Coyote Optimization Algorithm over all agents and variables.
 
         Args:
@@ -137,41 +144,57 @@ class COA(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
+        n_agents = space.n_agents
+        n_variables = space.n_variables
+        lower_bound = space.agents[0].position.lower_bound
+        upper_bound = space.agents[0].position.upper_bound
 
-        for i in range(self.n_p):
-            pack_agents = self._get_agents_from_pack(space.agents, i)
+        # Iterate over packs
+        for p in range(self.n_p):
+            # Get agents from current pack
+            pack_agents = self._get_agents_from_pack(space.agents, p)
 
-            # Gathers the alpha coyote (eq. 5)
+            # Get the alpha (best) coyote of the pack
             alpha = pack_agents[0]
 
-            # Computes the cultural tendency (eq. 6)
-            tendency = np.median(
-                np.array([agent.position for agent in pack_agents]), axis=0
-            )
+            # Get the best coyote ever (global best)
+            best_agent = min(space.agents, key=lambda x: x.fit)
 
+            # Iterate over coyotes in the pack
             for agent in pack_agents:
-                a = copy.deepcopy(agent)
+                # Get the index of this agent in the space.agents list
+                idx = space.agents.index(agent)
 
-                cr1 = r.generate_integer_random_number(high=len(pack_agents))
-                cr2 = r.generate_integer_random_number(high=len(pack_agents))
+                # Calculate new position (hunting)
+                # Eq. 5: social organization
+                # Eq. 6: cultural tendency
+                # Eq. 7: environmental factor
 
-                lambda_1 = alpha.position - pack_agents[cr1].position
-                lambda_2 = tendency - pack_agents[cr2].position
+                # Generate random numbers for the three components
+                r1 = r.generate_uniform_random_number(n_variables, 1)
+                r2 = r.generate_uniform_random_number(n_variables, 1)
+                r3 = r.generate_uniform_random_number(n_variables, 1)
 
-                r1 = r.generate_uniform_random_number()
-                r2 = r.generate_uniform_random_number()
+                # Social organization (alpha influence)
+                social = r1 * (alpha.position - agent.position)
 
-                # Updates the social condition (eq. 12)
-                a.position += r1 * lambda_1 + r2 * lambda_2
-                a.clip_by_bound()
+                # Cultural tendency (best ever influence)
+                cultural = r2 * (best_agent.position - agent.position)
 
-                # Evaluates the agent (eq. 13)
-                a.fit = function(a.position)
+                # Environmental factor (random movement)
+                environmental = r3 * (r.generate_uniform_random_number(n_variables, 1) * (upper_bound - lower_bound) + lower_bound)
 
-                # If the new potision is better than current agent's position (eq. 14)
-                if a.fit < agent.fit:
-                    agent.position = copy.deepcopy(a.position)
-                    agent.fit = copy.deepcopy(a.fit)
+                # New position = current + social + cultural + environmental (scaled)
+                new_position = agent.position + social + cultural + environmental
 
-            # Performs transition between packs (eq. 4)
-            self._transition_packs(space.agents)
+                # Clip to bounds
+                new_position = np.clip(new_position, lower_bound, upper_bound)
+
+                # Update agent position
+                agent.position = new_position
+
+                # Evaluate fitness
+                agent.fit = function(agent.position)
+
+        # Apply pack transition (eq. 4)
+        self._transition_packs(space.agents)
