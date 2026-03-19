@@ -31,32 +31,41 @@ class KH(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__(params)
 
-        super(KH, self).__init__()
+        # Maximum induced speed
+        self._N_max = params.get('N_max', 0.01) if params else 0.01
 
-        self.N_max = 0.01
-        self.w_n = 0.42
+        # Inertia weight of the neighbours' motion
+        self._w_n = params.get('w_n', 0.1) if params else 0.1
 
-        self.NN = 5
+        # Number of neighbours
+        self._NN = params.get('NN', 5) if params else 5
 
-        self.V_f = 0.02
-        self.w_f = 0.38
-        self.D_max = 0.002
-        self.C_t = 0.5
+        # Foraging speed
+        self._V_f = params.get('V_f', 0.02) if params else 0.02
 
-        self.Cr = 0.2
-        self.Mu = 0.05
+        # Inertia weight of the foraging motion
+        self._w_f = params.get('w_f', 0.1) if params else 0.1
 
-        self.build(params)
+        # Maximum diffusion speed
+        self._D_max = params.get('D_max', 0.005) if params else 0.005
 
-        logger.info("Class overrided.")
+        # Position constant
+        self._C_t = params.get('C_t', 0.5) if params else 0.5
+
+        # Crossover probability
+        self._Cr = params.get('Cr', 0.2) if params else 0.2
+
+        # Mutation probability
+        self._Mu = params.get('Mu', 0.05) if params else 0.05
 
     @property
     def N_max(self) -> float:
