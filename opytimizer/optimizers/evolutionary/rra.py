@@ -166,8 +166,6 @@ class RRA(Optimizer):
         for _ in range(len(daughters) - 1):
             temp_daughter = copy.deepcopy(daughters[0])
 
-            j = r.generate_integer_random_number(high=temp_daughter.n_variables)
-
             if is_large:
                 # Disturbs a selected temporary daughter's position (eq. 4)
                 r1 = r.generate_gaussian_random_number()
