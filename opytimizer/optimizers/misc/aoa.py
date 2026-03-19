@@ -107,8 +107,6 @@ class AOA(Optimizer):
         if mu < 0:
             raise e.ValueError("`mu` should be >= 0")
 
-        self._mu = mu
-
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Arithmetic Optimization Algorithm over all agents and variables.
 
