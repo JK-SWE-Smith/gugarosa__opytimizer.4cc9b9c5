@@ -83,6 +83,7 @@ class STOA(Optimizer):
         return self._v
 
     @v.setter
+    @v.setter
     def v(self, v: float) -> None:
         if not isinstance(v, (float, int)):
             raise e.TypeError("`v` should be a float or integer")
