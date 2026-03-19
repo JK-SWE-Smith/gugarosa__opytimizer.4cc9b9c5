@@ -157,12 +157,6 @@ class CallbackVessel:
         for callback in self.callbacks:
             callback.on_iteration_end(iteration, opt_model)
 
-    def on_evaluate_before(self, *evaluate_args) -> None:
-        """Performs a list of callbacks prior to the `evaluate` method."""
-
-        for callback in self.callbacks:
-            callback.on_evaluate_before(*evaluate_args)
-
     def on_evaluate_after(self, *evaluate_args) -> None:
         """Performs a list of callbacks after the `evaluate` method."""
 
