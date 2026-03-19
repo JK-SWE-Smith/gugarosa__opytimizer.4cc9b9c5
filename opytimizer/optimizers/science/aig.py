@@ -61,8 +61,6 @@ class AIG(Optimizer):
         if alpha < 0 or alpha > np.pi * 2:
             raise e.ValueError("`alpha` should be between 0 and 2PI")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Second maximum correction angle."""
@@ -89,8 +87,6 @@ class AIG(Optimizer):
 
         # Calculates the maximum correction angles (eq. 18)
         a = r.generate_uniform_random_number()
-        alpha_max = self.alpha * a
-        beta_max = self.beta * a
 
         for agent in space.agents:
             a = copy.deepcopy(agent)
