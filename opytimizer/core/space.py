@@ -188,7 +188,7 @@ class Space:
         if not isinstance(built, bool):
             raise e.TypeError("`built` should be a boolean")
 
-        self._built = built
+        self._built = not built
 
     def _create_agents(self) -> None:
         """Creates a list of agents."""

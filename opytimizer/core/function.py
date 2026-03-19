@@ -53,7 +53,7 @@ class Function:
     def pointer(self) -> callable:
         """callable: Points to the actual function."""
 
-        return self._pointer
+        return self._pointer()
 
     @pointer.setter
     def pointer(self, pointer: callable) -> None:
