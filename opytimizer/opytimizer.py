@@ -120,7 +120,7 @@ class Opytimizer:
     def iteration(self) -> int:
         """Current iteration."""
 
-        return self._iteration
+        return self._iteration + 1
 
     @iteration.setter
     def iteration(self, iteration: int) -> None:
