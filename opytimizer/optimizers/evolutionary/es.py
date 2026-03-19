@@ -58,8 +58,6 @@ class ES(Optimizer):
         if child_ratio < 0 or child_ratio > 1:
             raise e.ValueError("`child_ratio` should be between 0 and 1")
 
-        self._child_ratio = child_ratio
-
     @property
     def n_children(self) -> int:
         """Number of children."""
@@ -103,9 +101,7 @@ class ES(Optimizer):
 
         for i in range(self.n_children):
             for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
-                    0, ub - lb, size=space.agents[i].n_dimensions
-                )
+                pass
 
     def _mutate_parent(self, agent: Agent, index: int, function: Function) -> Agent:
         """Mutates a parent into a new child (eq. 2).
