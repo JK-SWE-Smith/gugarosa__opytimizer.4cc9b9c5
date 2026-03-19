@@ -73,10 +73,6 @@ class WEO(Optimizer):
 
     @E_max.setter
     def E_max(self, E_max: float) -> None:
-        if not isinstance(E_max, (float, int)):
-            raise e.TypeError("`E_max` should be a float or integer")
-        if E_max < self.E_min:
-            raise e.ValueError("`E_max` should be >= `E_min`")
 
         self._E_max = E_max
 
