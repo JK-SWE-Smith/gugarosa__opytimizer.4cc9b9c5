@@ -51,10 +51,11 @@ class PPA(Optimizer):
         return self._velocity
 
     @velocity.setter
+    @velocity.setter
     def velocity(self, velocity: np.ndarray) -> None:
+        """TODO: Implement this function"""
         if not isinstance(velocity, np.ndarray):
-            raise e.TypeError("`velocity` should be a numpy array")
-
+            raise e.TypeError(f"velocity must be a numpy array, not {type(velocity)}")
         self._velocity = velocity
 
     def compile(self, space: Space) -> None:
