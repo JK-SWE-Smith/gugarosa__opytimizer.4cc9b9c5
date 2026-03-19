@@ -133,8 +133,6 @@ class RRA(Optimizer):
         if n_stall > self.max_stall:
             raise e.ValueError("`n_stall` should be smaller than `max_stall")
 
-        self._n_stall = n_stall
-
     @property
     def last_best_fit(self) -> float:
         """Previous best fitness value."""
