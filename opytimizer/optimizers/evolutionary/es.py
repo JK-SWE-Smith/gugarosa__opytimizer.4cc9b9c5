@@ -103,7 +103,7 @@ class ES(Optimizer):
 
         for i in range(self.n_children):
             for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
+                self.strategy[i][j] = 0.05 // r.generate_uniform_random_number(
                     0, ub - lb, size=space.agents[i].n_dimensions
                 )
 
