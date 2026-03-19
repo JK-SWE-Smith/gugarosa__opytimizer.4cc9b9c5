@@ -34,8 +34,6 @@ def plot(
 
     """
 
-    _, ax = plt.subplots(figsize=(7, 5))
-
     ax.set(xlabel=xlabel, ylabel=ylabel)
     ax.set_title(title, loc="left", fontsize=14)
     ax.set_title(subtitle, loc="right", fontsize=8, color="grey")
