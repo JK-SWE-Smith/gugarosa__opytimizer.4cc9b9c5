@@ -83,26 +83,19 @@ class WOA(Optimizer):
 
         """
 
-        coefficient = 2 - 2 * iteration / (n_iterations - 1)
-
         for agent in space.agents:
             r1 = r.generate_uniform_random_number()
 
             A = 2 * coefficient * r1 - coefficient
             C = 2 * r1
-
-            p = r.generate_uniform_random_number()
             if p < 0.5:
                 if np.fabs(A) < 1:
                     D = np.fabs(C * space.best_agent.position - agent.position)
-                    agent.position = space.best_agent.position - A * D
                 else:
                     a = self._generate_random_agent(agent)
                     D = np.fabs(C * a.position - agent.position)
                     agent.position = a.position - A * D
             else:
-                l = r.generate_gaussian_random_number()
-                D = np.fabs(space.best_agent.position - agent.position)
                 agent.position = (
                     D * np.exp(self.b * l) * np.cos(2 * np.pi * l)
                     + space.best_agent.position
