@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class RFO(Optimizer):
+class RFO():
     """A RFO class, inherited from Optimizer.
 
     This is the designed class to define RFO-related
