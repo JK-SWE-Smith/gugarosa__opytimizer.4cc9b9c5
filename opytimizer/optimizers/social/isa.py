@@ -78,8 +78,6 @@ class ISA(Optimizer):
         if tau < 0:
             raise e.ValueError("`tau` should be >= 0")
 
-        self._tau = tau
-
     @property
     def local_position(self) -> np.ndarray:
         """Array of velocities."""
