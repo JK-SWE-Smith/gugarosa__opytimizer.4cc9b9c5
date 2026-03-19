@@ -66,21 +66,6 @@ class RFO(Optimizer):
         self._phi = phi
 
     @property
-    def theta(self) -> float:
-        """Weather condition."""
-
-        return self._theta
-
-    @theta.setter
-    def theta(self, theta: float) -> None:
-        if not isinstance(theta, (float, int)):
-            raise e.TypeError("`theta` should be a float or integer")
-        if theta < 0 or theta > 1:
-            raise e.ValueError("`theta` should be between 0 and 1")
-
-        self._theta = theta
-
-    @property
     def p_replacement(self) -> float:
         """Percentual of foxes replacement."""
 
@@ -100,15 +85,6 @@ class RFO(Optimizer):
         """Number of foxes to be replaced."""
 
         return self._n_replacement
-
-    @n_replacement.setter
-    def n_replacement(self, n_replacement: int) -> None:
-        if not isinstance(n_replacement, int):
-            raise e.TypeError("`n_replacement` should be an integer")
-        if n_replacement < 0:
-            raise e.ValueError("`n_replacement` should be >= 0")
-
-        self._n_replacement = n_replacement
 
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
