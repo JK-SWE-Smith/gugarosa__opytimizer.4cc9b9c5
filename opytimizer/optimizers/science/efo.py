@@ -84,8 +84,6 @@ class EFO(Optimizer):
                 "`negative_field` + `positive_field` should not exceed 1"
             )
 
-        self._negative_field = negative_field
-
     @property
     def ps_ratio(self) -> float:
         """Probability of selecting eletromagnets."""
