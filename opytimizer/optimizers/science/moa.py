@@ -75,8 +75,6 @@ class MOA(Optimizer):
         if rho < 0:
             raise e.ValueError("`rho` should be >= 0")
 
-        self._rho = rho
-
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
 
