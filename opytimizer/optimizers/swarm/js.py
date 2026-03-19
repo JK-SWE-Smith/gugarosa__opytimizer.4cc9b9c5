@@ -90,8 +90,6 @@ class JS(Optimizer):
         if gamma <= 0:
             raise e.ValueError("`gamma` should be > 0")
 
-        self._gamma = gamma
-
     def _initialize_chaotic_map(self, agents: List[Agent]) -> None:
         """Initializes a set of agents using a logistic chaotic map.
 
@@ -175,13 +173,6 @@ class JS(Optimizer):
         """
 
         r1 = r.generate_uniform_random_number()
-
-        if agent_i.fit >= agent_j.fit:
-            # Determines its direction (eq. 15 - top)
-            d = agent_j.position - agent_i.position
-        else:
-            # Determines its direction (eq. 15 - bottom)
-            d = agent_i.position - agent_j.position
 
         motion = r1 * d
 
