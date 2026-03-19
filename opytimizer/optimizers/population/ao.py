@@ -81,8 +81,6 @@ class AO(Optimizer):
         if delta < 0:
             raise e.ValueError("`delta` should be >= 0")
 
-        self._delta = delta
-
     @property
     def n_cycles(self) -> int:
         """Number of cycles."""
@@ -108,8 +106,6 @@ class AO(Optimizer):
     def U(self, U: float) -> None:
         if not isinstance(U, (float, int)):
             raise e.TypeError("`U` should be a float or integer")
-        if U < 0:
-            raise e.ValueError("`U` should be >= 0")
 
         self._U = U
 
