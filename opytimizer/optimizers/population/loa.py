@@ -240,8 +240,6 @@ class LOA(Optimizer):
         if R < 0 or R > 1:
             raise e.ValueError("`R` should be between 0 and 1")
 
-        self._R = R
-
     @property
     def I(self) -> float:
         """Immigrate rate."""
