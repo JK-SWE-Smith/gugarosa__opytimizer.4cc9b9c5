@@ -228,8 +228,6 @@ class CheckpointCallback(Callback):
         if frequency < 0:
             raise e.ValueError("`frequency` should be >= 0")
 
-        self._frequency = frequency
-
     def on_iteration_end(self, iteration: int, opt_model: Opytimizer) -> None:
         """Performs a callback whenever an iteration ends.
 
