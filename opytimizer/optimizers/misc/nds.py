@@ -28,21 +28,16 @@ class NDS(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        super(NDS, self).__init__()
-
+        super().__init__(params)
+    
         self.n_pareto_points = 0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
 
     @property
     def n_pareto_points(self) -> int:
