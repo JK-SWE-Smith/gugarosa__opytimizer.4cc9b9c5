@@ -139,6 +139,23 @@ class BWO(Optimizer):
         return alpha
 
     def update(self, space: Space, function: Function) -> None:
+        space.agents = space.agents[:n_agents]
+        n_mutate = int(n_agents * self.pm)
+        agents2 = []
+        space.agents.sort(key=lambda x: x.fit)
+
+        space.agents += agents2
+        n_cannibals = int(n_agents * self.cr)
+
+        for _ in range(0, n_mutate):
+            idx = int(r.generate_uniform_random_number(0, n_reproduct))
+
+            alpha = self._mutation(agents1[idx])
+            alpha.clip_by_bound()
+
+            alpha.fit = function(alpha.position)
+
+            agents2.extend([alpha])
         """Wraps Black Widow Optimization over all agents and variables.
 
         Args:
@@ -148,16 +165,8 @@ class BWO(Optimizer):
         """
 
         n_agents = len(space.agents)
-        n_variables = space.n_variables
-
-        n_reproduct = int(n_agents * self.pp)
-        n_cannibals = int(n_agents * self.cr)
-        n_mutate = int(n_agents * self.pm)
-
-        space.agents.sort(key=lambda x: x.fit)
 
         agents1 = copy.deepcopy(space.agents[:n_reproduct])
-        agents2 = []
 
         for _ in range(0, n_reproduct):
             idx = r.generate_uniform_random_number(0, n_agents, size=2)
@@ -183,17 +192,8 @@ class BWO(Optimizer):
 
             # Extending auxiliary population with the number of cannibals (s. 3.3)
             agents2.extend(new_agents[:n_cannibals])
+        n_variables = space.n_variables
 
-        for _ in range(0, n_mutate):
-            idx = int(r.generate_uniform_random_number(0, n_reproduct))
+        n_reproduct = int(n_agents * self.pp)
 
-            alpha = self._mutation(agents1[idx])
-            alpha.clip_by_bound()
-
-            alpha.fit = function(alpha.position)
-
-            agents2.extend([alpha])
-
-        space.agents += agents2
         space.agents.sort(key=lambda x: x.fit)
-        space.agents = space.agents[:n_agents]
