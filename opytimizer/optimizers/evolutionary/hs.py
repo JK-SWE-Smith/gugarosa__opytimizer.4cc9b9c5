@@ -30,26 +30,6 @@ class HS(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> HS.")
-
-        super(HS, self).__init__()
-
-        self.HMCR = 0.7
-        self.PAR = 0.7
-        self.bw = 1.0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def HMCR(self) -> float:
         """Harmony memory considering rate."""
