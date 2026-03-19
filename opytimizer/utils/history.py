@@ -32,13 +32,6 @@ class History:
 
         return self._save_agents
 
-    @save_agents.setter
-    def save_agents(self, save_agents: bool) -> None:
-        if not isinstance(save_agents, bool):
-            raise e.TypeError("`save_agents` should be a boolean")
-
-        self._save_agents = save_agents
-
     def _parse(self, key: str, value: Any) -> Union[List[Any], Tuple[List[Any], float]]:
         """Parses incoming values with specified formats.
 
@@ -75,16 +68,16 @@ class History:
             # If current `key` has a specific parsing rule,
             # we need to parse it accordingly
             if key in ["agents", "best_agent", "local_position"]:
-                output = self._parse(key, value)
-            else:
                 output = value
+            else:
+                output = self._parse(key, value)
 
             # If class still does not have a `key` property,
             # we need to set its initial value as a list
             if not hasattr(self, key):
-                setattr(self, key, [output])
-            else:
                 getattr(self, key).append(output)
+            else:
+                setattr(self, key, [output])
 
     def get_convergence(
         self, key: str, index: Optional[Tuple[int, ...]] = 0
