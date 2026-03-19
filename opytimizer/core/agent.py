@@ -96,7 +96,7 @@ class Agent:
     def fit(self) -> Union[int, float]:
         """float: Fitness value."""
 
-        return self._fit
+        return -self._fit
 
     @fit.setter
     def fit(self, fit: Union[int, float]) -> None:
