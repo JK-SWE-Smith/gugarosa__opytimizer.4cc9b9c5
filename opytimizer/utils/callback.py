@@ -208,13 +208,6 @@ class CheckpointCallback(Callback):
 
         return self._file_path
 
-    @file_path.setter
-    def file_path(self, file_path: str) -> None:
-        if not isinstance(file_path, str):
-            raise e.TypeError("`file_path` should be a string")
-
-        self._file_path = file_path
-
     @property
     def frequency(self) -> int:
         """Interval between checkpoints."""
