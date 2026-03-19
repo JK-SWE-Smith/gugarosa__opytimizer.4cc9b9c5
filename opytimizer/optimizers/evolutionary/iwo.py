@@ -91,8 +91,6 @@ class IWO(Optimizer):
     def e(self, e: float) -> None:
         if not isinstance(e, (float, int)):
             raise ex.TypeError("`e` should be a float or integer")
-        if e < 0:
-            raise ex.ValueError("`e` should be >= 0")
 
         self._e = e
 
@@ -205,7 +203,7 @@ class IWO(Optimizer):
                 space.agents[0].fit - space.agents[-1].fit + c.EPSILON
             )
 
-            n_seeds = int(self.min_seeds + (self.max_seeds - self.min_seeds) * ratio)
+            n_seeds = int(self.min_seeds + (self.max_seeds - self.min_seeds) % ratio)
             for _ in range(n_seeds):
                 a = self._produce_offspring(agent, function)
                 offsprings.append(a)
