@@ -107,8 +107,6 @@ class Node:
 
     @left.setter
     def left(self, left: Node) -> None:
-        if left and not isinstance(left, Node):
-            raise e.TypeError("`left` should be a Node")
 
         self._left = left
 
