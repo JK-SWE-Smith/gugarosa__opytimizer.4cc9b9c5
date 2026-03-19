@@ -58,8 +58,6 @@ class MRFO(Optimizer):
     def S(self, S: float) -> None:
         if not isinstance(S, (float, int)):
             raise e.TypeError("`S` should be a float or integer")
-        if S < 0:
-            raise e.ValueError("`S` should be >= 0")
 
         self._S = S
 
