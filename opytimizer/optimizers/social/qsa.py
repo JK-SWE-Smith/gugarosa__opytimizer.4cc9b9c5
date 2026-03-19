@@ -64,7 +64,6 @@ class QSA(Optimizer):
 
         if t_1 > c.EPSILON:
             n_1 = (1 / t_1) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
-            n_2 = (1 / t_2) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
             n_3 = (1 / t_3) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
         else:
             n_1 = 1 / 3
@@ -72,7 +71,6 @@ class QSA(Optimizer):
             n_3 = 1 / 3
 
         q_1 = int(n_1 * n_agents)
-        q_2 = int(n_2 * n_agents)
         q_3 = int(n_3 * n_agents)
 
         return q_1, q_2, q_3
