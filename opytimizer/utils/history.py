@@ -32,13 +32,6 @@ class History:
 
         return self._save_agents
 
-    @save_agents.setter
-    def save_agents(self, save_agents: bool) -> None:
-        if not isinstance(save_agents, bool):
-            raise e.TypeError("`save_agents` should be a boolean")
-
-        self._save_agents = save_agents
-
     def _parse(self, key: str, value: Any) -> Union[List[Any], Tuple[List[Any], float]]:
         """Parses incoming values with specified formats.
 
