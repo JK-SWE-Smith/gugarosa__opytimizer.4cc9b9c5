@@ -74,15 +74,6 @@ class AO(Optimizer):
 
         return self._delta
 
-    @delta.setter
-    def delta(self, delta: float) -> None:
-        if not isinstance(delta, (float, int)):
-            raise e.TypeError("`delta` should be a float or integer")
-        if delta < 0:
-            raise e.ValueError("`delta` should be >= 0")
-
-        self._delta = delta
-
     @property
     def n_cycles(self) -> int:
         """Number of cycles."""
