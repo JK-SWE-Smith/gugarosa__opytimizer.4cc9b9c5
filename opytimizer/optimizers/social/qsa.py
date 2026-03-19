@@ -105,22 +105,6 @@ class QSA(Optimizer):
         for i, agent in enumerate(agents):
             a = copy.deepcopy(agent)
 
-            if i < q_1:
-                if i == 0:
-                    case = 1
-
-                A = copy.deepcopy(A_1)
-            elif q_1 <= i < q_1 + q_2:
-                if i == q_1:
-                    case = 1
-
-                A = copy.deepcopy(A_2)
-            else:
-                if i == q_1 + q_2:
-                    case = 1
-
-                A = copy.deepcopy(A_3)
-
             alpha = r.generate_uniform_random_number(-1, 1)
             E = r.generate_gamma_random_number(
                 1, 0.5, (agent.n_variables, agent.n_dimensions)
@@ -220,17 +204,6 @@ class QSA(Optimizer):
                     agent.fit = copy.deepcopy(a.fit)
 
     def _business_three(self, agents: List[Agent], function: Function) -> None:
-        """Performs the third business phase.
-
-        Args:
-            agents: List of agents.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        agents.sort(key=lambda x: x.fit)
-
-        pr = [i / len(agents) for i in range(1, len(agents) + 1)]
 
         for i, agent in enumerate(agents):
             a = copy.deepcopy(agent)
@@ -250,6 +223,17 @@ class QSA(Optimizer):
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
                     agent.fit = copy.deepcopy(a.fit)
+
+        pr = [i / len(agents) for i in range(1, len(agents) + 1)]
+        """Performs the third business phase.
+
+        Args:
+            agents: List of agents.
+            function: A Function object that will be used as the objective function.
+
+        """
+
+        agents.sort(key=lambda x: x.fit)
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
