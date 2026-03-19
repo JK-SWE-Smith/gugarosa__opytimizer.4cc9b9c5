@@ -449,8 +449,6 @@ class SGHS(HS):
     def bw_min(self, bw_min: float) -> None:
         if not isinstance(bw_min, (float, int)):
             raise e.TypeError("`bw_min` should be a float or integer")
-        if bw_min < 0:
-            raise e.ValueError("`bw_min` should be >= 0")
 
         self._bw_min = bw_min
 
