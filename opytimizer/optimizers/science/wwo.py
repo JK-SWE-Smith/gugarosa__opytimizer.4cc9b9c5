@@ -96,8 +96,6 @@ class WWO(Optimizer):
         if beta < 0:
             raise e.ValueError("`beta` should be >= 0")
 
-        self._beta = beta
-
     @property
     def k_max(self) -> int:
         """Maximum number of breakings."""
