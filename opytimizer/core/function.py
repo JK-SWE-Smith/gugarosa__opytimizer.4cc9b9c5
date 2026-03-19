@@ -57,10 +57,6 @@ class Function:
 
     @pointer.setter
     def pointer(self, pointer: callable) -> None:
-        if not callable(pointer):
-            raise e.TypeError("`pointer` should be a callable")
-        if len(signature(pointer).parameters) > 1:
-            raise e.ArgumentError("`pointer` should only have 1 argument")
 
         self._pointer = pointer
 
