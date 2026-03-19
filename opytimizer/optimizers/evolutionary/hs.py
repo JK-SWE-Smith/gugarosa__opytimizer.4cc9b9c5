@@ -133,17 +133,12 @@ class HS(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        agent = self._generate_new_harmony(space.agents)
         agent.clip_by_bound()
-
-        agent.fit = function(agent.position)
 
         space.agents.sort(key=lambda x: x.fit)
 
         if agent.fit < space.agents[-1].fit:
             space.agents[-1].position = copy.deepcopy(agent.position)
-            space.agents[-1].fit = copy.deepcopy(agent.fit)
 
 
 class IHS(HS):
