@@ -172,22 +172,6 @@ class GCO(Optimizer):
 
                 self.life[i] += 10
 
-    def _light_zone(self, agents: List[Agent]) -> None:
-        """Performs the light-zone update process (alg. 1).
-
-        Args:
-            agents: List of agents.
-
-        """
-
-        fits = [agent.fit for agent in agents]
-        min_fit, max_fit = np.min(fits), np.max(fits)
-
-        for i, agent in enumerate(agents):
-            self.life[i] = 10
-            life_fit = (agent.fit - max_fit) / (min_fit - max_fit + c.EPSILON)
-            self.life[i] += 10 * life_fit
-
     def update(self, space: Space, function: Function) -> None:
         """Wraps Germinal Center Optimization over all agents and variables.
 
