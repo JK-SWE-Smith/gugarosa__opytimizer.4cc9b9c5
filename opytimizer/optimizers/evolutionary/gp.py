@@ -20,7 +20,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class GP(Optimizer):
+class GP():
     """A GP class, inherited from Optimizer.
 
     This is the designed class to define GP-related
