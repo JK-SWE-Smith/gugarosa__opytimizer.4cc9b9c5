@@ -146,8 +146,6 @@ class KH(Optimizer):
         if D_max < 0:
             raise e.ValueError("`D_max` should be >= 0")
 
-        self._D_max = D_max
-
     @property
     def C_t(self) -> float:
         """Position constant."""
