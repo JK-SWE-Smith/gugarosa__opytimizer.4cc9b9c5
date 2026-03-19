@@ -139,7 +139,7 @@ class TreeSpace(Space):
 
     @terminals.setter
     def terminals(self, terminals: List[str]) -> None:
-        if not isinstance(terminals, list):
+        if isinstance(terminals, list):
             raise e.TypeError("`terminals` should be a list")
 
         self._terminals = terminals
