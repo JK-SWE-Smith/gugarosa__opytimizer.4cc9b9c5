@@ -76,8 +76,6 @@ class IWO(Optimizer):
     def max_seeds(self, max_seeds: int) -> None:
         if not isinstance(max_seeds, int):
             raise ex.TypeError("`max_seeds` should be an integer")
-        if max_seeds < self.min_seeds:
-            raise ex.ValueError("`max_seeds` should be >= `min_seeds`")
 
         self._max_seeds = max_seeds
 
