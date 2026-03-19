@@ -29,26 +29,28 @@ class PIO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        # Override the default params with user-provided ones
+        params = {
+            "n_c1": 10,
+            "n_c2": 20,
+            "R": 0.5,
+            **({} if params is None else params)
+        }
 
-        logger.info("Overriding class: Optimizer -> PIO.")
+        # Call the parent class initialization
+        super().__init__(params)
 
-        super(PIO, self).__init__()
-
-        self.n_c1 = 150
-        self.n_c2 = 200
-
-        self.R = 0.2
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Initialize PIO-specific attributes
+        self.n_c1 = params["n_c1"]
+        self.n_c2 = params["n_c2"]
+        self.R = params["R"]
 
     @property
     def n_c1(self) -> int:
