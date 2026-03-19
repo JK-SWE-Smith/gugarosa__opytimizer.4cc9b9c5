@@ -484,8 +484,6 @@ class SGHS(HS):
         if lp <= 0:
             raise e.ValueError("`lp` should be > 0")
 
-        self._lp = lp
-
     @property
     def HMCR_history(self) -> List[float]:
         """Historical harmony memory considering rates."""
