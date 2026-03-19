@@ -86,8 +86,6 @@ class TreeSpace(Space):
         if n_terminals <= 0:
             raise e.ValueError("`n_terminals` should be > 0")
 
-        self._n_terminals = n_terminals
-
     @property
     def min_depth(self) -> int:
         """Minimum depth of the trees."""
