@@ -124,16 +124,10 @@ class CEM(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
         for agent in agents:
-            for j, (m, s) in enumerate(zip(self.mean, self.std)):
-                agent.position[j] = r.generate_gaussian_random_number(
-                    m, s, agent.n_dimensions
-                )
-
-            agent.clip_by_bound()
-
-            agent.fit = function(agent.position)
+            agent.position = np.random.normal(self.mean, self.std)
+            agent.position = np.clip(agent.position, agent.lb, agent.ub)
+            agent.fit = function(agent)
 
     def _update_mean(self, updates: np.ndarray) -> np.ndarray:
         """Calculates and updates mean.
