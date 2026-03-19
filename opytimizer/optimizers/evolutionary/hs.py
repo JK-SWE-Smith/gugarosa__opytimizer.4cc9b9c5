@@ -434,8 +434,6 @@ class SGHS(HS):
     def PARm(self, PARm: float) -> None:
         if not isinstance(PARm, (float, int)):
             raise e.TypeError("`PARm` should be a float or integer")
-        if PARm < 0 or PARm > 1:
-            raise e.ValueError("`PARm` should be between 0 and 1")
 
         self._PARm = PARm
 
