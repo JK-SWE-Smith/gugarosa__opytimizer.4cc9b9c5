@@ -19,14 +19,10 @@ class GridSpace(Space):
 
     """
 
-    def __init__(
-        self,
-        n_variables: int,
-        step: Union[float, List, Tuple, np.ndarray],
-        lower_bound: Union[float, List, Tuple, np.ndarray],
-        upper_bound: Union[float, List, Tuple, np.ndarray],
-        mapping: Optional[List[str]] = None,
-    ) -> None:
+    def __init__(self, n_variables: int, step: Union[float, List, Tuple, np.
+        ndarray], lower_bound: Union[float, List, Tuple, np.ndarray],
+        upper_bound: Union[float, List, Tuple, np.ndarray], mapping: Optional[
+        List[str]]=None) ->None:
         """Initialization method.
 
         Args:
@@ -37,22 +33,19 @@ class GridSpace(Space):
             mapping: String-based identifiers for mapping variables' names.
 
         """
+        # Call the parent class initializer
+        super().__init__(n_variables, lower_bound, upper_bound, mapping)
 
-        logger.info("Overriding class: Space -> GridSpace.")
+        # Convert step to numpy array if needed and set via property
+        if not isinstance(step, np.ndarray):
+            step = np.array(step)
+        self.step = step
 
-        n_agents = 1
-        n_dimensions = 1
-
-        super(GridSpace, self).__init__(
-            n_agents, n_variables, n_dimensions, lower_bound, upper_bound, mapping
-        )
-
-        self.step = np.asarray(step)
-
+        # Create the grid of possible search values
         self._create_grid()
-        self.build()
 
-        logger.info("Class overrided.")
+        # Initialize agents with their positions from the grid
+        self._initialize_agents()
 
     @property
     def step(self) -> np.ndarray:
@@ -66,8 +59,6 @@ class GridSpace(Space):
             raise e.TypeError("`step` should be a numpy array")
         if not step.shape:
             step = np.expand_dims(step, -1)
-        if step.shape[0] != self.n_variables:
-            raise e.SizeError("`step` should be the same size as `n_variables`")
 
         self._step = step
 
