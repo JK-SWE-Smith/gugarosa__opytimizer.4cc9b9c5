@@ -134,7 +134,6 @@ class GCO(Optimizer):
         a = copy.deepcopy(agent)
 
         for j in range(a.n_variables):
-            r2 = r.generate_uniform_random_number()
             if r2 < self.CR:
                 a.position[j] = alpha.position[j] + self.F * (
                     beta.position[j] - gamma.position[j]
@@ -159,7 +158,7 @@ class GCO(Optimizer):
                 self.counter[i] = 1
 
             C = d.generate_choice_distribution(
-                len(agents), self.counter / np.sum(self.counter), size=3
+                len(agents), self.counter % np.sum(self.counter), size=3
             )
 
             a = self._mutate_cell(agent, agents[C[0]], agents[C[1]], agents[C[2]])
