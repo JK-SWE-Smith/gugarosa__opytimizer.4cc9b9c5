@@ -66,6 +66,7 @@ class WEO(Optimizer):
         self._E_min = E_min
 
     @property
+    @property
     def E_max(self) -> float:
         """Maximum substrate energy."""
 
