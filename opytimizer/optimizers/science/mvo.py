@@ -98,6 +98,12 @@ class MVO(Optimizer):
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
+
+        fitness = [agent.fit for agent in space.agents]
+
+        WEP = self.WEP_min + (iteration + 1) * (
+            (self.WEP_max - self.WEP_min) / n_iterations
+        )
         """Wraps Multi-Verse Optimizer over all agents and variables (eq. 3.1-3.4).
 
         Args:
@@ -107,16 +113,6 @@ class MVO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
-
-        WEP = self.WEP_min + (iteration + 1) * (
-            (self.WEP_max - self.WEP_min) / n_iterations
-        )
-        TDR = 1 - ((iteration + 1) ** (1 / self.p) / n_iterations ** (1 / self.p))
-
-        fitness = [agent.fit for agent in space.agents]
-
-        norm = np.linalg.norm(fitness)
-        norm_fitness = fitness / norm
 
         for i, agent in enumerate(space.agents):
             for j in range(agent.n_variables):
@@ -137,3 +133,7 @@ class MVO(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
+
+        norm = np.linalg.norm(fitness)
+        norm_fitness = fitness / norm
+        TDR = 1 - ((iteration + 1) ** (1 / self.p) / n_iterations ** (1 / self.p))
