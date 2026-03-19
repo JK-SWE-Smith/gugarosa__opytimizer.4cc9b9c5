@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class AIG(Optimizer):
+class AIG():
     """An AIG class, inherited from Optimizer.
 
     This is the designed class to define AIG-related
