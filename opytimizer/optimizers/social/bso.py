@@ -128,8 +128,6 @@ class BSO(Optimizer):
         if p_double_best < 0 or p_double_best > 1:
             raise e.ValueError("`p_double_best` should be between 0 and 1")
 
-        self._p_double_best = p_double_best
-
     @property
     def k(self) -> float:
         """Controls the sigmoid's slope."""
