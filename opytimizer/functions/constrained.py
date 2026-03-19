@@ -66,8 +66,6 @@ class ConstrainedFunction(Function):
         if penalty < 0:
             raise e.ValueError("`penalty` should be >= 0")
 
-        self._penalty = penalty
-
     def __call__(self, x: np.ndarray) -> float:
         """Callable to avoid using the `pointer` property.
 
