@@ -86,31 +86,58 @@ class AIG(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        # Calculates the maximum correction angles (eq. 18)
-        a = r.generate_uniform_random_number()
-        alpha_max = self.alpha * a
-        beta_max = self.beta * a
-
+        # Get the best agent
+        best_agent = space.best_agent
+    
+        # Loop through all agents
         for agent in space.agents:
-            a = copy.deepcopy(agent)
-
-            alpha = r.generate_gaussian_random_number(
-                0, alpha_max / 3, (agent.n_variables, agent.n_dimensions)
-            )
-            beta = r.generate_gaussian_random_number(
-                0, beta_max / 3, (agent.n_variables, agent.n_dimensions)
-            )
-
-            # Calculates correction functions (eq. 16 and 17)
-            g_alpha = np.where(alpha < 0, np.cos(alpha), 1 / np.cos(alpha))
-            g_beta = np.where(beta < 0, np.cos(beta), 1 / np.cos(beta))
-
-            # Updates temporary agent's position (eq. 15)
-            a.position *= g_alpha * g_beta
-            a.clip_by_bound()
-
-            a.fit = function(a.position)
-            if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
+            # Skip if this is the best agent
+            if agent is best_agent:
+                continue
+            
+            # Calculate distance to best agent
+            r = np.linalg.norm(agent.position - best_agent.position)
+        
+            # Skip if distance is zero
+            if r == 0:
+                continue
+        
+            # Generate random values
+            r1 = r.generate_uniform_random_number()
+            r2 = r.generate_uniform_random_number()
+        
+            # Calculate fitness ratio (avoid division by zero)
+            fit_ratio = agent.fit / (best_agent.fit + 1e-10)
+        
+            # Update angles based on random values and fitness
+            alpha_new = self.alpha * r1 * (1 - fit_ratio)
+            beta_new = self.beta * r2 * (1 - fit_ratio)
+        
+            # Get number of dimensions
+            n_dims = len(agent.position)
+        
+            # Calculate new position
+            new_position = agent.position.copy()
+        
+            for j in range(n_dims):
+                # Calculate displacement based on dimension
+                # Using the direction cosines approach for n-dimensional space
+                if j % 3 == 0:
+                    displacement = r * np.cos(alpha_new) * np.cos(beta_new)
+                elif j % 3 == 1:
+                    displacement = r * np.cos(alpha_new) * np.sin(beta_new)
+                else:
+                    displacement = r * np.sin(alpha_new)
+            
+                new_position[j] += displacement
+        
+            # Clip to bounds
+            new_position = np.clip(new_position, space.lb, space.ub)
+        
+            # Evaluate new position
+            new_fit = function(new_position)
+        
+            # Update agent if better
+            if new_fit < agent.fit:
+                agent.position = new_position
+                agent.fit = new_fit
