@@ -187,17 +187,10 @@ class PIO(Optimizer):
 
         if iteration < self.n_c1:
             for i, agent in enumerate(space.agents):
-                # Updates current agent velocity (eq. 5)
-                r1 = r.generate_uniform_random_number()
                 self.velocity[i] = self.velocity[i] * np.exp(
                     -self.R * (iteration + 1)
                 ) + r1 * (space.best_agent.position - agent.position)
-
-                # Updates current agent position (eq. 6)
-                agent.position += self.velocity[i]
         elif iteration < self.n_c2:
-            # Calculates the number of possible pigeons (eq. 7)
-            self.n_p = int(self.n_p / 2) + 1
 
             space.agents.sort(key=lambda x: x.fit)
             center = self._calculate_center(space.agents[: self.n_p])
