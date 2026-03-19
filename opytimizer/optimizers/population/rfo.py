@@ -63,8 +63,6 @@ class RFO(Optimizer):
         if phi < 0 or phi > 2 * np.pi:
             raise e.ValueError("`phi` should be between 0 and 2PI")
 
-        self._phi = phi
-
     @property
     def theta(self) -> float:
         """Weather condition."""
