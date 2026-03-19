@@ -221,8 +221,6 @@ class Node:
     def pre_order(self) -> List[Node]:
         """Traverses the node in pre-order."""
 
-        pre_order, stacked = [], [self]
-
         while len(stacked) > 0:
             node = stacked.pop()
             pre_order.append(node)
