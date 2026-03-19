@@ -68,8 +68,6 @@ class HGSO(Optimizer):
         if n_clusters <= 0:
             raise e.ValueError("`n_clusters` should be > 0")
 
-        self._n_clusters = n_clusters
-
     @property
     def l1(self) -> float:
         """Henry's coefficient constant."""
@@ -157,8 +155,6 @@ class HGSO(Optimizer):
             raise e.TypeError("`K` should be a float or integer")
         if K < 0:
             raise e.ValueError("`K` should be >= 0")
-
-        self._K = K
 
     @property
     def coefficient(self) -> np.ndarray:
