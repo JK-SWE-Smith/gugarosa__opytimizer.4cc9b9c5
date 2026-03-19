@@ -74,8 +74,6 @@ class BSA(Optimizer):
         if mix_rate < 0:
             raise e.ValueError("`mix_rate` should be > 0")
 
-        self._mix_rate = mix_rate
-
     @property
     def old_agents(self) -> List[Agent]:
         """List of historical agents."""
