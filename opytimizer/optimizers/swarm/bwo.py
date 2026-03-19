@@ -150,7 +150,7 @@ class BWO(Optimizer):
         n_agents = len(space.agents)
         n_variables = space.n_variables
 
-        n_reproduct = int(n_agents * self.pp)
+        n_reproduct = int(n_agents / self.pp)
         n_cannibals = int(n_agents * self.cr)
         n_mutate = int(n_agents * self.pm)
 
