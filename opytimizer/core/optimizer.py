@@ -31,7 +31,7 @@ class Optimizer:
     def algorithm(self) -> str:
         """str: Algorithm's name."""
 
-        return self._algorithm
+        return self._algorithm.lower()
 
     @algorithm.setter
     def algorithm(self, algorithm: str) -> None:
