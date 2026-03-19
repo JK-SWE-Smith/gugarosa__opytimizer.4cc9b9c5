@@ -116,8 +116,6 @@ class KH(Optimizer):
         if V_f < 0:
             raise e.ValueError("`V_f` should be >= 0")
 
-        self._V_f = V_f
-
     @property
     def w_f(self) -> float:
         """Inertia weight of the foraging motion."""
