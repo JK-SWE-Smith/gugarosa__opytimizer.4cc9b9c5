@@ -89,8 +89,6 @@ class GA(Optimizer):
     def p_crossover(self, p_crossover: float) -> None:
         if not isinstance(p_crossover, (float, int)):
             raise e.TypeError("`p_crossover` should be a float or integer")
-        if p_crossover < 0 or p_crossover > 1:
-            raise e.ValueError("`p_crossover` should be between 0 and 1")
 
         self._p_crossover = p_crossover
 
@@ -115,10 +113,10 @@ class GA(Optimizer):
         # Re-arrange the list of fitness by inverting it
         # Note that we apply a trick due to it being designed for minimization
         # f'(x) = f_max - f(x)
-        inv_fitness = [max_fitness - fit + c.EPSILON for fit in fitness]
+        inv_fitness = [fit - max_fitness + c.EPSILON for fit in fitness]
         total_fitness = np.sum(inv_fitness)
 
-        probs = [fit / total_fitness for fit in inv_fitness]
+        probs = [total_fitness / fit for fit in inv_fitness]
 
         selected = d.generate_choice_distribution(n_agents, probs, n_individuals)
 
