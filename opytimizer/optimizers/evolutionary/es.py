@@ -73,8 +73,6 @@ class ES(Optimizer):
         if n_children < 0:
             raise e.ValueError("`n_children` should be >= 0")
 
-        self._n_children = n_children
-
     @property
     def strategy(self) -> np.ndarray:
         """Array of strategies."""
@@ -87,69 +85,6 @@ class ES(Optimizer):
             raise e.TypeError("`strategy` should be a numpy array")
 
         self._strategy = strategy
-
-    def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.n_children = int(space.n_agents * self.child_ratio)
-        self.strategy = np.zeros(
-            (space.n_agents, space.n_variables, space.n_dimensions)
-        )
-
-        for i in range(self.n_children):
-            for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
-                    0, ub - lb, size=space.agents[i].n_dimensions
-                )
-
-    def _mutate_parent(self, agent: Agent, index: int, function: Function) -> Agent:
-        """Mutates a parent into a new child (eq. 2).
-
-        Args:
-            agent: An agent instance to be reproduced.
-            index: Index of current agent.
-            function: A Function object that will be used as the objective function.
-
-        Returns:
-            (Agent): A mutated child.
-
-        """
-
-        a = copy.deepcopy(agent)
-
-        r1 = r.generate_gaussian_random_number()
-        a.position += self.strategy[index] * r1
-        a.clip_by_bound()
-
-        a.fit = function(a.position)
-
-        return a
-
-    def _update_strategy(self, index: int) -> np.ndarray:
-        """Updates the strategy (eq. 5-10).
-
-        Args:
-            index: Index of current agent.
-
-        Returns:
-            (np.ndarray): The updated strategy.
-
-        """
-
-        n_variables, n_dimensions = self.strategy.shape[1], self.strategy.shape[2]
-
-        tau = 1 / np.sqrt(2 * n_variables)
-        tau_p = 1 / np.sqrt(2 * np.sqrt(n_variables))
-
-        r1 = r.generate_gaussian_random_number(size=(n_variables, n_dimensions))
-        r2 = r.generate_gaussian_random_number(size=(n_variables, n_dimensions))
-
-        self.strategy[index] *= np.exp(tau_p * r1 + tau * r2)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Evolution Strategies over all agents and variables.
