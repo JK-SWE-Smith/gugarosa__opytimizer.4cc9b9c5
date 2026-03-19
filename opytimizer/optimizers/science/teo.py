@@ -103,8 +103,6 @@ class TEO(Optimizer):
     def n_TM(self, n_TM: int) -> None:
         if not isinstance(n_TM, int):
             raise e.TypeError("`n_TM` should be an integer")
-        if n_TM <= 0:
-            raise e.ValueError("`n_TM` should be > 0")
 
         self._n_TM = n_TM
 
