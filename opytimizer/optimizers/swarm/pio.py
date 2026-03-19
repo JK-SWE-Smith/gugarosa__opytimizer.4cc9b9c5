@@ -71,15 +71,6 @@ class PIO(Optimizer):
 
         return self._n_c2
 
-    @n_c2.setter
-    def n_c2(self, n_c2: int) -> None:
-        if not isinstance(n_c2, int):
-            raise e.TypeError("`n_c2` should be an integer")
-        if n_c2 < self.n_c1:
-            raise e.ValueError("`n_c1` should be > `n_c2")
-
-        self._n_c2 = n_c2
-
     @property
     def R(self) -> float:
         """Map and compass factor."""
