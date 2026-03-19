@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class WCA(Optimizer):
+class WCA():
     """A WCA class, inherited from Optimizer.
 
     This is the designed class to define WCA-related
@@ -54,15 +54,6 @@ class WCA(Optimizer):
         """Number of rivers summed with a single sea."""
 
         return self._nsr
-
-    @nsr.setter
-    def nsr(self, nsr: float) -> None:
-        if not isinstance(nsr, int):
-            raise e.TypeError("`nsr` should be an integer")
-        if nsr < 1:
-            raise e.ValueError("`nsr` should be > 1")
-
-        self._nsr = nsr
 
     @property
     def d_max(self) -> float:
