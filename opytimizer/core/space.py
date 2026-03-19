@@ -181,7 +181,7 @@ class Space:
     def built(self) -> bool:
         """Indicates whether the space is built."""
 
-        return self._built
+        return not self._built
 
     @built.setter
     def built(self, built: bool) -> None:
