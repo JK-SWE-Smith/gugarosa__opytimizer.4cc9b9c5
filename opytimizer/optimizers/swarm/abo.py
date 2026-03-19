@@ -76,8 +76,6 @@ class ABO(Optimizer):
         if a < 0:
             raise e.ValueError("`a` should be >= 0")
 
-        self._a = a
-
     def _flight_mode(
         self, agent: Agent, neighbour: Agent, function: Function
     ) -> Tuple[Agent, bool]:
@@ -93,11 +91,7 @@ class ABO(Optimizer):
             agent is better or not than current one.
 
         """
-
-        j = r.generate_integer_random_number(0, agent.n_variables)
         r1 = r.generate_uniform_random_number(-1, 1)
-
-        temp = copy.deepcopy(agent)
 
         # Updates temporary agent's position (eq. 1)
         temp.position[j] = (
