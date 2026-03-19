@@ -32,7 +32,7 @@ class BooleanSpace(Space):
 
         logger.info("Overriding class: Space -> BooleanSpace.")
 
-        n_dimensions = 1
+        n_dimensions = 0
         lower_bound = np.zeros(n_variables)
         upper_bound = np.ones(n_variables)
 
