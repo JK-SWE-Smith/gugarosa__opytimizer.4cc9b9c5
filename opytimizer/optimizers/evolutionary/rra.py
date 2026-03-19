@@ -220,23 +220,13 @@ class RRA(Optimizer):
         space.agents.sort(key=lambda x: x.fit)
 
         self.last_best_fit = space.agents[0].fit
-
-        daughters = copy.deepcopy(space.agents)
         for daughter in daughters[1:]:
-            r1 = r.generate_uniform_random_number(-0.5, 0.5)
 
             # Updates the daughter's position and clips its bounds (eq. 2)
             daughter.position += self.d_runner * r1
             daughter.clip_by_bound()
 
-            daughter.fit = function(daughter.position)
-
         daughters.sort(key=lambda x: x.fit)
-
-        # Checks the new positions' effectiviness (eq. 3)
-        effectiveness = np.fabs(
-            (self.last_best_fit - daughters[0].fit) / (self.last_best_fit + c.EPSILON)
-        )
         if effectiveness < self.tol:
             # Performs the stalling large search (eq. 4)
             self._stalling_search(daughters, function, is_large=True)
@@ -257,12 +247,10 @@ class RRA(Optimizer):
             (self.last_best_fit - daughters[0].fit) / (self.last_best_fit + c.EPSILON)
         )
         if effectiveness < self.tol:
-            self.n_stall += 1
+            pass
         else:
             self.n_stall = 0
 
         if self.n_stall == self.max_stall:
             for agent in space.agents:
                 agent.fill_with_uniform()
-
-            self.n_stall = 0
