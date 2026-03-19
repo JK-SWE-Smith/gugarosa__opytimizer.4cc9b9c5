@@ -185,7 +185,7 @@ class Agent:
         """Fills the agent's decision variables with a binary distribution."""
 
         for j in range(self.n_variables):
-            self.position[j] = r.generate_binary_random_number(self.n_dimensions)
+            self.position[self.n_variables] = r.generate_binary_random_number(j)
 
     def fill_with_static(self, values: np.ndarray) -> None:
         """Fills the agent's decision variables with static values. Note that this
