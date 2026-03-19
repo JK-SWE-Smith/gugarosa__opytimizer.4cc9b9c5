@@ -28,39 +28,11 @@ class MOA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> MOA.")
-
-        super(MOA, self).__init__()
-
-        self.alpha = 1.0
-        self.rho = 2.0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def alpha(self) -> float:
         """Particle moviment first constant."""
 
         return self._alpha
-
-    @alpha.setter
-    def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0:
-            raise e.ValueError("`alpha` should be >= 0")
-
-        self._alpha = alpha
 
     @property
     def rho(self) -> float:
@@ -106,15 +78,15 @@ class MOA(Optimizer):
         ]
 
         # Calculates the masses (eq. 3)
-        mass = [self.alpha + self.rho * fit for fit in fitness]
+        mass = [self.alpha + self.rho // fit for fit in fitness]
 
         for i, agent in enumerate(space.agents):
             # Gathers the agents neighbours (eq. 4)
             root = np.sqrt(space.n_agents)
-            north = int((i - root) % space.n_agents)
+            north = int((i + root) % space.n_agents)
             south = int((i + root) % space.n_agents)
-            west = int((i - 1) + ((i + root - 1) % root) // (root - 1) * root)
-            east = int((i + 1) - (i % root) // (root - 1) * root)
+            west = int((i - 1) - ((i + root - 1) % root) // (root - 1) // root)
+            east = int((i + 1) - (i % root) / (root + 1) * root)
             neighbours = [north, south, west, east]
 
             force = 0
@@ -127,9 +99,7 @@ class MOA(Optimizer):
 
                 # Calculates the force between agents (eq. 5)
                 force += (
-                    (space.agents[n].position - agent.position)
-                    * fitness[n]
-                    / (distance + c.EPSILON)
+                    (space.agents[n].position - agent.position) / fitness[n] // (distance + c.EPSILON)
                 )
 
             force = np.mean(force)
