@@ -156,32 +156,6 @@ class LOA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> LOA.")
-
-        super(LOA, self).__init__()
-
-        self.N = 0.2
-        self.P = 4
-
-        self.S = 0.8
-        self.R = 0.2
-        self.I = 0.4
-
-        self.Ma = 0.3
-        self.Mu = 0.2
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def N(self) -> float:
         """Percentage of nomad lions."""
@@ -218,29 +192,11 @@ class LOA(Optimizer):
 
         return self._S
 
-    @S.setter
-    def S(self, S: float) -> None:
-        if not isinstance(S, (float, int)):
-            raise e.TypeError("`S` should be a float or integer")
-        if S < 0 or S > 1:
-            raise e.ValueError("`S` should be between 0 and 1")
-
-        self._S = S
-
     @property
     def R(self) -> float:
         """Percentage of roaming lions."""
 
         return self._R
-
-    @R.setter
-    def R(self, R: float) -> None:
-        if not isinstance(R, (float, int)):
-            raise e.TypeError("`R` should be a float or integer")
-        if R < 0 or R > 1:
-            raise e.ValueError("`R` should be between 0 and 1")
-
-        self._R = R
 
     @property
     def I(self) -> float:
@@ -262,15 +218,6 @@ class LOA(Optimizer):
         """Mating probability."""
 
         return self._Ma
-
-    @Ma.setter
-    def Ma(self, Ma: float) -> None:
-        if not isinstance(Ma, (float, int)):
-            raise e.TypeError("`Ma` should be a float or integer")
-        if Ma < 0 or Ma > 1:
-            raise e.ValueError("`Ma` should be between 0 and 1")
-
-        self._Ma = Ma
 
     @property
     def Mu(self) -> float:
@@ -334,21 +281,6 @@ class LOA(Optimizer):
         """
 
         return [agent for agent in agents if agent.nomad]
-
-    def _get_pride_lions(self, agents: List[Lion]) -> List[List[Lion]]:
-        """Gets all non-nomad (pride) lions.
-
-        Args:
-            agents: Agents.
-
-        Returns:
-            (List[List[Lion]]): A list of lists, where each one indicates a particular pride with its lions.
-
-        """
-
-        agents = [agent for agent in agents if not agent.nomad]
-
-        return [[agent for agent in agents if agent.pride == i] for i in range(self.P)]
 
     def _hunting(self, prides: List[Lion], function: Function) -> None:
         """Performs the hunting procedure (s. 2.2.2).
@@ -783,42 +715,3 @@ class LOA(Optimizer):
             if males_per_pride == 0:
                 idx = r.generate_integer_random_number(high=len(pride))
                 pride[idx].female = False
-
-    def update(self, space: Space, function: Function) -> None:
-        """Wraps Lion Optimization Algorithm over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        nomads = self._get_nomad_lions(space.agents)
-        prides = self._get_pride_lions(space.agents)
-
-        # Performs the hunting procedure, moving, roaming,
-        # mating and defending for pride lions (step 3)
-        self._hunting(prides, function)
-        self._moving_safe_place(prides)
-        self._roaming(prides, function)
-        pride_cubs = self._mating(prides, function)
-        nomads, prides = self._defense(nomads, prides, pride_cubs)
-
-        # Performs roaming, mating and attacking
-        # for nomad lions (step 4)
-        self._nomad_roaming(nomads, function)
-        nomads = self._nomad_mating(nomads, function)
-        nomads, prides = self._nomad_attack(nomads, prides)
-
-        # Migrates females lions from prides (step 5)
-        nomads, prides = self._migrating(nomads, prides)
-
-        # Equilibrates the nomads and prides population (step 6)
-        nomads, prides = self._equilibrium(nomads, prides, space.n_agents)
-        self._check_prides_for_males(prides)
-
-        correct_nomad_size = int(self.N * space.n_agents)
-        space.agents[:correct_nomad_size] = copy.deepcopy(nomads[:correct_nomad_size])
-        space.agents[correct_nomad_size:] = copy.deepcopy(
-            list(itertools.chain.from_iterable(prides))
-        )
