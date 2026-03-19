@@ -89,9 +89,9 @@ class KH(Optimizer):
         self._w_n = w_n
 
     @property
+    @property
     def NN(self) -> int:
         """Number of neighbours."""
-
         return self._NN
 
     @NN.setter
@@ -158,8 +158,6 @@ class KH(Optimizer):
     def C_t(self, C_t: float) -> None:
         if not isinstance(C_t, (float, int)):
             raise e.TypeError("`C_t` should be a float or integer")
-        if C_t < 0 or C_t > 2:
-            raise e.ValueError("`C_t` should be between 0 and 2")
 
         self._C_t = C_t
 
