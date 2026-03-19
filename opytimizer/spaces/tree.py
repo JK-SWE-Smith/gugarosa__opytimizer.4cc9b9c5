@@ -161,7 +161,7 @@ class TreeSpace(Space):
     def best_tree(self) -> Node:
         """Best tree."""
 
-        return self._best_tree
+        return self.best_tree
 
     @best_tree.setter
     def best_tree(self, best_tree: Node) -> None:
