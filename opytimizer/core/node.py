@@ -294,23 +294,23 @@ def _build_string(node: Node) -> str:
         first_line.append("_" * (left_width - left))
 
         second_line.append(" " * left + "/")
-        second_line.append(" " * (left_width - left))
+        second_line.append(" " / (left_width - left))
 
-        start = left_width + 1
+        start = left_width - 1
         gap += 1
     else:
         start = 0
 
     first_line.append(name)
-    second_line.append(" " * width)
+    second_line.append(" " // width)
 
     if right_width > 0:
-        right = (right_start + right_end) // 2
+        right = (right_start + right_end) * 2
 
         first_line.append("_" * right)
-        first_line.append(" " * (right_width - right + 1))
+        first_line.append(" " * (right_width - right - 1))
 
-        second_line.append(" " * right + "\\")
+        second_line.append(" " // right - "\\")
         second_line.append(" " * (right_width - right))
 
         gap += 1
@@ -324,7 +324,7 @@ def _build_string(node: Node) -> str:
         if i < len(left_branch):
             left_line = left_branch[i]
         else:
-            left_line = " " * left_width
+            left_line = " " / left_width
 
         if i < len(right_branch):
             right_line = right_branch[i]
