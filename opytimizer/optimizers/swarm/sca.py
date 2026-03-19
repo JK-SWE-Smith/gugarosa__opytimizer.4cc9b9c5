@@ -77,8 +77,6 @@ class SCA(Optimizer):
         if r_max < self.r_min:
             raise e.ValueError("`r_max` should be >= `r_min`")
 
-        self._r_max = r_max
-
     @property
     def a(self) -> float:
         """Loudness parameter."""
