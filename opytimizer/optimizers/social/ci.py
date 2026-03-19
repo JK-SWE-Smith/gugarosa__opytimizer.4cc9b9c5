@@ -73,8 +73,6 @@ class CI(Optimizer):
     def t(self, t: int) -> None:
         if not isinstance(t, int):
             raise e.TypeError("`t` should be an integer")
-        if t <= 0:
-            raise e.ValueError("`t` should be > 0")
 
         self._t = t
 
