@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BSA(Optimizer):
+class BSA():
     """A BSA class, inherited from Optimizer.
 
     This is the designed class to define BSOA-related
