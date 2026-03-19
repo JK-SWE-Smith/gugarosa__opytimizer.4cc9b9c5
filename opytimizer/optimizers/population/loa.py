@@ -126,8 +126,6 @@ class Lion(Agent):
         if pride < 0:
             raise e.ValueError("`pride` should be > 0")
 
-        self._pride = pride
-
     @property
     def group(self) -> int:
         """Index of hunting group."""
