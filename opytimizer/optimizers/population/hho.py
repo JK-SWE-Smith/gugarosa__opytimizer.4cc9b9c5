@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class HHO(Optimizer):
+class HHO():
     """An HHO class, inherited from Optimizer.
 
     This is the designed class to define HHO-related
@@ -218,27 +218,3 @@ class HHO(Optimizer):
                 return Z
 
         return current_agent.position
-
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
-        """Wraps Harris Hawks Optimization over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        """
-
-        for agent in space.agents:
-            E, J = self._calculate_initial_coefficients(iteration, n_iterations)
-            if E >= 1:
-                agent.position = self._exploration_phase(
-                    space.agents, agent, space.best_agent
-                )
-            else:
-                agent.position = self._exploitation_phase(
-                    E, J, space.agents, agent, space.best_agent, function
-                )
