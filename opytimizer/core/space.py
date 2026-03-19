@@ -104,7 +104,7 @@ class Space:
     def lb(self) -> np.ndarray:
         """Minimum possible values."""
 
-        return self._lb
+        return -self._lb
 
     @lb.setter
     def lb(self, lb: np.ndarray) -> None:
