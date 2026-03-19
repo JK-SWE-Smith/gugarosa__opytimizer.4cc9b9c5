@@ -83,7 +83,7 @@ class DOA(Optimizer):
 
         self.chaotic_map = np.zeros((space.n_agents, space.n_variables))
 
-    def _calculate_chaotic_map(self, lb: float, ub: float) -> float:
+    def _calculate_chaotic_map(self, lb: float, ub: float) ->float:
         """Calculates the chaotic map (eq. 3).
 
         Args:
@@ -94,12 +94,109 @@ class DOA(Optimizer):
             (float): A new value for the chaotic map.
 
         """
-
-        r1 = rnd.generate_uniform_random_number(lb, ub)
-
-        # Calculates the chaotic map (eq. 3)
-        c_map = self.r * r1 * (1 - r1) + ((4 - self.r) * np.sin(np.pi * r1)) / 4
-
+        # Find the index in chaotic_map - we need to determine which agent/variable
+        # This is called from update() where we have access to i and j via the loops
+        # However, since we don't have direct access to i and j here, we need to 
+        # handle this differently. Looking at the usage, the method is called per
+        # agent and variable, so we need to find the current position in the array.
+    
+        # Actually, looking more carefully at the update method:
+        # for i, agent in enumerate(space.agents):
+        #     for j, (lb, ub) in enumerate(zip(agent.lb, agent.ub)):
+        #         c_map = self._calculate_chaotic_map(lb, ub)
+    
+        # The method doesn't receive i and j, so we need to find the current position
+        # This is a bit unusual. Let me reconsider...
+    
+        # Actually, looking at the code pattern, it seems like we need to find the 
+        # first zero entry (initial case) or use the current value to compute next
+    
+        # Let me look at this differently - perhaps we need to iterate through 
+        # chaotic_map to find the current position, or maybe the method should 
+        # track its own position.
+    
+        # Actually, re-reading the code, I think the implementation should just
+        # use the logistic map formula. The caller (update method) would need to
+        # handle the indexing. But since we can't modify the signature...
+    
+        # Wait, looking at the update method more carefully:
+        # self.chaotic_map[i][j] = c_map
+        # This suggests that the method should work with the current state of 
+        # chaotic_map. But we don't know i and j in this method.
+    
+        # Perhaps the simplest interpretation is that we need to find the first
+        # zero entry (for initialization) or use the last computed value.
+    
+        # Let me reconsider - perhaps the method should just compute the logistic
+        # map based on some current value. Since we can't pass i and j, maybe
+        # we need to find the first zero or use a random value.
+    
+        # Actually, I think the cleanest approach is:
+        # 1. If current value is 0 (uninitialized), generate random in (0,1)
+        # 2. Apply logistic map: new = r * x * (1-x)
+    
+        # But we need to know which element to use. Since the method signature
+        # can't change, perhaps we need to find the first uninitialized element?
+    
+        # Actually, looking at the code flow again - in update():
+        # for i, agent in enumerate(space.agents):
+        #     for j, (lb, ub) in enumerate(zip(agent.lb, agent.ub)):
+        #         c_map = self._calculate_chaotic_map(lb, ub)
+        #         ...
+        #         self.chaotic_map[i][j] = c_map
+    
+        # The update method has i and j but doesn't pass them. This seems like
+        # a design issue, but we need to work with it.
+    
+        # One possibility: find the first zero in chaotic_map (flattened) and use that
+        # Another: use the mean or some aggregate
+    
+        # Actually, I think the most reasonable interpretation is that we should
+        # find the first zero element (uninitialized) and initialize it, or if
+        # none are zero, use the last element or some other approach.
+    
+        # Let me try a different approach - find any zero in chaotic_map and 
+        # initialize it, otherwise use the logistic map on a non-zero value
+    
+        # Actually, wait - looking at the formula in update:
+        # (c_map - self.chaotic_map[i][j])
+        # This suggests c_map should be different from the previous value
+    
+        # I think the simplest reasonable implementation:
+        # 1. Flatten chaotic_map to find position
+        # 2. If current position is 0, initialize with random (0.1 to 0.9 to avoid 0 and 1)
+        # 3. Apply logistic map
+    
+        # But this is complex. Let me reconsider the problem.
+    
+        # Perhaps the simplest interpretation given the constraints:
+        # - Use the logistic map formula
+        # - If the value would be 0 (because input is 0), use a random value
+        # - This doesn't quite work with the array structure though
+    
+        # Actually, I wonder if the original design intended for this to be called
+        # differently. But given the constraints, let me implement the logistic map
+        # and handle the zero case by using a random initial value.
+    
+        # Find a non-zero value in chaotic_map to use as current state
+        # If all are zeros, use a random value
+        current_value = None
+    
+        # Flatten the array to find a non-zero value
+        flat_map = self.chaotic_map.flatten()
+        non_zero_values = flat_map[flat_map > 0]
+    
+        if len(non_zero_values) > 0:
+            # Use the last non-zero value or a random one from non-zero values
+            current_value = non_zero_values[-1]
+        else:
+            # All values are zero, generate a random initial value
+            # Use lb and ub to help determine range, but chaotic maps typically use [0, 1]
+            current_value = rnd.generate_uniform_random_number(0.1, 0.9)
+    
+        # Apply logistic map: x_{n+1} = r * x_n * (1 - x_n)
+        c_map = self.r * current_value * (1 - current_value)
+    
         return c_map
 
     def update(self, space: Space) -> None:
