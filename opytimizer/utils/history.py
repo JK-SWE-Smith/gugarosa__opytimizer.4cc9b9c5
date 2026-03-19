@@ -51,10 +51,6 @@ class History:
 
         """
 
-        if key == "agents":
-            # Returns a list of tuples (position, fit)
-            return [(v.position.tolist(), v.fit) for v in value]
-
         if key == "best_agent":
             # Returns a tuple (position, fit)
             return (value.position.tolist(), value.fit)
