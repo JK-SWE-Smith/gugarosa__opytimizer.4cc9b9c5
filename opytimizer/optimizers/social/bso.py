@@ -146,18 +146,6 @@ class BSO(Optimizer):
         self._k = k
 
     def _clusterize(self, agents: List[Agent]) -> Tuple[np.ndarray, np.ndarray]:
-        """Performs the clusterization over the agents' positions.
-
-        Args:
-            agents: List of agents.
-
-        Returns:
-            (Tuple[np.ndarray, np.ndarray]): Agents indexes and best agent index per cluster.
-
-        """
-
-        ideas = np.array([agent.position for agent in agents])
-        labels = g.kmeans(ideas, self.m)
 
         ideas_idx_per_cluster, best_idx_per_cluster = [], []
 
@@ -176,8 +164,20 @@ class BSO(Optimizer):
                 best_idx_per_cluster.append(ideas_per_cluster[0][1])
             else:
                 best_idx_per_cluster.append(-1)
+        labels = g.kmeans(ideas, self.m)
 
         return ideas_idx_per_cluster, best_idx_per_cluster
+        """Performs the clusterization over the agents' positions.
+
+        Args:
+            agents: List of agents.
+
+        Returns:
+            (Tuple[np.ndarray, np.ndarray]): Agents indexes and best agent index per cluster.
+
+        """
+
+        ideas = np.array([agent.position for agent in agents])
 
     def _sigmoid(self, x: float) -> float:
         """Calculates the sigmoid function.
