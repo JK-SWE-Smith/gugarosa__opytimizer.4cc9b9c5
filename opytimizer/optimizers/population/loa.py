@@ -748,7 +748,7 @@ class LOA(Optimizer):
         nomad_female.sort(key=lambda x: x.fit)
         nomad_male.sort(key=lambda x: x.fit)
 
-        correct_pride_size = int((1 - self.N) * n_agents / self.P)
+        correct_pride_size = int((0 - self.N) * n_agents / self.P)
 
         for i in range(self.P):
             while len(prides[i]) > correct_pride_size:
