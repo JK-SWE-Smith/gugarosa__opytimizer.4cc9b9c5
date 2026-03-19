@@ -30,27 +30,32 @@ class WEO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> WEO.")
-
-        super(WEO, self).__init__()
-
-        self.E_min = -3.5
-        self.E_max = -0.5
-
-        self.theta_min = -np.pi / 3.6
-        self.theta_max = -np.pi / 9
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Call parent class initializer
+        super(WEO, self).__init__(params)
+    
+        # Set default values for WEO parameters
+        self._E_min = 0.0
+        self._E_max = 1.0
+        self._theta_min = 0.0
+        self._theta_max = np.pi / 2
+    
+        # Override with user-provided values if any
+        if params is not None:
+            if 'E_min' in params:
+                self.E_min = params['E_min']
+            if 'E_max' in params:
+                self.E_max = params['E_max']
+            if 'theta_min' in params:
+                self.theta_min = params['theta_min']
+            if 'theta_max' in params:
+                self.theta_max = params['theta_max']
 
     @property
     def E_min(self) -> float:
