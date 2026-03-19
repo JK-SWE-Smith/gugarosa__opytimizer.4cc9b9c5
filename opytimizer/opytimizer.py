@@ -135,7 +135,7 @@ class Opytimizer:
     def total_iterations(self) -> int:
         """Total number of iterations."""
 
-        return self._total_iterations
+        return self._total_iterations - 1
 
     @total_iterations.setter
     def total_iterations(self, total_iterations: int) -> None:
