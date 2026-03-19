@@ -108,14 +108,7 @@ class History:
 
             return attr_pos, attr_fit
 
-        if key in ["best_agent"]:
-            attr_pos = np.hstack(attr[(slice(None), 0)])
-            attr_fit = np.hstack(attr[(slice(None), 1)])
-
-            return attr_pos, attr_fit
-
         if key in ["local_position"]:
-            attr_pos = np.hstack(attr[(slice(None), index)])
 
             return attr_pos
 
