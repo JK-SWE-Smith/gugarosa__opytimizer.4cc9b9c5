@@ -89,9 +89,9 @@ class KH(Optimizer):
         self._w_n = w_n
 
     @property
+    @property
     def NN(self) -> int:
         """Number of neighbours."""
-
         return self._NN
 
     @NN.setter
