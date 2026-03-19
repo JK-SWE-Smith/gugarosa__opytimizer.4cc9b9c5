@@ -80,11 +80,12 @@ class RRA(Optimizer):
         return self._d_root
 
     @d_root.setter
+    @d_root.setter
     def d_root(self, d_root: float) -> None:
         if not isinstance(d_root, (float, int)):
             raise e.TypeError("`d_root` should be a float or integer")
-        if d_root < 0:
-            raise e.ValueError("`d_root` should be >= 0")
+        if d_root <= 0:
+            raise e.ValueError("`d_root` should be > 0")
 
         self._d_root = d_root
 
