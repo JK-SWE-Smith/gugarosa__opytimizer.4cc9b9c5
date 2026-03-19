@@ -30,25 +30,32 @@ class RFO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> RFO.")
-
-        super(RFO, self).__init__()
-
-        self.phi = r.generate_uniform_random_number(0, 2 * np.pi)[0]
-        self.theta = r.generate_uniform_random_number()[0]
-        self.p_replacement = 0.05
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Call the parent class initializer
+        super().__init__(params)
+    
+        # Set default values for RFO parameters
+        self.phi = 1.0
+        self.theta = 0.5
+        self.p_replacement = 0.2
+        self.n_replacement = 0
+    
+        # Override with params if provided
+        if params is not None:
+            if 'phi' in params:
+                self.phi = params['phi']
+            if 'theta' in params:
+                self.theta = params['theta']
+            if 'p_replacement' in params:
+                self.p_replacement = params['p_replacement']
+            if 'n_replacement' in params:
+                self.n_replacement = params['n_replacement']
 
     @property
     def phi(self) -> float:
@@ -154,8 +161,6 @@ class RFO(Optimizer):
             alpha: Scaling parameter.
 
         """
-
-        mu = r.generate_uniform_random_number()
         if mu > 0.75:
             if self.phi != 0:
                 # Calculates fox observation radius (eq. 4 - top)
@@ -177,6 +182,8 @@ class RFO(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
+
+        mu = r.generate_uniform_random_number()
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Red Fox Optimization over all agents and variables.
