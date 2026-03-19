@@ -255,8 +255,6 @@ class LOA(Optimizer):
         if I < 0 or I > 1:
             raise e.ValueError("`I` should be between 0 and 1")
 
-        self._I = I
-
     @property
     def Ma(self) -> float:
         """Mating probability."""
