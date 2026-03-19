@@ -29,23 +29,6 @@ class EP(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        super(EP, self).__init__()
-
-        self.bout_size = 0.1
-        self.clip_ratio = 0.05
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def bout_size(self) -> float:
         """Size of bout during the tournament selection."""
@@ -71,8 +54,6 @@ class EP(Optimizer):
     def clip_ratio(self, clip_ratio: float) -> None:
         if not isinstance(clip_ratio, (float, int)):
             raise e.TypeError("`clip_ratio` should be a float or integer")
-        if clip_ratio < 0 or clip_ratio > 1:
-            raise e.ValueError("`clip_ratio` should be between 0 and 1")
 
         self._clip_ratio = clip_ratio
 
