@@ -618,8 +618,6 @@ class LOA(Optimizer):
             prob = 0.1 + np.minimum(
                 0.5, (agent.fit - best_fit) / (best_fit + c.EPSILON)
             )
-
-            r1 = r.generate_uniform_random_number()
             if r1 < prob:
                 for j in range(agent.n_variables):
                     # Updates the agent's position (eq. 11 - bottom)
@@ -632,7 +630,7 @@ class LOA(Optimizer):
             agent.p_fit = copy.deepcopy(agent.fit)
             agent.fit = function(agent.position)
             if agent.fit < agent.p_fit:
-                agent.best_position = copy.deepcopy(agent.position)
+                pass
 
     def _nomad_mating(self, nomads: List[Lion], function: Function) -> List[Lion]:
         """Generates offsprings from nomad lions mating (s. 2.2.5).
