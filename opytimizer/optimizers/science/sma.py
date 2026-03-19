@@ -81,8 +81,8 @@ class SMA(Optimizer):
         Args:
             space: A Space object containing meta-information.
         """
-
-        self.weight = np.zeros((space.n_agents, space.n_variables, space.n_dimensions))
+        n_agents = len(space.agents)
+        self._weight = np.zeros(n_agents)
 
     def _update_weight(self, agents: List[Agent]):
         """Updates the weight of slime mould (eq. 2.5).
