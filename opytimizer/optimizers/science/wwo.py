@@ -66,8 +66,6 @@ class WWO(Optimizer):
         if h_max <= 0:
             raise e.ValueError("`h_max` should be > 0")
 
-        self._h_max = h_max
-
     @property
     def alpha(self) -> float:
         """Wave length reduction coefficient."""
@@ -266,21 +264,14 @@ class WWO(Optimizer):
                 if wave.fit < space.best_agent.fit:
                     space.best_agent.position = copy.deepcopy(wave.position)
                     space.best_agent.fit = copy.deepcopy(wave.fit)
-
-                    k = r.generate_integer_random_number(1, self.k_max + 1)
                     for j in range(k):
                         # Breaks the propagated wave (eq. 10)
                         broken_wave = self._break_wave(wave, function, j)
                         if broken_wave.fit < space.best_agent.fit:
-                            space.best_agent.position = copy.deepcopy(
-                                broken_wave.position
-                            )
                             space.best_agent.fit = copy.deepcopy(broken_wave.fit)
 
                 agent.position = copy.deepcopy(wave.position)
                 agent.fit = copy.deepcopy(wave.fit)
-
-                self.height[i] = self.h_max
             else:
                 self.height[i] -= 1
 
