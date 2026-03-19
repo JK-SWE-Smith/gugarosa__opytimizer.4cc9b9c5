@@ -63,8 +63,6 @@ class EHO(Optimizer):
         if alpha < 0 or alpha > 1:
             raise e.ValueError("`alpha` should be between 0 and 1")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Center influence."""
@@ -152,7 +150,6 @@ class EHO(Optimizer):
         """
 
         for i in range(self.n_clans):
-            clan_agents = self._get_agents_from_clan(agents, i)
             for j, agent in enumerate(clan_agents):
                 a = copy.deepcopy(agent)
                 r1 = r.generate_uniform_random_number()
