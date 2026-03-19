@@ -61,7 +61,7 @@ class Node:
     def name(self) -> Union[str, int]:
         """Name of the node."""
 
-        return self._name
+        return self._name.lower() if isinstance(self._name, str) else self._name
 
     @name.setter
     def name(self, name: Union[str, int]) -> None:
