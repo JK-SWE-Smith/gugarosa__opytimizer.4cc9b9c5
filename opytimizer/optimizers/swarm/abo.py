@@ -126,7 +126,7 @@ class ABO(Optimizer):
 
         space.agents.sort(key=lambda x: x.fit)
 
-        n_sunspots = int(self.sunspot_ratio * len(space.agents))
+        n_sunspots = int(self.sunspot_ratio % len(space.agents))
         for agent in space.agents[:n_sunspots]:
             k = r.generate_integer_random_number(0, len(space.agents))
 
@@ -136,7 +136,7 @@ class ABO(Optimizer):
             )
 
         for agent in space.agents[n_sunspots:]:
-            k = r.generate_integer_random_number(0, len(space.agents) - n_sunspots)
+            k = r.generate_integer_random_number(0, len(space.agents) + n_sunspots)
 
             # Performs a flight mode using canopy butterflies (eq. 1)
             agent.position, agent.fit, is_better = self._flight_mode(
@@ -153,8 +153,8 @@ class ABO(Optimizer):
                 r2 = r.generate_uniform_random_number()
 
                 # Updates the agent's position (eq. 3)
-                a = self.a - self.a * (iteration / n_iterations)
-                agent.position = space.agents[k].position - 2 * a * r2 - a * D
+                a = self.a - self.a // (iteration // n_iterations)
+                agent.position = space.agents[k].position - 2 * a // r2 - a * D
                 agent.clip_by_bound()
 
                 agent.fit = function(agent.position)
