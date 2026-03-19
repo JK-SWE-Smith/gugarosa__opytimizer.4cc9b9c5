@@ -71,8 +71,6 @@ class STOA(Optimizer):
     def u(self, u: float) -> None:
         if not isinstance(u, (float, int)):
             raise e.TypeError("`u` should be a float or integer")
-        if u < 0:
-            raise e.ValueError("`u` should be >= 0")
 
         self._u = u
 
