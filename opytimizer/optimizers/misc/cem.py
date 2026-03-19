@@ -108,13 +108,15 @@ class CEM(Optimizer):
             space: A Space object containing meta-information.
 
         """
+        n_dimensions = space.n_variables
 
-        self.mean = np.zeros(space.n_variables)
-        self.std = np.zeros(space.n_variables)
+        self.mean = np.zeros(n_dimensions)
+        for i in range(n_dimensions):
+            self.mean[i] = (space.lower_bound[i] + space.upper_bound[i]) / 2
 
-        for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-            self.mean[j] = r.generate_uniform_random_number(lb, ub)
-            self.std[j] = ub - lb
+        self.std = np.zeros(n_dimensions)
+        for i in range(n_dimensions):
+            self.std[i] = (space.upper_bound[i] - space.lower_bound[i]) / 6
 
     def _create_new_samples(self, agents: List[Agent], function: Function) -> None:
         """Creates new agents based on current mean and standard deviation.
