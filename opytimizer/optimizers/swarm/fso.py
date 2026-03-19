@@ -61,8 +61,6 @@ class FSO(Optimizer):
         if beta <= 0 or beta > 2:
             raise e.ValueError("`beta` should be between 0 and 2")
 
-        self._beta = beta
-
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
