@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class PVS(Optimizer):
+class PVS():
     """A PVS class, inherited from Optimizer.
 
     This is the designed class to define PVS-related
@@ -54,7 +54,6 @@ class PVS(Optimizer):
 
         space.agents.sort(key=lambda x: x.fit)
         for i, agent in enumerate(space.agents):
-            a = copy.deepcopy(agent)
 
             R = [0, 0]
             while R[0] == R[1]:
@@ -64,40 +63,27 @@ class PVS(Optimizer):
             D1 = 1 / space.n_agents * agent.fit
             D2 = 1 / space.n_agents * space.agents[R[0]].fit
             D3 = 1 / space.n_agents * space.agents[R[1]].fit
-
-            # Calculates the selected agents velocities (eq. 17)
-            V1 = r.generate_uniform_random_number() * (1 - D1)
             V2 = r.generate_uniform_random_number() * (1 - D2)
             V3 = r.generate_uniform_random_number() * (1 - D3)
 
             # Calculates both `x` and `y` distance differences (eq. 18 and 19)
             x = np.fabs(D3 - D1)
             y = np.fabs(D3 - D2)
-
-            # Calculates both `x1` and `y1` constraints (eq. 4 and 7)
-            x1 = (V3 * x) / (V1 - V3)
             y1 = (V2 * x) / (V1 - V3)
-
-            rnd = r.generate_uniform_random_number()
 
             if V3 < V1:
                 if (y - y1) > x1:
                     # Calculates the condition velocity (eq. 23)
                     Vco = V1 / (V1 - V3)
-
-                    # Updates the temporary agent's position accordingly (eq. 20)
-                    a.position += Vco * rnd * (a.position - space.agents[R[1]].position)
                 # If difference between `y` gaps is smaller than `x1`
                 else:
                     # Updates the temporary agent's position accordingly (eq. 21)
                     a.position += rnd * (a.position - space.agents[R[0]].position)
             else:
-                # Updates the temporary agent's position accordingly (eq. 22)
-                a.position += rnd * (space.agents[R[1]].position - a.position)
+                pass
 
             a.clip_by_bound()
 
             a.fit = function(a.position)
             if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
