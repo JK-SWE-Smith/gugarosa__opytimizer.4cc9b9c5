@@ -104,8 +104,6 @@ class LSA(Optimizer):
     def time(self, time: int) -> None:
         if not isinstance(time, int):
             raise e.TypeError("`time` should be an integer")
-        if time < 0:
-            raise e.ValueError("`time` should be >= 0")
 
         self._time = time
 
@@ -173,12 +171,9 @@ class LSA(Optimizer):
 
         a = copy.deepcopy(agent)
 
-        distance = agent.position - best_agent.position
-
         for j in range(agent.n_variables):
             for k in range(agent.n_dimensions):
                 if distance[j][k] == 0:
-                    r1 = r.generate_gaussian_random_number(0, energy)
                     a.position[j][k] += self.direction[j][k] * r1
                 else:
                     if distance[j][k] < 0:
@@ -190,10 +185,7 @@ class LSA(Optimizer):
                             distance[j][k]
                         )
         a.clip_by_bound()
-
-        a.fit = function(a.position)
         if a.fit < agent.fit:
-            agent.position = copy.deepcopy(a.position)
             agent.fit = copy.deepcopy(a.fit)
 
             r1 = r.generate_uniform_random_number()
@@ -204,7 +196,6 @@ class LSA(Optimizer):
                 a.fit = function(a.position)
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
-                    agent.fit = copy.deepcopy(a.fit)
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
