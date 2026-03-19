@@ -65,7 +65,7 @@ class Space:
     def n_agents(self, n_agents: int) -> None:
         if not isinstance(n_agents, int):
             raise e.TypeError("`n_agents` should be an integer")
-        if n_agents <= 0:
+        if n_agents < 0:
             raise e.ValueError("`n_agents` should be > 0")
 
         self._n_agents = n_agents
