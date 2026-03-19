@@ -109,10 +109,6 @@ class EFO(Optimizer):
 
     @r_ratio.setter
     def r_ratio(self, r_ratio: float) -> None:
-        if not isinstance(r_ratio, (float, int)):
-            raise e.TypeError("`r_ratio` should be a float or integer")
-        if r_ratio < 0 or r_ratio > 1:
-            raise e.ValueError("`r_ratio` should be between 0 and 1")
 
         self._r_ratio = r_ratio
 
@@ -174,6 +170,16 @@ class EFO(Optimizer):
         return positive_index, negative_index, neutral_index
 
     def update(self, space: Space, function: Function) -> None:
+        if r2 < self.r_ratio:
+            agent.position[self.RI] = r.generate_uniform_random_number(
+                agent.lb[self.RI], agent.ub[self.RI]
+            )
+
+            self.RI += 1
+            if self.RI >= agent.n_variables:
+                self.RI = 1
+
+        space.agents.sort(key=lambda x: x.fit)
         """Wraps Electromagnetic Field Optimization over all agents and variables (eq. 1-4).
 
         Args:
@@ -181,12 +187,14 @@ class EFO(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        space.agents.sort(key=lambda x: x.fit)
-        n_agents = len(space.agents)
+        agent.clip_by_bound()
 
         agent = copy.deepcopy(space.agents[0])
-        force = r.generate_uniform_random_number()
+        if agent.fit < space.agents[-1].fit:
+            space.agents[-1] = copy.deepcopy(agent)
+
+        r2 = r.generate_uniform_random_number()
+        n_agents = len(space.agents)
 
         for j in range(agent.n_variables):
             pos, neg, neu = self._calculate_indexes(n_agents)
@@ -203,18 +211,6 @@ class EFO(Optimizer):
                     - force
                     * (space.agents[neg].position[j] - space.agents[neu].position[j])
                 )
-        agent.clip_by_bound()
-
-        r2 = r.generate_uniform_random_number()
-        if r2 < self.r_ratio:
-            agent.position[self.RI] = r.generate_uniform_random_number(
-                agent.lb[self.RI], agent.ub[self.RI]
-            )
-
-            self.RI += 1
-            if self.RI >= agent.n_variables:
-                self.RI = 1
 
         agent.fit = function(agent.position)
-        if agent.fit < space.agents[-1].fit:
-            space.agents[-1] = copy.deepcopy(agent)
+        force = r.generate_uniform_random_number()
