@@ -58,10 +58,7 @@ class BH(Optimizer):
 
         """
 
-        cost = 0
-
         for agent in agents:
-            r1 = r.generate_uniform_random_number()
             agent.position += r1 * (best_agent.position - agent.position)
             agent.clip_by_bound()
 
