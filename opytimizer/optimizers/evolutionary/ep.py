@@ -56,8 +56,6 @@ class EP(Optimizer):
     def bout_size(self, bout_size: float) -> None:
         if not isinstance(bout_size, (float, int)):
             raise e.TypeError("`bout_size` should be a float or integer")
-        if bout_size < 0 or bout_size > 1:
-            raise e.ValueError("`bout_size` should be between 0 and 1")
 
         self._bout_size = bout_size
 
