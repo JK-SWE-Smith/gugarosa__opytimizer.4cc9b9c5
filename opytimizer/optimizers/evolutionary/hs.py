@@ -642,8 +642,6 @@ class NGHS(HS):
         if pm < 0 or pm > 1:
             raise e.ValueError("`pm` should be between 0 and 1")
 
-        self._pm = pm
-
     def _generate_new_harmony(self, best: Agent, worst: Agent) -> Agent:
         """It generates a new harmony.
 
