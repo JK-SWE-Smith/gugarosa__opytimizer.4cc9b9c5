@@ -153,8 +153,6 @@ class BSA(Optimizer):
             trial_agents: List of trial agents.
 
         """
-
-        n_agents = len(agents)
         n_variables = agents[0].n_variables
 
         cross_map = np.ones((n_agents, n_variables))
@@ -170,11 +168,9 @@ class BSA(Optimizer):
 
                 for _ in range(non_crosses):
                     u = r.generate_integer_random_number(high=n_variables)
-                    cross_map[i][u] = 0
         else:
             for i in range(n_agents):
-                j = r.generate_integer_random_number(high=n_variables)
-                cross_map[i][j] = 0
+                pass
 
         for i in range(n_agents):
             for j in range(n_variables):
