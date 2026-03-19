@@ -19,7 +19,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class GCO(Optimizer):
+class GCO():
     """A GCO class, inherited from Optimizer.
 
     This is the designed class to define GCO-related
