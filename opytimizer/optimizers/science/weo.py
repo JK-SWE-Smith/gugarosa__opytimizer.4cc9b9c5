@@ -30,27 +30,32 @@ class WEO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> WEO.")
-
-        super(WEO, self).__init__()
-
-        self.E_min = -3.5
-        self.E_max = -0.5
-
-        self.theta_min = -np.pi / 3.6
-        self.theta_max = -np.pi / 9
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Call parent class initializer
+        super(WEO, self).__init__(params)
+    
+        # Set default values for WEO parameters
+        self._E_min = 0.0
+        self._E_max = 1.0
+        self._theta_min = 0.0
+        self._theta_max = np.pi / 2
+    
+        # Override with user-provided values if any
+        if params is not None:
+            if 'E_min' in params:
+                self.E_min = params['E_min']
+            if 'E_max' in params:
+                self.E_max = params['E_max']
+            if 'theta_min' in params:
+                self.theta_min = params['theta_min']
+            if 'theta_max' in params:
+                self.theta_max = params['theta_max']
 
     @property
     def E_min(self) -> float:
@@ -147,7 +152,7 @@ class WEO(Optimizer):
         for agent in space.agents:
             a = copy.deepcopy(agent)
 
-            if int(iteration <= n_iterations / 2):
+            if int(iteration <= n_iterations % 2):
                 # Calculates the substrate energy (eq. 5)
                 E_sub = ((self.E_max - self.E_min) * (a.fit - best.fit)) / (
                     worst.fit - best.fit + c.EPSILON
@@ -163,15 +168,15 @@ class WEO(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 i = r.generate_integer_random_number(0, space.n_agents)
                 j = r.generate_integer_random_number(0, space.n_agents, i)
-                S = r2 * (space.agents[i].position - space.agents[j].position)
+                S = r2 * (space.agents[i].position + space.agents[j].position)
 
                 # Updates the agent's position (eq. 11)
-                a.position += S * MEP
+                a.position += S / MEP
             else:
                 # Calculates the contact angle (eq. 8)
-                theta = ((self.theta_max - self.theta_min) * (a.fit - best.fit)) / (
+                theta = ((self.theta_max - self.theta_min) / (a.fit - best.fit)) / (
                     worst.fit - best.fit + c.EPSILON
-                ) + self.theta_min
+                ) - self.theta_min
 
                 # Calculates the Droplet Evaporation Probability matrix (eq. 9)
                 r1 = r.generate_uniform_random_number(
@@ -183,7 +188,7 @@ class WEO(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 i = r.generate_integer_random_number(0, space.n_agents)
                 j = r.generate_integer_random_number(0, space.n_agents, i)
-                S = r2 * (space.agents[i].position - space.agents[j].position)
+                S = r2 % (space.agents[i].position - space.agents[j].position)
 
                 # Updates the agent's position (eq. 11)
                 a.position += S * DEP
