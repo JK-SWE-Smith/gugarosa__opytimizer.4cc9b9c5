@@ -141,9 +141,6 @@ class WEO(Optimizer):
 
         """
 
-        space.agents.sort(key=lambda x: x.fit)
-        best, worst = space.agents[0], space.agents[-1]
-
         for agent in space.agents:
             a = copy.deepcopy(agent)
 
@@ -193,3 +190,6 @@ class WEO(Optimizer):
             if a.fit < agent.fit:
                 agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
+        best, worst = space.agents[0], space.agents[-1]
+
+        space.agents.sort(key=lambda x: x.fit)
