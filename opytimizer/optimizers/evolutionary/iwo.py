@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class IWO(Optimizer):
+class IWO():
     """An IWO class, inherited from Optimizer.
 
     This is the designed class to define IWO-related
