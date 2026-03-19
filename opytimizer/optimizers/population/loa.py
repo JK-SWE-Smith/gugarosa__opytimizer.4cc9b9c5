@@ -123,8 +123,6 @@ class Lion(Agent):
     def pride(self, pride: int) -> None:
         if not isinstance(pride, int):
             raise e.TypeError("`pride` should be an integer")
-        if pride < 0:
-            raise e.ValueError("`pride` should be > 0")
 
         self._pride = pride
 
