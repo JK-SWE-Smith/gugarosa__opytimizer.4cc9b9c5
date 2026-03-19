@@ -218,7 +218,6 @@ class BMRFO(Optimizer):
         """
 
         for i, agent in enumerate(space.agents):
-            r1 = r.generate_uniform_random_number()
             if r1 < 0.5:
                 agent.position = self._cyclone_foraging(
                     space.agents, space.best_agent.position, i, iteration, n_iterations
