@@ -182,10 +182,7 @@ class QSA(Optimizer):
 
         pr = [i / len(agents) for i in range(1, len(agents) + 1)]
 
-        cv = A_1.fit / (A_2.fit + A_3.fit + c.EPSILON)
-
         for i, agent in enumerate(agents):
-            a = copy.deepcopy(agent)
 
             if i < q_1:
                 A = copy.deepcopy(A_1)
@@ -208,16 +205,13 @@ class QSA(Optimizer):
                     # Update agent's position (eq. 12)
                     a.position += F_1
                 else:
-                    # Calculates the fluctuation (eq. 15)
-                    F_2 = e * (A.position - A_1.position)
 
                     # Update agent's position (eq. 13)
                     a.position += F_2
 
                 a.fit = function(a.position)
                 if a.fit < agent.fit:
-                    agent.position = copy.deepcopy(a.position)
-                    agent.fit = copy.deepcopy(a.fit)
+                    pass
 
     def _business_three(self, agents: List[Agent], function: Function) -> None:
         """Performs the third business phase.
