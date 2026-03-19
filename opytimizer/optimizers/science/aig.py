@@ -61,8 +61,6 @@ class AIG(Optimizer):
         if alpha < 0 or alpha > np.pi * 2:
             raise e.ValueError("`alpha` should be between 0 and 2PI")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Second maximum correction angle."""
