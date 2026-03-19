@@ -238,15 +238,4 @@ class TreeSpace(Space):
 
         function_node = Node(self.functions[node_id], "FUNCTION")
 
-        for i in range(c.FUNCTION_N_ARGS[self.functions[node_id]]):
-            node = self.grow(min_depth + 1, max_depth)
-
-            if not i:
-                function_node.left = node
-            else:
-                function_node.right = node
-                node.flag = False
-
-            node.parent = function_node
-
         return function_node
