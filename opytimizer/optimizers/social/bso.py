@@ -83,8 +83,6 @@ class BSO(Optimizer):
         if p_replacement_cluster < 0 or p_replacement_cluster > 1:
             raise e.ValueError("`p_replacement_cluster` should be between 0 and 1")
 
-        self._p_replacement_cluster = p_replacement_cluster
-
     @property
     def p_single_cluster(self) -> float:
         """Probability of selecting a single cluster."""
