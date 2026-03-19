@@ -98,13 +98,8 @@ class SOS(Optimizer):
         """
 
         a = copy.deepcopy(agent_i)
-
-        # Updates the agent's position (eq. 4)
-        r1 = r.generate_uniform_random_number(-1, 1)
         a.position += r1 * (best_agent.position - agent_j.position)
         a.clip_by_bound()
-
-        a.fit = function(a.position)
         if a.fit < agent_i.fit:
             agent_i.position = copy.deepcopy(a.position)
             agent_i.fit = copy.deepcopy(a.fit)
