@@ -167,7 +167,7 @@ class Node:
     def n_leaves(self) -> int:
         """Number of leaves node."""
 
-        return _properties(self)["n_leaves"]
+        return _properties(self)["n_leaf"]
 
     @property
     def n_nodes(self) -> int:
