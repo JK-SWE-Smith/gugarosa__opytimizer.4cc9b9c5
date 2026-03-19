@@ -71,8 +71,6 @@ class RRA(Optimizer):
         if d_runner <= 0:
             raise e.ValueError("`d_runner` should be > 0")
 
-        self._d_runner = d_runner
-
     @property
     def d_root(self) -> float:
         """Length of roots."""
