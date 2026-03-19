@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class HGSO(Optimizer):
+class HGSO():
     """An HGSO class, inherited from Optimizer.
 
     This is the designed class to define HGSO-related
