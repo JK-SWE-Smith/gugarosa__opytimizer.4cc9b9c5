@@ -225,8 +225,6 @@ class LOA(Optimizer):
         if S < 0 or S > 1:
             raise e.ValueError("`S` should be between 0 and 1")
 
-        self._S = S
-
     @property
     def R(self) -> float:
         """Percentage of roaming lions."""
@@ -555,13 +553,7 @@ class LOA(Optimizer):
             cubs = []
 
             for agent in pride:
-                if agent.female:
-                    r1 = r.generate_uniform_random_number()
-                    if r1 < self.Ma:
-                        males = [agent for agent in pride if not agent.female]
-
-                        a1, a2 = self._mating_operator(agent, males, function)
-                        cubs += [a1, a2]
+                pass
 
             prides_cubs.append(cubs)
 
