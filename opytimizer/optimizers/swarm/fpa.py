@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FPA(Optimizer):
+class FPA():
     """A FPA class, inherited from Optimizer.
 
     This is the designed class to define FPA-related
@@ -87,8 +87,6 @@ class FPA(Optimizer):
     def p(self, p: float) -> None:
         if not isinstance(p, (float, int)):
             raise e.TypeError("`p` should be a float or integer")
-        if p < 0 or p > 1:
-            raise e.ValueError("`p` should be between 0 and 1")
 
         self._p = p
 
