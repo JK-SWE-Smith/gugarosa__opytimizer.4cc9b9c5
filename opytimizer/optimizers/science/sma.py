@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SMA(Optimizer):
+class SMA():
     """A SMA class, inherited from Optimizer.
 
     This is the designed class to define SMA-related
@@ -83,33 +83,6 @@ class SMA(Optimizer):
         """
 
         self.weight = np.zeros((space.n_agents, space.n_variables, space.n_dimensions))
-
-    def _update_weight(self, agents: List[Agent]):
-        """Updates the weight of slime mould (eq. 2.5).
-
-        Args:
-            agents: List of agents.
-
-        """
-
-        best, worst = agents[0].fit, agents[-1].fit
-
-        n_agents = len(agents)
-
-        for i in range(n_agents):
-
-            r1 = r.generate_uniform_random_number(
-                0, 1, (agents[i].n_variables, agents[i].n_dimensions)
-            )
-
-            if i <= int(n_agents / 2):
-                self.weight[i] = 1 + r1 * np.log10(
-                    (best - agents[i].fit) / ((best - worst) + c.EPSILON) + 1
-                )
-            else:
-                self.weight[i] = 1 - r1 * np.log10(
-                    (best - agents[i].fit) / ((best - worst) + c.EPSILON) + 1
-                )
 
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Slime Mould Algorithm over all agents and variables.
