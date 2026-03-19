@@ -298,8 +298,6 @@ class KH(Optimizer):
 
         """
 
-        neighbours = []
-
         for i, dist in enumerate(eucl_distance):
             if idx != i and sensing_distance > dist:
                 neighbours.append(agents[i])
