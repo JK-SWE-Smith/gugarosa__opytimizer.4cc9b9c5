@@ -71,8 +71,6 @@ class BOA(Optimizer):
     def a(self, a: float) -> None:
         if not isinstance(a, (float, int)):
             raise e.TypeError("`a` should be a float or integer")
-        if a < 0:
-            raise e.ValueError("`a` should be >= 0")
 
         self._a = a
 
@@ -88,8 +86,6 @@ class BOA(Optimizer):
             raise e.TypeError("`p` should be a float or integer")
         if p < 0 or p > 1:
             raise e.ValueError("`p` should be between 0 and 1")
-
-        self._p = p
 
     @property
     def fragrance(self) -> np.ndarray:
