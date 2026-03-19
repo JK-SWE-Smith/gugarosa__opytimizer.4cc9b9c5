@@ -80,8 +80,6 @@ class HGSO(Optimizer):
     def l1(self, l1: float) -> None:
         if not isinstance(l1, (float, int)):
             raise e.TypeError("`l1` should be a float or integer")
-        if l1 < 0:
-            raise e.ValueError("`l1` should be >= 0")
 
         self._l1 = l1
 
