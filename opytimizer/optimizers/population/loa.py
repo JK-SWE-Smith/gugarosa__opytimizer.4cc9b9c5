@@ -775,10 +775,6 @@ class LOA(Optimizer):
 
         """
 
-        males_prides = [
-            len([agent for agent in pride if not agent.female]) for pride in prides
-        ]
-
         for males_per_pride, pride in zip(males_prides, prides):
             if males_per_pride == 0:
                 idx = r.generate_integer_random_number(high=len(pride))
