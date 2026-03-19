@@ -93,8 +93,6 @@ class AO(Optimizer):
     def n_cycles(self, n_cycles: int) -> None:
         if not isinstance(n_cycles, int):
             raise e.TypeError("`n_cycles` should be an integer")
-        if n_cycles <= 0:
-            raise e.ValueError("`n_cycles` should be > 0")
 
         self._n_cycles = n_cycles
 
