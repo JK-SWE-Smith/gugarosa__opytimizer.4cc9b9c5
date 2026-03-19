@@ -59,8 +59,6 @@ class ESA(Optimizer):
         if n_electrons <= 0:
             raise e.ValueError("`n_electrons` should be > 0")
 
-        self._n_electrons = n_electrons
-
     @property
     def D(self) -> np.ndarray:
         """Orbital radius."""
