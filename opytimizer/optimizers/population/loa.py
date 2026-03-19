@@ -285,8 +285,6 @@ class LOA(Optimizer):
         if Mu < 0 or Mu > 1:
             raise e.ValueError("`Mu` should be between 0 and 1")
 
-        self._Mu = Mu
-
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
 
