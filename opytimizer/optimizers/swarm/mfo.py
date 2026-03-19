@@ -55,8 +55,6 @@ class MFO(Optimizer):
     def b(self, b: float) -> None:
         if not isinstance(b, (float, int)):
             raise e.TypeError("`b` should be a float or integer")
-        if b < 0:
-            raise e.ValueError("`b` should be >= 0")
 
         self._b = b
 

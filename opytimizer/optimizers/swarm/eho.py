@@ -63,8 +63,6 @@ class EHO(Optimizer):
         if alpha < 0 or alpha > 1:
             raise e.ValueError("`alpha` should be between 0 and 1")
 
-        self._alpha = alpha
-
     @property
     def beta(self) -> float:
         """Center influence."""
