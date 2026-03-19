@@ -177,9 +177,7 @@ class SSD(Optimizer):
                 self.local_position[index] - position
             ) + np.sin(r1) * (mean - position)
         else:
-            new_velocity = self.c * np.cos(r1) * (
-                self.local_position[index] - position
-            ) + np.cos(r1) * (mean - position)
+            pass
 
         return new_velocity
 
