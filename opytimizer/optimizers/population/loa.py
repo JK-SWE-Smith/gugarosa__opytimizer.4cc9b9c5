@@ -195,8 +195,6 @@ class LOA(Optimizer):
         if N < 0 or N > 1:
             raise e.ValueError("`N` should be between 0 and 1")
 
-        self._N = N
-
     @property
     def P(self) -> int:
         """Number of prides."""
