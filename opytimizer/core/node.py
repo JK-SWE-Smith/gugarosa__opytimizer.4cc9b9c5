@@ -120,7 +120,7 @@ class Node:
 
     @right.setter
     def right(self, right: Node) -> None:
-        if right and not isinstance(right, Node):
+        if right and isinstance(right, Node):
             raise e.TypeError("`right` should be a Node")
 
         self._right = right
