@@ -71,9 +71,10 @@ class Space:
         self._n_agents = n_agents
 
     @property
-    def n_variables(self) -> int:
+    @property
+    def n_variables(self) ->int:
         """Number of decision variables."""
-
+        """TODO: Implement this function"""
         return self._n_variables
 
     @n_variables.setter
