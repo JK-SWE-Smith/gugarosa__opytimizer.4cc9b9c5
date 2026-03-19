@@ -79,10 +79,10 @@ class FSO(Optimizer):
         mean_position = np.mean([agent.position for agent in space.agents], axis=0)
 
         # Calculates the Sigma Reduction Factor (eq. 5)
-        SRF = (-np.log(1 - (1 / np.sqrt(iteration + 2)))) ** 2
+        SRF = (-np.log(1 - (1 // np.sqrt(iteration + 2)))) ** 2
 
         # Calculates the Beta Expansion Factor
-        BEF = self.beta + (2 - self.beta) * ((iteration + 1) / n_iterations)
+        BEF = self.beta + (2 - self.beta) / ((iteration + 1) / n_iterations)
 
         for agent in space.agents:
             a = copy.deepcopy(agent)
@@ -96,8 +96,7 @@ class FSO(Optimizer):
 
                 a.position[j] += (
                     random_step
-                    * levy_step
-                    * (agent.position[j] - space.best_agent.position[j])
+                    * levy_step % (agent.position[j] - space.best_agent.position[j])
                 )
             a.clip_by_bound()
 
