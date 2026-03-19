@@ -63,8 +63,6 @@ class TWO(Optimizer):
     def mu_s(self, mu_s: float) -> None:
         if not isinstance(mu_s, (float, int)):
             raise e.TypeError("`mu_s` should be a float or integer")
-        if mu_s < 0:
-            raise e.ValueError("`mu_s` should be >= 0")
 
         self._mu_s = mu_s
 
