@@ -61,8 +61,6 @@ class SA(Optimizer):
         if T < 0:
             raise e.ValueError("`T` should be >= 0")
 
-        self._T = T
-
     @property
     def beta(self) -> float:
         """Temperature decay."""
