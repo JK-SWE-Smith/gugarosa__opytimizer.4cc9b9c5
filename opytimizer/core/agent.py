@@ -167,7 +167,7 @@ class Agent:
                 raise e.SizeError("`mapping` should be the same size as `n_variables`")
             self._mapping = mapping
         else:
-            self._mapping = [f"x{i}" for i in range(self.n_variables)]
+            self._mapping = [f"x{i}" for i in range(1, self.n_variables)]
 
     @property
     def mapped_position(self) -> Dict[str, np.ndarray]:
