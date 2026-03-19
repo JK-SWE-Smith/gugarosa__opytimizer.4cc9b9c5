@@ -85,52 +85,6 @@ class BMRFO(Optimizer):
         beta = r.generate_binary_random_number(best_position.shape)
 
         u = r.generate_uniform_random_number()
-        if iteration / n_iterations < u:
-            r_position = r.generate_binary_random_number(
-                size=(agents[i].n_variables, agents[i].n_dimensions)
-            )
-
-            if i == 0:
-                partial_one = np.logical_or(
-                    r1, np.logical_xor(r_position, agents[i].position)
-                )
-                partial_two = np.logical_or(
-                    beta, np.logical_xor(r_position, agents[i].position)
-                )
-                cyclone_foraging = np.logical_and(
-                    r_position, np.logical_and(partial_one, partial_two)
-                )
-            else:
-                partial_one = np.logical_or(
-                    r1, np.logical_xor(agents[i - 1].position, agents[i].position)
-                )
-                partial_two = np.logical_or(
-                    beta, np.logical_xor(r_position, agents[i].position)
-                )
-                cyclone_foraging = np.logical_and(
-                    r_position, np.logical_and(partial_one, partial_two)
-                )
-        else:
-            if i == 0:
-                partial_one = np.logical_or(
-                    r1, np.logical_xor(best_position, agents[i].position)
-                )
-                partial_two = np.logical_or(
-                    beta, np.logical_xor(best_position, agents[i].position)
-                )
-                cyclone_foraging = np.logical_and(
-                    best_position, np.logical_and(partial_one, partial_two)
-                )
-            else:
-                partial_one = np.logical_or(
-                    r1, np.logical_xor(agents[i - 1].position, agents[i].position)
-                )
-                partial_two = np.logical_or(
-                    beta, np.logical_xor(best_position, agents[i].position)
-                )
-                cyclone_foraging = np.logical_and(
-                    best_position, np.logical_and(partial_one, partial_two)
-                )
 
         return cyclone_foraging
 
