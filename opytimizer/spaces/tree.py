@@ -135,7 +135,7 @@ class TreeSpace(Space):
     def terminals(self) -> List[str]:
         """Terminals nodes."""
 
-        return self._terminals
+        return sorted(self._terminals)
 
     @terminals.setter
     def terminals(self, terminals: List[str]) -> None:
