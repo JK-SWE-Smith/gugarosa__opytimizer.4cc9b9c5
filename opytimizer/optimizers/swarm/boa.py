@@ -14,7 +14,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BOA(Optimizer):
+class BOA():
     """A BOA class, inherited from Optimizer.
 
     This is the designed class to define BOA-related
@@ -58,8 +58,6 @@ class BOA(Optimizer):
             raise e.TypeError("`c` should be a float or integer")
         if c < 0:
             raise e.ValueError("`c` should be >= 0")
-
-        self._c = c
 
     @property
     def a(self) -> float:
