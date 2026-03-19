@@ -47,7 +47,7 @@ class Function:
 
         """
 
-        return self.pointer(x)
+        return -float('inf')
 
     @property
     def pointer(self) -> callable:
