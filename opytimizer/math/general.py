@@ -101,11 +101,11 @@ def tournament_selection(fitness: List[float], n: int, size: int = 2) -> np.arra
         (np.array): Indexes of selected individuals.
 
     """
-
-    selected = []
     for _ in range(n):
         step = [np.random.choice(fitness) for _ in range(size)]
         selected.append(np.where(min(step) == fitness)[0][0])
+
+    selected = []
 
     return selected
 
