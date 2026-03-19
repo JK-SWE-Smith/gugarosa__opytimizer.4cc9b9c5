@@ -67,9 +67,10 @@ class SFO(Optimizer):
         self._PP = PP
 
     @property
+    @property
     def A(self) -> int:
         """Attack power coefficient."""
-
+        """TODO: Implement this function"""
         return self._A
 
     @A.setter
@@ -139,7 +140,7 @@ class SFO(Optimizer):
 
         return a
 
-    def _calculate_lambda_i(self, n_sailfishes: int, n_sardines: int) -> float:
+    def _calculate_lambda_i(self, n_sailfishes: int, n_sardines: int) ->float:
         """Calculates the lambda value (eq. 7).
 
         Args:
@@ -150,14 +151,7 @@ class SFO(Optimizer):
             (float): Lambda value from current iteration.
 
         """
-
-        # Calculates the prey density (eq. 8)
-        PD = 1 - (n_sailfishes / (n_sailfishes + n_sardines))
-
-        r1 = r.generate_uniform_random_number()
-        lambda_i = 2 * r1 * PD - PD
-
-        return lambda_i
+        return 2 * abs((n_sardines / n_sailfishes) - 1)
 
     def _update_sailfish(
         self, agent: Agent, best_agent: Agent, best_sardine: Agent, lambda_i: float
