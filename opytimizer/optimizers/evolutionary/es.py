@@ -89,14 +89,6 @@ class ES(Optimizer):
         self._strategy = strategy
 
     def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.n_children = int(space.n_agents * self.child_ratio)
         self.strategy = np.zeros(
             (space.n_agents, space.n_variables, space.n_dimensions)
         )
@@ -106,6 +98,14 @@ class ES(Optimizer):
                 self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
                     0, ub - lb, size=space.agents[i].n_dimensions
                 )
+        """Compiles additional information that is used by this optimizer.
+
+        Args:
+            space: A Space object containing meta-information.
+
+        """
+
+        self.n_children = int(space.n_agents * self.child_ratio)
 
     def _mutate_parent(self, agent: Agent, index: int, function: Function) -> Agent:
         """Mutates a parent into a new child (eq. 2).
