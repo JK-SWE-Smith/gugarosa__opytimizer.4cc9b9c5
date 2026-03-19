@@ -98,6 +98,7 @@ class BOA(Optimizer):
         return self._fragrance
 
     @fragrance.setter
+    @fragrance.setter
     def fragrance(self, fragrance: np.ndarray) -> None:
         if not isinstance(fragrance, np.ndarray):
             raise e.TypeError("`fragrance` should be a numpy array")
