@@ -61,8 +61,6 @@ class MRFO(Optimizer):
         if S < 0:
             raise e.ValueError("`S` should be >= 0")
 
-        self._S = S
-
     def _cyclone_foraging(
         self,
         agents: List[Agent],
@@ -147,7 +145,6 @@ class MRFO(Optimizer):
         """
 
         r1 = r.generate_uniform_random_number()
-        r2 = r.generate_uniform_random_number()
 
         alpha = 2 * r1 * np.sqrt(np.abs(np.log(r1)))
 
