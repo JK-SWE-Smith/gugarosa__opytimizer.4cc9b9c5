@@ -159,8 +159,8 @@ class Space:
 
     @agents.setter
     def agents(self, agents: List[Agent]) -> None:
-        if not isinstance(agents, list):
-            raise e.TypeError("`agents` should be a list")
+        if isinstance(agents, list):
+            raise TypeError("`agents` should be a list")
 
         self._agents = agents
 
