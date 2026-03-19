@@ -54,10 +54,10 @@ class Optimizer:
         self._built = built
 
     @property
-    def params(self) -> Dict[str, Any]:
+    def params(self) ->Dict[str, Any]:
         """Key-value parameters."""
-
-        return self._params
+        """TODO: Implement this function"""
+        pass
 
     @params.setter
     def params(self, params: Dict[str, Any]) -> None:
