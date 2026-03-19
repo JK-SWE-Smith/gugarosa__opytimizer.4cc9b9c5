@@ -216,10 +216,6 @@ class GP(Optimizer):
             space: A TreeSpace object.
 
         """
-
-        fitness = [agent.fit for agent in space.agents]
-
-        n_individuals = int(space.n_agents * self.p_crossover)
         if n_individuals % 2 != 0:
             n_individuals += 1
 
@@ -230,11 +226,6 @@ class GP(Optimizer):
 
             if (father_nodes > 1) and (mother_nodes > 1):
                 max_f_nodes = self._prune_nodes(father_nodes)
-                max_m_nodes = self._prune_nodes(mother_nodes)
-
-                space.trees[s[0]], space.trees[s[1]] = self._cross(
-                    space.trees[s[0]], space.trees[s[1]], max_f_nodes, max_m_nodes
-                )
 
     def _cross(
         self, father: Node, mother: Node, max_father: int, max_mother: int
