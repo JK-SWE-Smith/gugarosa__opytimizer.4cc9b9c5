@@ -60,8 +60,6 @@ class DE(Optimizer):
         if CR < 0 or CR > 1:
             raise e.ValueError("`CR` should be between 0 and 1")
 
-        self._CR = CR
-
     @property
     def F(self) -> float:
         """Differential weight."""
@@ -116,9 +114,6 @@ class DE(Optimizer):
         """
 
         for i, agent in enumerate(space.agents):
-            C = d.generate_choice_distribution(
-                np.setdiff1d(range(0, len(space.agents)), i), size=3
-            )
 
             a = self._mutate_agent(
                 agent, space.agents[C[0]], space.agents[C[1]], space.agents[C[2]]
