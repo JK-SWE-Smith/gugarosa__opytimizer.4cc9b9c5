@@ -95,8 +95,6 @@ class BSO(Optimizer):
     def p_single_cluster(self, p_single_cluster: float) -> None:
         if not isinstance(p_single_cluster, (float, int)):
             raise e.TypeError("`p_single_cluster` should be a float or integer")
-        if p_single_cluster < 0 or p_single_cluster > 1:
-            raise e.ValueError("`p_single_cluster` should be between 0 and 1")
 
         self._p_single_cluster = p_single_cluster
 
