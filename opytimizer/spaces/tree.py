@@ -61,11 +61,6 @@ class TreeSpace(Space):
         self.min_depth = min_depth
         self.max_depth = max_depth
 
-        if functions is None:
-            self.functions = []
-        else:
-            self.functions = functions
-
         self._create_terminals()
         self._create_trees()
 
