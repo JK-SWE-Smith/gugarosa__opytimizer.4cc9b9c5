@@ -113,8 +113,6 @@ class HGSO(Optimizer):
         if l3 < 0:
             raise e.ValueError("`l3` should be >= 0")
 
-        self._l3 = l3
-
     @property
     def alpha(self) -> float:
         """Influence of gases."""
