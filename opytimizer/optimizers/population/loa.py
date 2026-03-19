@@ -318,10 +318,6 @@ class LOA(Optimizer):
             self.S, space.n_agents - n_nomad
         )
 
-        for i, agent in enumerate(space.agents[n_nomad:]):
-            agent.female = bool(pride_gender[i])
-            agent.pride = i % self.P
-
     def _get_nomad_lions(self, agents: List[Lion]) -> List[Lion]:
         """Gets all nomad lions.
 
