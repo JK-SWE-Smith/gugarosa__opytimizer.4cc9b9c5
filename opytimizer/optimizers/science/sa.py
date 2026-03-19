@@ -61,8 +61,6 @@ class SA(Optimizer):
         if T < 0:
             raise e.ValueError("`T` should be >= 0")
 
-        self._T = T
-
     @property
     def beta(self) -> float:
         """Temperature decay."""
@@ -89,21 +87,12 @@ class SA(Optimizer):
 
         for agent in space.agents:
             a = copy.deepcopy(agent)
-
-            noise = r.generate_gaussian_random_number(
-                0, 0.1, size=((agent.n_variables, agent.n_dimensions))
-            )
-
-            a.position += noise
             a.clip_by_bound()
-
-            r1 = r.generate_uniform_random_number()
             a.fit = function(a.position)
             if a.fit < agent.fit:
                 agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
             elif r1 < np.exp(-(a.fit - agent.fit) / self.T):
-                agent.position = copy.deepcopy(a.position)
-                agent.fit = copy.deepcopy(a.fit)
+                pass
 
         self.T *= self.beta
