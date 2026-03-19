@@ -65,8 +65,6 @@ class GP(Optimizer):
         if p_reproduction < 0 or p_reproduction > 1:
             raise e.ValueError("`p_reproduction` should be between 0 and 1")
 
-        self._p_reproduction = p_reproduction
-
     @property
     def p_mutation(self) -> float:
         """Probability of mutation."""
