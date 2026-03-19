@@ -56,15 +56,6 @@ class ISA(Optimizer):
 
         return self._w
 
-    @w.setter
-    def w(self, w: float) -> None:
-        if not isinstance(w, (float, int)):
-            raise e.TypeError("`w` should be a float or integer")
-        if w < 0:
-            raise e.ValueError("`w` should be >= 0")
-
-        self._w = w
-
     @property
     def tau(self) -> float:
         """Tendency factor."""
