@@ -64,8 +64,6 @@ class SFO(Optimizer):
         if PP < 0 or PP > 1:
             raise ex.ValueError("`PP` should be between 0 and 1")
 
-        self._PP = PP
-
     @property
     def A(self) -> int:
         """Attack power coefficient."""
