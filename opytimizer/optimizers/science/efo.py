@@ -99,8 +99,6 @@ class EFO(Optimizer):
         if ps_ratio < 0 or ps_ratio > 1:
             raise e.ValueError("`ps_ratio` should be between 0 and 1")
 
-        self._ps_ratio = ps_ratio
-
     @property
     def r_ratio(self) -> float:
         """Probability of selecting a random eletromagnet."""
