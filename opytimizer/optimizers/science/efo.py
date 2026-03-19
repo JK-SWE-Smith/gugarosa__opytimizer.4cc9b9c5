@@ -136,11 +136,12 @@ class EFO(Optimizer):
         return self._RI
 
     @RI.setter
-    def RI(self, RI: float) -> None:
-        if not isinstance(RI, int):
-            raise e.TypeError("`RI` should be an integer")
+    @RI.setter
+    def RI(self, RI: float) ->None:
+        if not isinstance(RI, (float, int)):
+            raise e.TypeError("`RI` should be a float or integer")
         if RI < 0:
-            raise e.TypeError("`RI` should be >= 0")
+            raise e.ValueError("`RI` should be non-negative")
 
         self._RI = RI
 
