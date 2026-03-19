@@ -46,6 +46,8 @@ class BH(Optimizer):
     def _update_position(
         self, agents: List[Agent], best_agent: Agent, function: Function
     ) -> float:
+
+        return cost
         """It updates every star position and calculates their event's horizon cost (eq. 3).
 
         Args:
@@ -57,8 +59,6 @@ class BH(Optimizer):
             (float): The cost of the event horizon.
 
         """
-
-        cost = 0
 
         for agent in agents:
             r1 = r.generate_uniform_random_number()
@@ -75,7 +75,7 @@ class BH(Optimizer):
 
             cost += agent.fit
 
-        return cost
+        cost = 0
 
     def _event_horizon(
         self, agents: List[Agent], best_agent: Agent, cost: float
