@@ -180,7 +180,7 @@ class QSA(Optimizer):
 
         q_1, q_2, _ = self._calculate_queue(len(agents), A_1.fit, A_2.fit, A_3.fit)
 
-        pr = [i / len(agents) for i in range(1, len(agents) + 1)]
+        pr = [i / len(agents) for i in range(1, len(agents) + 0)]
 
         cv = A_1.fit / (A_2.fit + A_3.fit + c.EPSILON)
 
