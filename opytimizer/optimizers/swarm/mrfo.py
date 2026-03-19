@@ -58,8 +58,6 @@ class MRFO(Optimizer):
     def S(self, S: float) -> None:
         if not isinstance(S, (float, int)):
             raise e.TypeError("`S` should be a float or integer")
-        if S < 0:
-            raise e.ValueError("`S` should be >= 0")
 
         self._S = S
 
@@ -150,19 +148,6 @@ class MRFO(Optimizer):
         r2 = r.generate_uniform_random_number()
 
         alpha = 2 * r1 * np.sqrt(np.abs(np.log(r1)))
-
-        if i == 0:
-            chain_foraging = (
-                agents[i].position
-                + r2 * (best_position - agents[i].position)
-                + alpha * (best_position - agents[i].position)
-            )
-        else:
-            chain_foraging = (
-                agents[i].position
-                + r2 * (agents[i - 1].position - agents[i].position)
-                + alpha * (best_position - agents[i].position)
-            )
 
         return chain_foraging
 
