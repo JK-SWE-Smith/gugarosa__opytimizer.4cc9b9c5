@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class GSGP(GP):
+class GSGP():
     """A GSGP class, inherited from GP.
 
     This is the designed class to define GSGP-related
