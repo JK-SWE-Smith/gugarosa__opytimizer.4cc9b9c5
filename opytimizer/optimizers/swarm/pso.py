@@ -79,8 +79,6 @@ class PSO(Optimizer):
         if c1 < 0:
             raise e.ValueError("`c1` should be >= 0")
 
-        self._c1 = c1
-
     @property
     def c2(self) -> float:
         """Social constant."""
