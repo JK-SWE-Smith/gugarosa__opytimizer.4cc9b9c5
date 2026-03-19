@@ -51,9 +51,6 @@ class SSA(Optimizer):
 
         """
 
-        # Calculates the `c1` coefficient (eq. 3.2)
-        c1 = 2 * np.exp(-((4 * iteration / n_iterations) ** 2))
-
         for i, _ in enumerate(space.agents):
             if i == 0:
                 for j, (lb, ub) in enumerate(
@@ -77,3 +74,6 @@ class SSA(Optimizer):
                 space.agents[i].position = 0.5 * (
                     space.agents[i].position + space.agents[i - 1].position
                 )
+
+        # Calculates the `c1` coefficient (eq. 3.2)
+        c1 = 2 * np.exp(-((4 * iteration / n_iterations) ** 2))
