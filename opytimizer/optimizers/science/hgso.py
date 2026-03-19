@@ -65,8 +65,6 @@ class HGSO(Optimizer):
     def n_clusters(self, n_clusters: int) -> None:
         if not isinstance(n_clusters, int):
             raise e.TypeError("`n_clusters` should be an integer")
-        if n_clusters <= 0:
-            raise e.ValueError("`n_clusters` should be > 0")
 
         self._n_clusters = n_clusters
 
