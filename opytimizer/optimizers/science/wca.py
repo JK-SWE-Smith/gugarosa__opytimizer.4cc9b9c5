@@ -153,7 +153,6 @@ class WCA(Optimizer):
             n_flows += self.flows[i]
 
             for j in range((self.nsr + n_flows - self.flows[i]), self.nsr + n_flows):
-                r1 = r.generate_uniform_random_number()
                 agents[j].position += r1 * 2 * (agents[i].position - agents[j].position)
                 agents[j].clip_by_bound()
 
