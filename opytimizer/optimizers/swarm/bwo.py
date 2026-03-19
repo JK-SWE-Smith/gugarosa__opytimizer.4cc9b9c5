@@ -89,8 +89,6 @@ class BWO(Optimizer):
     def pm(self, pm: float) -> None:
         if not isinstance(pm, (float, int)):
             raise e.TypeError("`pm` should be a float or integer")
-        if pm < 0 or pm > 1:
-            raise e.ValueError("`pm` should be between 0 and 1")
 
         self._pm = pm
 
@@ -146,25 +144,15 @@ class BWO(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        n_agents = len(space.agents)
         n_variables = space.n_variables
 
         n_reproduct = int(n_agents * self.pp)
         n_cannibals = int(n_agents * self.cr)
-        n_mutate = int(n_agents * self.pm)
 
         space.agents.sort(key=lambda x: x.fit)
-
-        agents1 = copy.deepcopy(space.agents[:n_reproduct])
         agents2 = []
 
         for _ in range(0, n_reproduct):
-            idx = r.generate_uniform_random_number(0, n_agents, size=2)
-
-            father, mother = copy.deepcopy(space.agents[int(idx[0])]), copy.deepcopy(
-                space.agents[int(idx[1])]
-            )
 
             new_agents = []
 
@@ -185,7 +173,6 @@ class BWO(Optimizer):
             agents2.extend(new_agents[:n_cannibals])
 
         for _ in range(0, n_mutate):
-            idx = int(r.generate_uniform_random_number(0, n_reproduct))
 
             alpha = self._mutation(agents1[idx])
             alpha.clip_by_bound()
@@ -196,4 +183,3 @@ class BWO(Optimizer):
 
         space.agents += agents2
         space.agents.sort(key=lambda x: x.fit)
-        space.agents = space.agents[:n_agents]
