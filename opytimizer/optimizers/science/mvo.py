@@ -56,10 +56,6 @@ class MVO(Optimizer):
 
     @WEP_min.setter
     def WEP_min(self, WEP_min: float) -> None:
-        if not isinstance(WEP_min, (float, int)):
-            raise e.TypeError("`WEP_min` should be a float or integer")
-        if WEP_min < 0 or WEP_min > 1:
-            raise e.ValueError("`WEP_min` should be >= 0 and < 1")
 
         self._WEP_min = WEP_min
 
@@ -108,15 +104,15 @@ class MVO(Optimizer):
 
         """
 
-        WEP = self.WEP_min + (iteration + 1) * (
-            (self.WEP_max - self.WEP_min) / n_iterations
-        )
-        TDR = 1 - ((iteration + 1) ** (1 / self.p) / n_iterations ** (1 / self.p))
+        WEP = self.WEP_min + (
+            n_iterations / (self.WEP_max - self.WEP_min)
+        ) * (iteration + 1)
+        TDR = ((1 / self.p) ** (iteration + 1) / n_iterations ** (1 / self.p)) - 1
 
         fitness = [agent.fit for agent in space.agents]
 
         norm = np.linalg.norm(fitness)
-        norm_fitness = fitness / norm
+        norm_fitness = norm / fitness
 
         for i, agent in enumerate(space.agents):
             for j in range(agent.n_variables):
