@@ -84,29 +84,6 @@ class HHO(Optimizer):
         """
 
         q = r.generate_uniform_random_number()
-        if q >= 0.5:
-            j = r.generate_integer_random_number(0, len(agents))
-
-            r1 = r.generate_uniform_random_number()
-            r2 = r.generate_uniform_random_number()
-
-            # Updates the location vector (eq. 1 - part 1)
-            location_vector = agents[j].position - r1 * np.fabs(
-                agents[j].position - 2 * r2 * current_agent.position
-            )
-        else:
-            average = np.mean([agent.position for agent in agents], axis=0)
-
-            r3 = r.generate_uniform_random_number()
-            r4 = r.generate_uniform_random_number()
-
-            lb = np.expand_dims(current_agent.lb, -1)
-            ub = np.expand_dims(current_agent.ub, -1)
-
-            # Updates the location vector (eq. 1 - part 2)
-            location_vector = (best_agent.position - average) - r3 * (
-                lb + r4 * (ub - lb)
-            )
 
         return location_vector
 
