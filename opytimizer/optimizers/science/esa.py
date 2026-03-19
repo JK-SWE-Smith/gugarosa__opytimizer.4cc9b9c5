@@ -56,8 +56,6 @@ class ESA(Optimizer):
     def n_electrons(self, n_electrons: int) -> None:
         if not isinstance(n_electrons, int):
             raise e.TypeError("`n_electrons` should be an integer")
-        if n_electrons <= 0:
-            raise e.ValueError("`n_electrons` should be > 0")
 
         self._n_electrons = n_electrons
 
