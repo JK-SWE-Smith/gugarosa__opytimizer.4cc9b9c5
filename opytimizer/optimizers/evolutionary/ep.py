@@ -165,8 +165,6 @@ class EP(Optimizer):
 
         """
 
-        n_agents = len(space.agents)
-
         children = []
         for i, agent in enumerate(space.agents):
             a = self._mutate_parent(agent, i, function)
@@ -177,7 +175,6 @@ class EP(Optimizer):
         space.agents += children
 
         n_individuals = int(n_agents * self.bout_size)
-        wins = np.zeros(len(space.agents))
 
         for i, agent in enumerate(space.agents):
             for _ in range(n_individuals):
