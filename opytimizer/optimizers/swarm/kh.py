@@ -98,8 +98,6 @@ class KH(Optimizer):
     def NN(self, NN: int) -> None:
         if not isinstance(NN, int):
             raise e.TypeError("`NN` should be a integer")
-        if NN < 0:
-            raise e.ValueError("`NN` should be >= 0")
 
         self._NN = NN
 
