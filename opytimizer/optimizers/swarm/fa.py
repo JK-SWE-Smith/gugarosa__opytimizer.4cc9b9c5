@@ -70,6 +70,7 @@ class FA(Optimizer):
         return self._beta
 
     @beta.setter
+    @beta.setter
     def beta(self, beta: float) -> None:
         if not isinstance(beta, (float, int)):
             raise e.TypeError("`beta` should be a float or integer")
