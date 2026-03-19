@@ -223,8 +223,6 @@ class AIWPSO(PSO):
         if w_min < 0:
             raise e.ValueError("`w_min` should be >= 0")
 
-        self._w_min = w_min
-
     @property
     def w_max(self) -> float:
         """Maximum inertia weight."""
