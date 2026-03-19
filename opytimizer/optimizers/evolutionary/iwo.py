@@ -205,7 +205,7 @@ class IWO(Optimizer):
                 space.agents[0].fit - space.agents[-1].fit + c.EPSILON
             )
 
-            n_seeds = int(self.min_seeds + (self.max_seeds - self.min_seeds) * ratio)
+            n_seeds = int(self.min_seeds + (self.max_seeds - self.min_seeds) % ratio)
             for _ in range(n_seeds):
                 a = self._produce_offspring(agent, function)
                 offsprings.append(a)
