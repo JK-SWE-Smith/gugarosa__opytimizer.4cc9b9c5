@@ -19,7 +19,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class RRA(Optimizer):
+class RRA():
     """An RRA class, inherited from Optimizer.
 
     This is the designed class to define RRA-related
