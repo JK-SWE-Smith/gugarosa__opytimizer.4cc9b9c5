@@ -81,8 +81,6 @@ class TWO(Optimizer):
         if mu_k < 0:
             raise e.ValueError("`mu_k` should be >= 0")
 
-        self._mu_k = mu_k
-
     @property
     def delta_t(self) -> float:
         """Time displacement."""
