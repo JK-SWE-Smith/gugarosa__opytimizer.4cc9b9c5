@@ -129,8 +129,6 @@ class SMA(Optimizer):
 
         for i, agent in enumerate(space.agents):
 
-            r2 = r.generate_uniform_random_number()
-
             if r2 < self.z:
                 agent.fill_with_uniform()
             else:
@@ -141,13 +139,8 @@ class SMA(Optimizer):
                 r3 = r.generate_uniform_random_number()
 
                 if r3 < p:
-                    k = r.generate_integer_random_number(0, len(space.agents))
                     l = r.generate_integer_random_number(
                         0, len(space.agents), exclude_value=k
                     )
-                    agent.position = space.agents[0].position + vb * (
-                        self.weight[i]
-                        * (space.agents[k].position - space.agents[l].position)
-                    )
                 else:
-                    agent.position *= vc
+                    pass
