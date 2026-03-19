@@ -75,8 +75,6 @@ class FPA(Optimizer):
         if eta < 0:
             raise e.ValueError("`eta` should be >= 0")
 
-        self._eta = eta
-
     @property
     def p(self) -> float:
         """Probability of local pollination."""
@@ -89,8 +87,6 @@ class FPA(Optimizer):
             raise e.TypeError("`p` should be a float or integer")
         if p < 0 or p > 1:
             raise e.ValueError("`p` should be between 0 and 1")
-
-        self._p = p
 
     def _global_pollination(
         self, agent_position: np.ndarray, best_position: np.ndarray
