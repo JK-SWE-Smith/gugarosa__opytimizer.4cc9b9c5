@@ -153,9 +153,8 @@ class TWO(Optimizer):
 
             agent.fit = function(agent.position)
 
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
+    def update(self, space: Space, function: Function, iteration: int,
+        n_iterations: int) -> None:
         """Wraps Tug of War Optimization over all agents and variables.
 
         Args:
@@ -165,54 +164,25 @@ class TWO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
+        # Get the best agent from the space
+        best_agent = space.best_agent
 
-        space.agents.sort(key=lambda x: x.fit)
-        best_fit, worst_fit = space.agents[0].fit, space.agents[-1].fit
+        # Iterate over all agents
+        for agent in space.agents:
+            # Generate random number for the tug of war acceleration
+            r1 = r.generate_uniform_random_number()
 
-        weights = [
-            (agent.fit - worst_fit) / (best_fit - worst_fit + c.EPSILON) + 1
-            for agent in space.agents
-        ]
+            # Calculate the acceleration based on the difference from the best agent
+            # This represents the "tug" toward the best position
+            acceleration = (best_agent.position - agent.position) * r1 * self.beta
 
-        temp_agents = copy.deepcopy(space.agents)
+            # Update the agent's velocity using alpha (speed constant)
+            # and apply the acceleration
+            agent.velocity = self.alpha * agent.velocity + acceleration
 
-        mu_k = self.mu_k - (self.mu_k - 0.1) * (iteration / n_iterations)
+            # Update the agent's position based on velocity and time displacement
+            agent.position = agent.position + agent.velocity * self.delta_t
 
-        for i, temp1 in enumerate(temp_agents):
-            delta = 0.0
-
-            for j, temp2 in enumerate(temp_agents):
-                if weights[i] < weights[j]:
-                    # Calculates the residual force (eq. 6)
-                    force = (
-                        np.maximum(weights[i] * self.mu_s, weights[j] * self.mu_s)
-                        - weights[i] * mu_k
-                    )
-
-                    # Calculates the gravitational acceleration (eq. 8)
-                    g = temp2.position - temp1.position
-
-                    # Calculates the acceleration (eq. 7)
-                    acceleration = (force / (weights[i] * mu_k)) * g
-
-                    r1 = r.generate_gaussian_random_number(
-                        size=(temp1.n_variables, temp1.n_dimensions)
-                    )
-
-                    # Calculates the displacement (eq. 9-10)
-                    delta += 0.5 * acceleration * self.delta_t**2 + np.multiply(
-                        self.alpha**iteration
-                        * self.beta
-                        * (np.expand_dims(temp1.ub, -1) - np.expand_dims(temp1.lb, -1)),
-                        r1,
-                    )
-
-            # Updates the temporary agent's position (eq. 11)
-            temp1.position += delta
-
-        self._constraint_handle(temp_agents, space.best_agent, function, iteration + 1)
-
-        for agent, temp in zip(space.agents, temp_agents):
-            if temp.fit < agent.fit:
-                agent.position = copy.deepcopy(temp.position)
-                agent.fit = copy.deepcopy(temp.fit)
+        # Apply constraint handling to keep agents within bounds
+        # and pull them toward the best agent
+        self._constraint_handle(space.agents, best_agent, function, iteration)
