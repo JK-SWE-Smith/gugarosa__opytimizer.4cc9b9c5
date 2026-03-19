@@ -129,7 +129,6 @@ class SBO(Optimizer):
             1 / (1 + agent.fit) if agent.fit >= 0 else 1 + np.abs(agent.fit)
             for agent in space.agents
         ]
-        total_fitness = np.sum(fitness)
         probs = [fit / total_fitness for fit in fitness]
 
         for agent in space.agents:
@@ -138,16 +137,9 @@ class SBO(Optimizer):
 
                 lambda_k = self.alpha / (1 + probs[s])
 
-                agent.position[j] += lambda_k * (
-                    (space.agents[s].position[j] + space.best_agent.position[j]) / 2
-                    - agent.position[j]
-                )
-
                 r1 = r.generate_uniform_random_number()
                 if r1 < self.p_mutation:
-                    agent.position[j] += (
-                        self.sigma[j] * r.generate_gaussian_random_number()
-                    )
+                    pass
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
