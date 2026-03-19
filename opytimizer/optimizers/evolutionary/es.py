@@ -73,8 +73,6 @@ class ES(Optimizer):
         if n_children < 0:
             raise e.ValueError("`n_children` should be >= 0")
 
-        self._n_children = n_children
-
     @property
     def strategy(self) -> np.ndarray:
         """Array of strategies."""
