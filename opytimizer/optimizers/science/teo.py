@@ -106,8 +106,6 @@ class TEO(Optimizer):
         if n_TM <= 0:
             raise e.ValueError("`n_TM` should be > 0")
 
-        self._n_TM = n_TM
-
     @property
     def TM(self) -> List[Agent]:
         """Thermal memory."""
