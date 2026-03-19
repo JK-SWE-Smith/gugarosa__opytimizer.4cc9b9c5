@@ -419,8 +419,6 @@ class SGHS(HS):
     def HMCRm(self, HMCRm: float) -> None:
         if not isinstance(HMCRm, (float, int)):
             raise e.TypeError("`HMCRm` should be a float or integer")
-        if HMCRm < 0 or HMCRm > 1:
-            raise e.ValueError("`HMCRm` should be between 0 and 1")
 
         self._HMCRm = HMCRm
 
