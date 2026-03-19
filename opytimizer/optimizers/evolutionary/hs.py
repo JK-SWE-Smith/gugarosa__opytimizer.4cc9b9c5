@@ -113,8 +113,6 @@ class HS(Optimizer):
             if r1 <= self.HMCR:
                 k = r.generate_integer_random_number(0, len(agents))
                 a.position[j] = agents[k].position[j]
-
-                r2 = r.generate_uniform_random_number()
                 if r2 <= self.PAR:
                     r3 = r.generate_uniform_random_number(-1, 1)
                     a.position[j] += r3 * self.bw
