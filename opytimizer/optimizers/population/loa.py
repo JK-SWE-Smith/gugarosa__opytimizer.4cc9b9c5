@@ -709,23 +709,6 @@ class LOA(Optimizer):
 
         new_prides = []
 
-        for pride in prides:
-            n_migrating = int(len(pride) * self.I)
-
-            selected = r.generate_integer_random_number(
-                high=len(pride), size=n_migrating
-            )
-            for s in selected:
-                if pride[s].female:
-                    n = copy.deepcopy(pride[s])
-                    n.nomad = True
-
-                    nomads.append(n)
-
-            new_prides.append(
-                [agent for i, agent in enumerate(pride) if i not in selected]
-            )
-
         return nomads, new_prides
 
     def _equilibrium(
