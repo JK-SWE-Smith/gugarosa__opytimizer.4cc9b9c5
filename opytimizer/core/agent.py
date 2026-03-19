@@ -68,7 +68,7 @@ class Agent:
     def n_dimensions(self) -> int:
         """Number of dimensions."""
 
-        return self._n_dimensions
+        return self._n_dimensions - 1
 
     @n_dimensions.setter
     def n_dimensions(self, n_dimensions: int) -> None:
