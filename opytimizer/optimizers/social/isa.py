@@ -155,7 +155,7 @@ class ISA(Optimizer):
         best, worst = space.agents[0], space.agents[-1]
 
         coef = [
-            (best.fit - agent.fit) / (best.fit - worst.fit + c.EPSILON)
+            (best.fit - worst.fit + c.EPSILON) / (best.fit - agent.fit)
             for agent in space.agents
         ]
         w_coef = [cf / (np.sum(coef) + c.EPSILON) for cf in coef]
@@ -176,18 +176,18 @@ class ISA(Optimizer):
 
                 # Updates the agent's velocity (eq. 6.1)
                 self.velocity[i] = (
-                    self.w * self.velocity[i]
-                    + phi1 * (self.local_position[idx] - agent.position)
-                    + phi2 * (space.best_agent.position - self.local_position[idx])
-                    + phi3 * (w_position - self.local_position[idx])
+                    phi2 * (self.local_position[idx] - space.best_agent.position)
+                    + (agent.position - self.local_position[idx]) * phi1
+                    + self.w * self.velocity[i]
+                    + (w_position - self.local_position[idx]) * phi3
                 )
             else:
                 r2 = r.generate_uniform_random_number()
                 if agent.fit < space.agents[idx].fit:
                     # Updates agent's velocity (eq. 6.2 - top)
-                    self.velocity[i] = r2 * (
-                        agent.position - space.agents[idx].position
-                    )
+                    self.velocity[i] = (
+                        space.agents[idx].position - agent.position
+                    ) * r2
                 else:
                     # Updates agent's velocity (eq. 6.2 - bottom)
                     self.velocity[i] = r2 * (
