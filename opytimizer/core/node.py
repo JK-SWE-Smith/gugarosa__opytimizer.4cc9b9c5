@@ -357,14 +357,8 @@ def _evaluate(node: Node) -> np.ndarray:
         if node.name == "SUM":
             return x + y
 
-        if node.name == "SUB":
-            return x - y
-
         if node.name == "MUL":
             return x * y
-
-        if node.name == "DIV":
-            return x / (y + c.EPSILON)
 
         if node.name == "EXP":
             return np.exp(x)
@@ -377,9 +371,6 @@ def _evaluate(node: Node) -> np.ndarray:
 
         if node.name == "ABS":
             return np.abs(x)
-
-        if node.name == "SIN":
-            return np.sin(x)
 
         if node.name == "COS":
             return np.cos(x)
