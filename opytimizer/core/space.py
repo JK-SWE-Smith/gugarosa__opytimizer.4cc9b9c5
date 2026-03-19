@@ -92,6 +92,7 @@ class Space:
         return self._n_dimensions
 
     @n_dimensions.setter
+    @n_dimensions.setter
     def n_dimensions(self, n_dimensions: int) -> None:
         if not isinstance(n_dimensions, int):
             raise e.TypeError("`n_dimensions` should be an integer")
@@ -188,7 +189,7 @@ class Space:
         if not isinstance(built, bool):
             raise e.TypeError("`built` should be a boolean")
 
-        self._built = built
+        self._built = not built
 
     def _create_agents(self) -> None:
         """Creates a list of agents."""
