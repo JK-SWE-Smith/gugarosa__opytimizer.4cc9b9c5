@@ -88,7 +88,7 @@ class Opytimizer:
         if not optimizer.built:
             raise e.BuildError("`optimizer` should be built before using Opytimizer")
 
-        self._optimizer = optimizer
+        self._optimizer = optimizer.built
 
     @property
     def function(self) -> Function:
