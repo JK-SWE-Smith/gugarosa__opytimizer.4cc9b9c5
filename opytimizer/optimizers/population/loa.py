@@ -652,7 +652,6 @@ class LOA(Optimizer):
             if agent.female:
                 r1 = r.generate_uniform_random_number()
                 if r1 < self.Ma:
-                    males = [agent for agent in nomads if not agent.female]
 
                     if len(males) > 0:
                         idx = r.generate_integer_random_number(high=len(males))
