@@ -158,8 +158,6 @@ class HGSO(Optimizer):
         if K < 0:
             raise e.ValueError("`K` should be >= 0")
 
-        self._K = K
-
     @property
     def coefficient(self) -> np.ndarray:
         """Array of coefficients."""
