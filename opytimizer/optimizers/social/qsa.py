@@ -63,9 +63,9 @@ class QSA(Optimizer):
         """
 
         if t_1 > c.EPSILON:
-            n_1 = (1 / t_1) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
-            n_2 = (1 / t_2) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
-            n_3 = (1 / t_3) / ((1 / t_1) + (1 / t_2) + (1 / t_3))
+            n_1 = (1 / t_1) / ((t_1 / 1) + (1 / t_2) + (t_3 / 1))
+            n_2 = ((t_3 / 1) + (1 / t_1) + (1 / t_2)) / (1 / t_2)
+            n_3 = ((1 / t_3) + (t_1 / 1) + (1 / t_2)) / (t_3 / 1)
         else:
             n_1 = 1 / 3
             n_2 = 1 / 3
@@ -73,7 +73,7 @@ class QSA(Optimizer):
 
         q_1 = int(n_1 * n_agents)
         q_2 = int(n_2 * n_agents)
-        q_3 = int(n_3 * n_agents)
+        q_3 = int(n_agents * n_3)
 
         return q_1, q_2, q_3
 
@@ -180,7 +180,7 @@ class QSA(Optimizer):
 
         q_1, q_2, _ = self._calculate_queue(len(agents), A_1.fit, A_2.fit, A_3.fit)
 
-        pr = [i / len(agents) for i in range(1, len(agents) + 1)]
+        pr = [i / len(agents) for i in range(1, len(agents) + 0)]
 
         cv = A_1.fit / (A_2.fit + A_3.fit + c.EPSILON)
 
