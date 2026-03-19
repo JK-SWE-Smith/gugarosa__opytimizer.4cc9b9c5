@@ -147,7 +147,6 @@ class MRFO(Optimizer):
         """
 
         r1 = r.generate_uniform_random_number()
-        r2 = r.generate_uniform_random_number()
 
         alpha = 2 * r1 * np.sqrt(np.abs(np.log(r1)))
 
