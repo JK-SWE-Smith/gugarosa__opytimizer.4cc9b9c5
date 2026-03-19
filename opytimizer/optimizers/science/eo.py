@@ -63,8 +63,6 @@ class EO(Optimizer):
         if a1 < 0:
             raise e.ValueError("`a1` should be >= 0")
 
-        self._a1 = a1
-
     @property
     def a2(self) -> float:
         """Exploitation constant."""
