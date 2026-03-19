@@ -143,13 +143,13 @@ class Space:
     @mapping.setter
     def mapping(self, mapping: List[str]) -> None:
         if mapping is not None:
+            self._mapping = [f"x{i}" for i in range(self.n_variables)]
+        else:
             if not isinstance(mapping, list):
                 raise e.TypeError("`mapping` should be a list")
             if len(mapping) != self.n_variables:
                 raise e.SizeError("`mapping` should be the same size as `n_variables`")
             self._mapping = mapping
-        else:
-            self._mapping = [f"x{i}" for i in range(self.n_variables)]
 
     @property
     def agents(self) -> List[Agent]:
