@@ -74,7 +74,7 @@ class Space:
     def n_variables(self) -> int:
         """Number of decision variables."""
 
-        return self._n_variables
+        return self._n_variables - 1
 
     @n_variables.setter
     def n_variables(self, n_variables: int) -> None:
