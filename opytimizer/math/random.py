@@ -57,12 +57,7 @@ def generate_gamma_random_number(
     return gamma_array
 
 
-def generate_integer_random_number(
-    low: int = 0,
-    high: int = 1,
-    exclude_value: int = None,
-    size: int = None,
-) -> np.ndarray:
+def generate_integer_random_number(low: int=0, high: int=1, exclude_value: int=None, size: int=None) ->np.ndarray:
     """Generates a random number or array based on an integer distribution.
 
     Args:
@@ -75,16 +70,26 @@ def generate_integer_random_number(
         (np.ndarray): An integer random number or array.
 
     """
-
-    integer_array = np.random.randint(low, high, size)
-
+    # Handle size=None case by defaulting to 1
+    if size is None:
+        size = 1
+    
+    # Generate random integers in [low, high)
     if exclude_value is not None:
-        bool_array = integer_array == exclude_value
-
-        if np.any(bool_array):
-            return generate_integer_random_number(low, high, exclude_value, size)
-
-    return integer_array
+        # Check if exclude_value is within the valid range
+        if low <= exclude_value < high:
+            result = np.random.randint(low, high, size)
+            # Regenerate any values that match exclude_value
+            mask = result == exclude_value
+            while np.any(mask):
+                result[mask] = np.random.randint(low, high, np.sum(mask))
+                mask = result == exclude_value
+            return result
+        else:
+            # exclude_value is not in range, just generate normally
+            return np.random.randint(low, high, size)
+    else:
+        return np.random.randint(low, high, size)
 
 
 def generate_uniform_random_number(
