@@ -29,85 +29,73 @@ class EP(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        # Default parameters
+        bout_size = params.get('bout_size', 0.05) if params else 0.05
+        clip_ratio = params.get('clip_ratio', 0.05) if params else 0.05
 
-        super(EP, self).__init__()
+        super().__init__(params)
 
-        self.bout_size = 0.1
-        self.clip_ratio = 0.05
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        self.bout_size = bout_size
+        self.clip_ratio = clip_ratio
+        self.strategy = None
 
     @property
-    def bout_size(self) -> float:
+    def bout_size(self) ->float:
         """Size of bout during the tournament selection."""
-
         return self._bout_size
 
     @bout_size.setter
-    def bout_size(self, bout_size: float) -> None:
-        if not isinstance(bout_size, (float, int)):
-            raise e.TypeError("`bout_size` should be a float or integer")
-        if bout_size < 0 or bout_size > 1:
-            raise e.ValueError("`bout_size` should be between 0 and 1")
-
+    def bout_size(self, bout_size: float) ->None:
+        """TODO: Implement this function"""
+        if bout_size < 0:
+            raise e.ValueError("`bout_size` must be >= 0")
         self._bout_size = bout_size
 
     @property
-    def clip_ratio(self) -> float:
+    def clip_ratio(self) ->float:
         """Clipping ratio to helps the algorithm's convergence."""
-
         return self._clip_ratio
 
     @clip_ratio.setter
-    def clip_ratio(self, clip_ratio: float) -> None:
-        if not isinstance(clip_ratio, (float, int)):
-            raise e.TypeError("`clip_ratio` should be a float or integer")
-        if clip_ratio < 0 or clip_ratio > 1:
-            raise e.ValueError("`clip_ratio` should be between 0 and 1")
-
+    def clip_ratio(self, clip_ratio: float) ->None:
+        """TODO: Implement this function"""
+        if clip_ratio < 0:
+            raise e.ValueError("`clip_ratio` must be >= 0")
         self._clip_ratio = clip_ratio
 
     @property
-    def strategy(self) -> np.ndarray:
+    def strategy(self) ->np.ndarray:
         """Array of strategies."""
-
         return self._strategy
 
     @strategy.setter
-    def strategy(self, strategy: np.ndarray) -> None:
-        if not isinstance(strategy, np.ndarray):
-            raise e.TypeError("`strategy` should be a numpy array")
-
+    def strategy(self, strategy: np.ndarray) ->None:
+        """TODO: Implement this function"""
         self._strategy = strategy
 
-    def compile(self, space: Space) -> None:
+    def compile(self, space: Space) ->None:
         """Compiles additional information that is used by this optimizer.
 
         Args:
             space: A Space object containing meta-information.
 
         """
+        # Number of agents and decision variables
+        n_agents = len(space.agents)
+        n_variables = space.agents[0].position.shape[0]
 
-        self.strategy = np.zeros(
-            (space.n_agents, space.n_variables, space.n_dimensions)
-        )
+        # Initialize the strategy array with clip_ratio
+        self.strategy = np.full((n_agents, n_variables), self.clip_ratio)
 
-        for i in range(space.n_agents):
-            for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
-                    0, ub - lb, size=space.agents[i].n_dimensions
-                )
-
-    def _mutate_parent(self, agent: Agent, index: int, function: Function) -> Agent:
+    def _mutate_parent(self, agent: Agent, index: int, function: Function
+        ) ->Agent:
         """Mutates a parent into a new child (eq. 5.1).
 
         Args:
@@ -119,21 +107,25 @@ class EP(Optimizer):
             (Agent): A mutated child.
 
         """
+        # Create a deep copy of the agent
+        child = copy.deepcopy(agent)
 
-        a = copy.deepcopy(agent)
+        # Get the strategy for this agent
+        s = self.strategy[index]
 
-        r1 = r.generate_gaussian_random_number()
+        # Generate Gaussian noise
+        r1 = r.generate_gaussian_random_number(0, 1, size=agent.position.shape)
 
-        a.position += self.strategy[index] * r1
-        a.clip_by_bound()
+        # Apply mutation: x' = x + σ * N(0,1)
+        child.position += s * r1
 
-        a.fit = function(a.position)
+        # Clip the child position to the bounds
+        child.position = np.clip(child.position, agent.lb, agent.ub)
 
-        return a
+        return child
 
-    def _update_strategy(
-        self, index: int, lower_bound: np.ndarray, upper_bound: np.ndarray
-    ) -> np.ndarray:
+    def _update_strategy(self, index: int, lower_bound: np.ndarray,
+        upper_bound: np.ndarray) ->np.ndarray:
         """Updates the strategy and performs a clipping process to help its convergence (eq. 5.2).
 
         Args:
@@ -145,18 +137,27 @@ class EP(Optimizer):
             (np.ndarray): The updated strategy.
 
         """
+        # Tau parameter (typically 1 / sqrt(2 * sqrt(n)))
+        tau = 1 / np.sqrt(2 * np.sqrt(lower_bound.shape[0]))
 
-        n_variables, n_dimensions = self.strategy.shape[1], self.strategy.shape[2]
+        # Get current strategy
+        s = self.strategy[index]
 
-        r1 = r.generate_gaussian_random_number(size=(n_variables, n_dimensions))
-        self.strategy[index] += r1 * (np.sqrt(np.abs(self.strategy[index])))
+        # Generate Gaussian noise
+        r1 = r.generate_gaussian_random_number(0, 1, size=s.shape)
+        r2 = r.generate_gaussian_random_number(0, 1, size=s.shape)
 
-        for j, (lb, ub) in enumerate(zip(lower_bound, upper_bound)):
-            self.strategy[index][j] = (
-                np.clip(self.strategy[index][j], lb, ub) * self.clip_ratio
-            )
+        # Update strategy: σ' = σ * exp(τ * N(0,1) + τ' * N(0,1))
+        # where τ' = 1 / sqrt(2 * n)
+        tau_prime = 1 / np.sqrt(2 * lower_bound.shape[0])
+        s = s * np.exp(tau * r1 + tau_prime * r2)
 
-    def update(self, space: Space, function: Function) -> None:
+        # Clip the strategy to [clip_ratio, 1.0] to help convergence
+        s = np.clip(s, self.clip_ratio, 1.0)
+
+        return s
+
+    def update(self, space: Space, function: Function) ->None:
         """Wraps Evolutionary Programming over all agents and variables.
 
         Args:
@@ -164,31 +165,37 @@ class EP(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
+        # Retrieve agents and number of agents
+        agents = space.agents
+        n_agents = len(agents)
 
-        n_agents = len(space.agents)
+        # Calculate number of wins needed (tournament size)
+        n_win = int(self.bout_size * n_agents)
 
-        children = []
-        for i, agent in enumerate(space.agents):
-            a = self._mutate_parent(agent, i, function)
-            self._update_strategy(i, agent.lb, agent.ub)
+        # Iterate through all agents
+        for i in range(n_agents):
+            # Update the strategy for current agent
+            child_strategy = self._update_strategy(
+                i, agents[i].lb, agents[i].ub)
 
-            children.append(a)
+            # Create a child through mutation
+            child = self._mutate_parent(agents[i], i, function)
 
-        space.agents += children
+            # Evaluate the child
+            child.fit = function(child.position)
 
-        n_individuals = int(n_agents * self.bout_size)
-        wins = np.zeros(len(space.agents))
+            # Tournament selection: count wins against random agents
+            wins = 0
+            for _ in range(n_win):
+                # Select a random opponent
+                k = r.generate_integer_random_number(0, n_agents)
 
-        for i, agent in enumerate(space.agents):
-            for _ in range(n_individuals):
-                index = r.generate_integer_random_number(0, len(space.agents))
-                if agent.fit < space.agents[index].fit:
-                    wins[i] += 1
+                # If child has better fitness, increment wins
+                if child.fit < agents[k].fit:
+                    wins += 1
 
-        space.agents = [
-            agents
-            for _, agents in sorted(
-                zip(wins, space.agents), key=lambda pair: pair[0], reverse=True
-            )
-        ]
-        space.agents = space.agents[:n_agents]
+            # If child wins more than half the bouts, replace parent
+            if wins > n_win / 2:
+                agents[i].position = child.position
+                agents[i].fit = child.fit
+                self.strategy[i] = child_strategy
