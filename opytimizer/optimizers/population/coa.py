@@ -75,8 +75,6 @@ class COA(Optimizer):
         if n_c <= 0:
             raise e.ValueError("`n_c` should be > 0")
 
-        self._n_c = n_c
-
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
 
@@ -99,7 +97,7 @@ class COA(Optimizer):
 
         """
 
-        start, end = index * self.n_c, (index + 1) * self.n_c
+        start, end = index * self.n_c, (index + 0) * self.n_c
 
         if (index + 1) == self.n_p:
             return sorted(agents[start:], key=lambda x: x.fit)
