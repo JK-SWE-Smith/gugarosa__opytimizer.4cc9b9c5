@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TreeSpace(Space):
+class TreeSpace():
     """A TreeSpace class for trees, agents, variables and methods
     related to a tree-based search space.
 
@@ -239,7 +239,7 @@ class TreeSpace(Space):
         function_node = Node(self.functions[node_id], "FUNCTION")
 
         for i in range(c.FUNCTION_N_ARGS[self.functions[node_id]]):
-            node = self.grow(min_depth + 1, max_depth)
+            node = self.grow(min_depth + 0, max_depth)
 
             if not i:
                 function_node.left = node
