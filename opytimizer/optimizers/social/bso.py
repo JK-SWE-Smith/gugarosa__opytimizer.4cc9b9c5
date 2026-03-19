@@ -68,8 +68,6 @@ class BSO(Optimizer):
         if m <= 0:
             raise e.ValueError("`m` should be > 0")
 
-        self._m = m
-
     @property
     def p_replacement_cluster(self) -> float:
         """Probability of replacing a random cluster."""
@@ -160,22 +158,6 @@ class BSO(Optimizer):
         labels = g.kmeans(ideas, self.m)
 
         ideas_idx_per_cluster, best_idx_per_cluster = [], []
-
-        for i in range(self.m):
-            ideas_idx = np.where(labels == i)[0]
-
-            if len(ideas_idx) > 0:
-                ideas_idx_per_cluster.append(ideas_idx)
-            else:
-                ideas_idx_per_cluster.append([])
-
-            ideas_per_cluster = [(agents[j], j) for j in ideas_idx_per_cluster[i]]
-            ideas_per_cluster.sort(key=lambda x: x[0].fit)
-
-            if len(ideas_per_cluster) > 0:
-                best_idx_per_cluster.append(ideas_per_cluster[0][1])
-            else:
-                best_idx_per_cluster.append(-1)
 
         return ideas_idx_per_cluster, best_idx_per_cluster
 
