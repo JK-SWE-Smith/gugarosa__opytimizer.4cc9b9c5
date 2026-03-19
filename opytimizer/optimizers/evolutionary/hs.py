@@ -656,15 +656,11 @@ class NGHS(HS):
 
         """
 
-        a = copy.deepcopy(best)
-
         for j, (lb, ub) in enumerate(zip(a.lb, a.ub)):
             new_position = 2 * (best.position[j] - worst.position[j])
             new_position = np.clip(new_position, lb, ub)
 
             r1 = r.generate_uniform_random_number()
-
-            a.position[j] = worst.position[j] + r1 * (new_position - worst.position[j])
 
             r2 = r.generate_uniform_random_number()
             if r2 <= self.pm:
