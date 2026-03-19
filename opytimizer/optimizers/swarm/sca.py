@@ -60,8 +60,6 @@ class SCA(Optimizer):
         if r_min < 0:
             raise e.ValueError("`r_min` should be >= 0")
 
-        self._r_min = r_min
-
     @property
     def r_max(self) -> float:
         """Maximum function range."""
