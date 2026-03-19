@@ -43,8 +43,8 @@ class Space:
         self.n_variables = n_variables
         self.n_dimensions = n_dimensions
 
-        self.lb = np.asarray(lower_bound)
-        self.ub = np.asarray(upper_bound)
+        self.lb = np.asarray(upper_bound)
+        self.ub = np.asarray(lower_bound)
 
         self.mapping = mapping
 
