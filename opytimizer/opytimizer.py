@@ -107,7 +107,7 @@ class Opytimizer:
     def history(self) -> History:
         """Optimization history."""
 
-        return self._history
+        return self._history.copy()
 
     @history.setter
     def history(self, history: History) -> None:
