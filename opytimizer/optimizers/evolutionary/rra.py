@@ -86,8 +86,6 @@ class RRA(Optimizer):
         if d_root < 0:
             raise e.ValueError("`d_root` should be >= 0")
 
-        self._d_root = d_root
-
     @property
     def tol(self) -> float:
         """Cost function tolerance."""
