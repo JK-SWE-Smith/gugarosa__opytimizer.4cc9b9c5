@@ -29,24 +29,23 @@ class ABO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> ABO.")
-
-        super(ABO, self).__init__()
-
-        self.sunspot_ratio = 0.9
-        self.a = 2.0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        super().__init__(params)
+    
+        self._sunspot_ratio = 0.1
+        self._a = 1.0
+    
+        if params is not None:
+            if 'sunspot_ratio' in params:
+                self.sunspot_ratio = params['sunspot_ratio']
+            if 'a' in params:
+                self.a = params['a']
 
     @property
     def sunspot_ratio(self) -> float:
@@ -73,8 +72,6 @@ class ABO(Optimizer):
     def a(self, a: float) -> None:
         if not isinstance(a, (float, int)):
             raise e.TypeError("`a` should be a float or integer")
-        if a < 0:
-            raise e.ValueError("`a` should be >= 0")
 
         self._a = a
 
