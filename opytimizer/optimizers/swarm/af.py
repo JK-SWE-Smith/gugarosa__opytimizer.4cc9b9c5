@@ -107,8 +107,6 @@ class AF(Optimizer):
     def Q(self, Q: float) -> None:
         if not isinstance(Q, (float, int)):
             raise e.TypeError("`Q` should be a float or integer")
-        if Q < 0 or Q > 1:
-            raise e.ValueError("`Q` should be between 0 and 1")
 
         self._Q = Q
 
