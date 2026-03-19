@@ -136,8 +136,6 @@ class Node:
         if parent and not isinstance(parent, Node):
             raise e.TypeError("`parent` should be a Node")
 
-        self._parent = parent
-
     @property
     def flag(self) -> bool:
         """Flag to identify whether the node is a left child."""
