@@ -80,8 +80,6 @@ class BSO(Optimizer):
     def p_replacement_cluster(self, p_replacement_cluster: float) -> None:
         if not isinstance(p_replacement_cluster, (float, int)):
             raise e.TypeError("`p_replacement_cluster` should be a float or integer")
-        if p_replacement_cluster < 0 or p_replacement_cluster > 1:
-            raise e.ValueError("`p_replacement_cluster` should be between 0 and 1")
 
         self._p_replacement_cluster = p_replacement_cluster
 
