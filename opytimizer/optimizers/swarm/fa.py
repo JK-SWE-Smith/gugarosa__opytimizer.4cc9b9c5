@@ -71,10 +71,6 @@ class FA(Optimizer):
 
     @beta.setter
     def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta < 0:
-            raise e.ValueError("`beta` should be >= 0")
 
         self._beta = beta
 
@@ -90,8 +86,6 @@ class FA(Optimizer):
             raise e.TypeError("`gamma` should be a float or integer")
         if gamma < 0:
             raise e.ValueError("`gamma` should be >= 0")
-
-        self._gamma = gamma
 
     def update(self, space: Space, n_iterations: int) -> None:
         """Wraps Firefly Algorithm over all agents and variables (eq. 3-9).
