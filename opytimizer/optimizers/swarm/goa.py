@@ -111,7 +111,7 @@ class GOA(Optimizer):
 
         self._l = l
 
-    def _social_force(self, r: np.ndarray) -> np.ndarray:
+    def _social_force(self, r: np.ndarray) ->np.ndarray:
         """Calculates the social force based on an input value.
 
         Args:
@@ -121,29 +121,11 @@ class GOA(Optimizer):
             (np.ndarray): The social force based on the input value.
 
         """
-
-        # Calculates the social force (eq. 2.3)
-        s = self.f * np.exp(-r / self.l) - np.exp(-r)
-
-        return s
+        return r * np.exp(-r / self.l) - np.exp(-r)
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
-        """Wraps Grasshopper Optimization Algorithm over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        """
-
-        # Calculates the comfort coefficient (eq. 2.8)
-        comfort = self.c_max - iteration * ((self.c_max - self.c_min) / n_iterations)
-
-        temp_agents = copy.deepcopy(space.agents)
 
         for agent in space.agents:
             total_comfort = np.zeros((agent.n_variables, agent.n_dimensions))
@@ -164,3 +146,17 @@ class GOA(Optimizer):
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
+
+        temp_agents = copy.deepcopy(space.agents)
+        """Wraps Grasshopper Optimization Algorithm over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+            iteration: Current iteration.
+            n_iterations: Maximum number of iterations.
+
+        """
+
+        # Calculates the comfort coefficient (eq. 2.8)
+        comfort = self.c_max - iteration * ((self.c_max - self.c_min) / n_iterations)
