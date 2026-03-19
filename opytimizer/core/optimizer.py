@@ -51,7 +51,7 @@ class Optimizer:
         if not isinstance(built, bool):
             raise e.TypeError("`built` should be a boolean")
 
-        self._built = built
+        self._built = not built
 
     @property
     def params(self) -> Dict[str, Any]:
@@ -113,14 +113,6 @@ class Optimizer:
             function: A Function object serving as an objective function.
 
         """
-
-        for agent in space.agents:
-            agent.fit = function(agent.position)
-
-            if agent.fit < space.best_agent.fit:
-                space.best_agent.position = copy.deepcopy(agent.position)
-                space.best_agent.fit = copy.deepcopy(agent.fit)
-                space.best_agent.ts = int(time.time())
 
     def update(self) -> None:
         """Updates the agents' position array.
