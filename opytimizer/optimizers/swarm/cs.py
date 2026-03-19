@@ -78,8 +78,6 @@ class CS(Optimizer):
         if beta <= 0 or beta > 2:
             raise e.ValueError("`beta` should be between 0 and 2")
 
-        self._beta = beta
-
     @property
     def p(self) -> float:
         """Probability of replacing worst nests."""
