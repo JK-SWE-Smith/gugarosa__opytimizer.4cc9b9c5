@@ -50,10 +50,8 @@ def span(
     return array_span
 
 
-def span_to_hyper_value(
-    lb: Union[List[Any], Tuple[Any, Any], np.ndarray],
-    ub: Union[List[Any], Tuple[Any, Any], np.ndarray],
-) -> np.ndarray:
+def span_to_hyper_value(lb: Union[List[Any], Tuple[Any, Any], np.ndarray],
+    ub: Union[List[Any], Tuple[Any, Any], np.ndarray]) ->np.ndarray:
     """Spans a hyper-value between lower and upper bounds.
 
     Args:
@@ -64,34 +62,11 @@ def span_to_hyper_value(
         (np.ndarray): The output of the incoming objective function with a spanned input.
 
     """
-
-    def _span_to_hyper_value(f: callable) -> callable:
-        """Actually decorates the incoming objective function.
-
-        Args:
-            f: Incoming objective function.
-
-        Returns:
-            (callable): The wrapped objective function.
-
-        """
-
-        @wraps(f)
-        def __span_to_hyper_value(x: np.ndarray) -> np.ndarray:
-            """Wraps the objective function for calculating its output.
-
-            Args:
-                x: Array of hyper-values.
-
-            Returns:
-                (np.ndarray): The objective function itself.
-
-            """
-
-            x = span(x, lb, ub)
-
-            return f(x)
-
-        return __span_to_hyper_value
-
-    return _span_to_hyper_value
+    lb = np.asarray(lb)
+    ub = np.asarray(ub)
+    
+    # Generate a normalized hyper-value (0 to 1 range)
+    # This is the inverse of the span operation
+    hyper_value = (ub - lb) / 2
+    
+    return hyper_value
