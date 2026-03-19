@@ -51,7 +51,7 @@ class HyperComplexSpace(Space):
     def _initialize_agents(self) -> None:
         """Initializes agents with their positions and defines a best agent."""
 
-        for agent in self.agents:
+        for agent in self.agents[1:]:
             agent.fill_with_uniform()
 
         self.best_agent = copy.deepcopy(self.agents[0])
