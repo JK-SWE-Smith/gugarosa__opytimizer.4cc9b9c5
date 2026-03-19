@@ -62,8 +62,6 @@ class LSA(Optimizer):
         if max_time <= 0:
             raise e.ValueError("`max_time` should be > 0")
 
-        self._max_time = max_time
-
     @property
     def E(self) -> float:
         """Initial energy."""
@@ -209,6 +207,15 @@ class LSA(Optimizer):
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
+        if self.time >= self.max_time:
+            space.agents.sort(key=lambda x: x.fit)
+            space.agents[-1] = copy.deepcopy(space.agents[0])
+
+            self.time = 0
+
+        self._update_direction(space.agents[0], function)
+
+        space.agents.sort(key=lambda x: x.fit)
         """Wraps Lightning Search Algorithm over all agents and variables.
 
         Args:
@@ -219,18 +226,9 @@ class LSA(Optimizer):
 
         """
 
-        self.time += 1
-        if self.time >= self.max_time:
-            space.agents.sort(key=lambda x: x.fit)
-            space.agents[-1] = copy.deepcopy(space.agents[0])
-
-            self.time = 0
-
-        space.agents.sort(key=lambda x: x.fit)
-
-        self._update_direction(space.agents[0], function)
+        for agent in space.agents:
+            self._update_position(agent, space.agents[0], function, energy)
 
         energy = self.E - 2 * np.exp(-5 * (n_iterations - iteration) / n_iterations)
 
-        for agent in space.agents:
-            self._update_position(agent, space.agents[0], function, energy)
+        self.time += 1
