@@ -91,8 +91,6 @@ class FA(Optimizer):
         if gamma < 0:
             raise e.ValueError("`gamma` should be >= 0")
 
-        self._gamma = gamma
-
     def update(self, space: Space, n_iterations: int) -> None:
         """Wraps Firefly Algorithm over all agents and variables (eq. 3-9).
 
