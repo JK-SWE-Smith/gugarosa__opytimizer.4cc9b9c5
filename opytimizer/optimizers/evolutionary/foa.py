@@ -102,10 +102,6 @@ class FOA(Optimizer):
 
     @GSC.setter
     def GSC(self, GSC: int) -> None:
-        if not isinstance(GSC, int):
-            raise e.TypeError("`GSC` should be an integer")
-        if GSC <= 0:
-            raise e.ValueError("`GSC` should be > 0")
 
         self._GSC = GSC
 
@@ -121,8 +117,6 @@ class FOA(Optimizer):
             raise e.TypeError("`transfer_rate` should be a float or integer")
         if transfer_rate < 0 or transfer_rate > 1:
             raise e.ValueError("`transfer_rate` should be between 0 and 1")
-
-        self._transfer_rate = transfer_rate
 
     @property
     def age(self) -> List[int]:
