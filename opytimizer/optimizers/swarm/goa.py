@@ -76,8 +76,6 @@ class GOA(Optimizer):
     def c_max(self, c_max: float) -> None:
         if not isinstance(c_max, (float, int)):
             raise e.TypeError("`c_max` should be a float or integer")
-        if c_max < self.c_min:
-            raise e.ValueError("`c_max` should be >= `c_min`")
 
         self._c_max = c_max
 
