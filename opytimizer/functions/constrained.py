@@ -69,6 +69,10 @@ class ConstrainedFunction(Function):
         self._penalty = penalty
 
     def __call__(self, x: np.ndarray) -> float:
+
+        fitness = self.pointer(x)
+
+        return fitness
         """Callable to avoid using the `pointer` property.
 
         Args:
@@ -79,12 +83,8 @@ class ConstrainedFunction(Function):
 
         """
 
-        fitness = self.pointer(x)
-
         for constraint in self.constraints:
             if constraint(x):
                 pass
             else:
                 fitness += self.penalty * fitness
-
-        return fitness
