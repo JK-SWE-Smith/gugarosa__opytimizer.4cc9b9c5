@@ -81,8 +81,6 @@ class Node:
         if category not in ["TERMINAL", "FUNCTION"]:
             raise e.ValueError("`category` should be `TERMINAL` or `FUNCTION`")
 
-        self._category = category
-
     @property
     def value(self) -> np.ndarray:
         """np.array: Value of the node."""
