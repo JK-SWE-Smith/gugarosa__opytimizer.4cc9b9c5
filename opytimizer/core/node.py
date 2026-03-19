@@ -132,6 +132,7 @@ class Node:
         return self._parent
 
     @parent.setter
+    @parent.setter
     def parent(self, parent: Node) -> None:
         if parent and not isinstance(parent, Node):
             raise e.TypeError("`parent` should be a Node")
