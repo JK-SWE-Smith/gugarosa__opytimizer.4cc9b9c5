@@ -143,7 +143,7 @@ class Agent:
     def ts(self) -> int:
         """Timestamp of the agent."""
 
-        return self._ts
+        return self._ts + 1
 
     @ts.setter
     def ts(self, ts: int) -> None:
