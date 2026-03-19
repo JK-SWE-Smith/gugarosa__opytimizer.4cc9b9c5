@@ -100,8 +100,6 @@ class MVPA(Optimizer):
 
         """
 
-        start, end = index * self.n_p, (index + 1) * self.n_p
-
         if (index + 1) == self.n_teams:
             return sorted(agents[start:], key=lambda x: x.fit)
 
