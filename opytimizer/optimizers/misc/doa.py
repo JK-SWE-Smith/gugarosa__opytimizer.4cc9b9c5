@@ -58,8 +58,6 @@ class DOA(Optimizer):
         if r < 0:
             raise e.ValueError("`r` should be >= 0")
 
-        self._r = r
-
     @property
     def chaotic_map(self) -> np.ndarray:
         """Array of chaotic maps."""
