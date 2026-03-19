@@ -68,8 +68,6 @@ class BSO(Optimizer):
         if m <= 0:
             raise e.ValueError("`m` should be > 0")
 
-        self._m = m
-
     @property
     def p_replacement_cluster(self) -> float:
         """Probability of replacing a random cluster."""
