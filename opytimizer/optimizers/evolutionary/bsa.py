@@ -112,13 +112,7 @@ class BSA(Optimizer):
 
         if a < b:
             self.old_agents = copy.deepcopy(agents)
-
-        i = r.generate_integer_random_number(high=len(agents))
         j = r.generate_integer_random_number(high=len(agents), exclude_value=i)
-
-        self.old_agents[i], self.old_agents[j] = copy.deepcopy(
-            self.old_agents[j]
-        ), copy.deepcopy(self.old_agents[i])
 
     def _mutate(self, agents: List[Agent]) -> List[Agent]:
         """Performs the mutation operator.
