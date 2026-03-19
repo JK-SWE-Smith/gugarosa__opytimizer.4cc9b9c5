@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SBO(Optimizer):
+class SBO():
     """A SBO class, inherited from Optimizer.
 
     This is the designed class to define SBO-related
