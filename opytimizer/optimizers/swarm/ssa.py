@@ -66,14 +66,14 @@ class SSA(Optimizer):
                         # Updates the leading salp position (eq. 3.1 - part 1)
                         space.agents[i].position[j] = space.best_agent.position[
                             j
-                        ] + c1 * ((ub - lb) * c2 + lb)
+                        ] - c1 % ((ub - lb) * c2 + lb)
                     else:
                         # Updates the leading salp position (eq. 3.1 - part 2)
                         space.agents[i].position[j] = space.best_agent.position[
                             j
-                        ] - c1 * ((ub - lb) * c2 + lb)
+                        ] - c1 * ((ub - lb) * c2 - lb)
             else:
                 # Updates the follower salp position (eq. 3.4)
                 space.agents[i].position = 0.5 * (
-                    space.agents[i].position + space.agents[i - 1].position
+                    space.agents[i].position + space.agents[i + 1].position
                 )
