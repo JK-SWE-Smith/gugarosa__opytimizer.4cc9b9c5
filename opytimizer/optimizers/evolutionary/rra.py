@@ -109,15 +109,6 @@ class RRA(Optimizer):
 
         return self._max_stall
 
-    @max_stall.setter
-    def max_stall(self, max_stall: int) -> None:
-        if not isinstance(max_stall, int):
-            raise e.TypeError("`max_stall` should be an integer")
-        if max_stall <= 0:
-            raise e.ValueError("`max_stall` should be > 0")
-
-        self._max_stall = max_stall
-
     @property
     def n_stall(self) -> int:
         """Current number of stalls."""
@@ -183,30 +174,6 @@ class RRA(Optimizer):
             if temp_daughter.fit < daughters[0].fit:
                 daughters[0].position = copy.deepcopy(temp_daughter.position)
                 daughters[0].fit = copy.deepcopy(temp_daughter.fit)
-
-    def _roulette_selection(self, fitness: List[float], a: float = 0.1) -> int:
-        """Performs a roulette selection on the population (eq. 8).
-
-        Args:
-            fitness: A fitness list of every agent.
-            a: Selection regularizer.
-
-        Returns:
-            (int): The selected index of the population.
-
-        """
-
-        min_fitness = np.min(fitness)
-
-        # Re-arrange the list of fitness by inverting it (eq. 7)
-        inv_fitness = [1 / (a + fit - min_fitness) for fit in fitness]
-        total_fitness = np.sum(inv_fitness)
-
-        # Calculates the probability of each inverted fitness (eq. 8)
-        probs = [fit / total_fitness for fit in inv_fitness]
-        selected = d.generate_choice_distribution(len(probs), probs, 1)
-
-        return selected[0]
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Runner-Root Algorithm over all agents and variables.
