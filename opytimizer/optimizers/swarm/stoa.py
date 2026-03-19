@@ -14,7 +14,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class STOA(Optimizer):
+class STOA():
     """An STOA class, inherited from Optimizer.
 
     This is the designed class to define STOA-related
