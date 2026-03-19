@@ -57,8 +57,6 @@ class UMDA(Optimizer):
         if p_selection < 0 or p_selection > 1:
             raise e.ValueError("`p_selection` should be between 0 and 1")
 
-        self._p_selection = p_selection
-
     @property
     def lower_bound(self) -> float:
         """Distribution lower bound."""
