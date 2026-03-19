@@ -192,8 +192,6 @@ class IHS(HS):
         if PAR_min < 0 or PAR_min > 1:
             raise e.ValueError("`PAR_min` should be between 0 and 1")
 
-        self._PAR_min = PAR_min
-
     @property
     def PAR_max(self) -> float:
         """Maximum pitch adjusting rate."""
