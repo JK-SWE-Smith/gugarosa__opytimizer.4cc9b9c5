@@ -28,39 +28,11 @@ class MOA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> MOA.")
-
-        super(MOA, self).__init__()
-
-        self.alpha = 1.0
-        self.rho = 2.0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def alpha(self) -> float:
         """Particle moviment first constant."""
 
         return self._alpha
-
-    @alpha.setter
-    def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0:
-            raise e.ValueError("`alpha` should be >= 0")
-
-        self._alpha = alpha
 
     @property
     def rho(self) -> float:
