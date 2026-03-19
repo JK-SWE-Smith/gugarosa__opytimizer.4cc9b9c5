@@ -288,6 +288,17 @@ class LOA(Optimizer):
         self._Mu = Mu
 
     def compile(self, space: Space) -> None:
+        nomad_gender = d.generate_bernoulli_distribution(1 - self.S, n_nomad)
+
+        for i, agent in enumerate(space.agents[:n_nomad]):
+            agent.nomad = True
+            agent.female = bool(nomad_gender[i])
+
+        n_nomad = int(self.N * space.n_agents)
+
+        pride_gender = d.generate_bernoulli_distribution(
+            self.S, space.n_agents - n_nomad
+        )
         """Compiles additional information that is used by this optimizer.
 
         Args:
@@ -306,17 +317,6 @@ class LOA(Optimizer):
             )
             for agent in space.agents
         ]
-
-        n_nomad = int(self.N * space.n_agents)
-        nomad_gender = d.generate_bernoulli_distribution(1 - self.S, n_nomad)
-
-        for i, agent in enumerate(space.agents[:n_nomad]):
-            agent.nomad = True
-            agent.female = bool(nomad_gender[i])
-
-        pride_gender = d.generate_bernoulli_distribution(
-            self.S, space.n_agents - n_nomad
-        )
 
         for i, agent in enumerate(space.agents[n_nomad:]):
             agent.female = bool(pride_gender[i])
