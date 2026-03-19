@@ -86,16 +86,23 @@ class GridSpace(Space):
 
     def _create_grid(self) -> None:
         """Creates a grid of possible search values."""
-
-        mesh = np.meshgrid(
-            *[
-                s * np.arange(lb / s, ub / s + s)
-                for s, lb, ub in zip(self.step, self.lb, self.ub)
-            ]
-        )
-
-        self.grid = np.array(([m.ravel() for m in mesh])).T
-        self.n_agents = len(self.grid)
+        # For each variable, create a range of values from lower_bound to upper_bound with step
+        grids = []
+        for i in range(self.n_variables):
+            values = np.arange(
+                self.lower_bound[i], 
+                self.upper_bound[i] + self.step[i], 
+                self.step[i]
+            )
+            # Ensure we don't exceed the upper bound
+            values = values[values <= self.upper_bound[i]]
+            grids.append(values)
+    
+        # Create cartesian product of all variable ranges
+        mesh = np.meshgrid(*grids)
+    
+        # Reshape to have each row as a single combination
+        self._grid = np.array(mesh).reshape(self.n_variables, -1).T
 
     def _initialize_agents(self) -> None:
         """Initializes agents with their positions and defines a best agent."""
