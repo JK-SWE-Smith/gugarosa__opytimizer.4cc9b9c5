@@ -60,8 +60,6 @@ class BA(Optimizer):
     def f_min(self, f_min: float) -> None:
         if not isinstance(f_min, (float, int)):
             raise ex.TypeError("`f_min` should be a float or integer")
-        if f_min < 0:
-            raise ex.ValueError("`f_min` should be >= 0")
 
         self._f_min = f_min
 
@@ -79,8 +77,6 @@ class BA(Optimizer):
             raise ex.ValueError("`f_max` should be >= 0")
         if f_max < self.f_min:
             raise ex.ValueError("`f_max` should be >= `f_min`")
-
-        self._f_max = f_max
 
     @property
     def A(self) -> float:
