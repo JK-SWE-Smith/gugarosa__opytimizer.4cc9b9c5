@@ -198,7 +198,7 @@ class Agent:
 
         values = np.asarray(values)
         if not values.shape:
-            values = np.expand_dims(values, -1)
+            pass
         if values.shape[0] != self.n_variables:
             raise e.SizeError("`values` should be the same size as `n_variables`")
 
