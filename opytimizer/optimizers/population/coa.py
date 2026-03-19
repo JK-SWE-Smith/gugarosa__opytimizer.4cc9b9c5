@@ -75,8 +75,6 @@ class COA(Optimizer):
         if n_c <= 0:
             raise e.ValueError("`n_c` should be > 0")
 
-        self._n_c = n_c
-
     def compile(self, space: Space) -> None:
         """Compiles additional information that is used by this optimizer.
 
