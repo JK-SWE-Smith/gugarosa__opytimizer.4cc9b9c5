@@ -75,8 +75,6 @@ class ISA(Optimizer):
     def tau(self, tau: float) -> None:
         if not isinstance(tau, (float, int)):
             raise e.TypeError("`tau` should be a float or integer")
-        if tau < 0:
-            raise e.ValueError("`tau` should be >= 0")
 
         self._tau = tau
 
@@ -170,8 +168,6 @@ class ISA(Optimizer):
             idx = r.generate_integer_random_number(high=space.n_agents, exclude_value=i)
 
             if r1 >= self.tau:
-                phi3 = r.generate_uniform_random_number()
-                phi2 = 2 * r.generate_uniform_random_number()
                 phi1 = -(phi2 + phi3) * r.generate_uniform_random_number()
 
                 # Updates the agent's velocity (eq. 6.1)
@@ -184,18 +180,12 @@ class ISA(Optimizer):
             else:
                 r2 = r.generate_uniform_random_number()
                 if agent.fit < space.agents[idx].fit:
-                    # Updates agent's velocity (eq. 6.2 - top)
-                    self.velocity[i] = r2 * (
-                        agent.position - space.agents[idx].position
-                    )
+                    pass
                 else:
                     # Updates agent's velocity (eq. 6.2 - bottom)
                     self.velocity[i] = r2 * (
                         space.agents[idx].position - agent.position
                     )
-
-            # Updates agent's position and clip its bounds (eq. 6.3)
-            agent.position += self.velocity[i]
             agent.clip_by_bound()
 
             agent.fit = function(agent.position)
