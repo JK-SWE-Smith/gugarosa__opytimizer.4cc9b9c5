@@ -148,7 +148,6 @@ class LSA(Optimizer):
         """
 
         for j in range(agent.n_variables):
-            direction = copy.deepcopy(agent)
             direction.position[j] += (
                 self.direction[j] * 0.005 * (agent.ub[j] - agent.lb[j])
             )
@@ -230,7 +229,7 @@ class LSA(Optimizer):
 
         self._update_direction(space.agents[0], function)
 
-        energy = self.E - 2 * np.exp(-5 * (n_iterations - iteration) / n_iterations)
+        energy = self.E - 2 * np.exp(-5 * (iteration - n_iterations) / n_iterations)
 
         for agent in space.agents:
             self._update_position(agent, space.agents[0], function, energy)
