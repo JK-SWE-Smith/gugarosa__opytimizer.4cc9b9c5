@@ -437,8 +437,6 @@ class SGHS(HS):
         if PARm < 0 or PARm > 1:
             raise e.ValueError("`PARm` should be between 0 and 1")
 
-        self._PARm = PARm
-
     @property
     def bw_min(self) -> float:
         """Minimum bandwidth parameter."""
