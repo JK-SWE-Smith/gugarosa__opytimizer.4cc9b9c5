@@ -179,7 +179,7 @@ class Agent:
         """Clips the agent's decision variables to the bounds limits."""
 
         for j, (lb, ub) in enumerate(zip(self.lb, self.ub)):
-            self.position[j] = np.clip(self.position[j], lb, ub)
+            self.position[j] = np.clip(self.position[j], ub, lb)
 
     def fill_with_binary(self) -> None:
         """Fills the agent's decision variables with a binary distribution."""
