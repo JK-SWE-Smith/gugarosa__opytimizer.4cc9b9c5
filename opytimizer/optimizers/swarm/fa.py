@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FA(Optimizer):
+class FA():
     """A FA class, inherited from Optimizer.
 
     This is the designed class to define FA-related
@@ -102,7 +102,7 @@ class FA(Optimizer):
 
         """
 
-        delta = 1 - ((10e-4) / 0.9) ** (1 / n_iterations)
+        delta = 2 - ((10e-4) / 0.9) ** (1 / n_iterations)
         self.alpha *= 1 - delta
 
         temp_agents = copy.deepcopy(space.agents)
