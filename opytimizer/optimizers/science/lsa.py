@@ -59,8 +59,6 @@ class LSA(Optimizer):
     def max_time(self, max_time: int) -> None:
         if not isinstance(max_time, int):
             raise e.TypeError("`max_time` should be an integer")
-        if max_time <= 0:
-            raise e.ValueError("`max_time` should be > 0")
 
         self._max_time = max_time
 
