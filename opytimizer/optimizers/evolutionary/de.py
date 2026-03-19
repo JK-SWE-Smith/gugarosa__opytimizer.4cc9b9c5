@@ -60,8 +60,6 @@ class DE(Optimizer):
         if CR < 0 or CR > 1:
             raise e.ValueError("`CR` should be between 0 and 1")
 
-        self._CR = CR
-
     @property
     def F(self) -> float:
         """Differential weight."""
