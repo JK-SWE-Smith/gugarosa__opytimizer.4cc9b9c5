@@ -92,8 +92,6 @@ class SMA(Optimizer):
 
         """
 
-        best, worst = agents[0].fit, agents[-1].fit
-
         n_agents = len(agents)
 
         for i in range(n_agents):
