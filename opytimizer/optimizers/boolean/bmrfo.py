@@ -52,13 +52,6 @@ class BMRFO(Optimizer):
 
         return self._S
 
-    @S.setter
-    def S(self, S: np.ndarray) -> None:
-        if not isinstance(S, np.ndarray):
-            raise e.TypeError("`S` should be a numpy array")
-
-        self._S = S
-
     def _cyclone_foraging(
         self,
         agents: List[Agent],
@@ -134,47 +127,6 @@ class BMRFO(Optimizer):
 
         return cyclone_foraging
 
-    def _chain_foraging(
-        self, agents: List[Agent], best_position: np.ndarray, i: int
-    ) -> np.ndarray:
-        """Performs the chain foraging procedure.
-
-        Args:
-            agents: List of agents.
-            best_position: Global best position.
-            i: Current agent's index.
-
-        Returns:
-            (np.ndarray): A new chain foraging.
-
-        """
-
-        r1 = r.generate_binary_random_number(best_position.shape)
-        alpha = r.generate_binary_random_number(best_position.shape)
-
-        if i == 0:
-            partial_one = np.logical_and(
-                r1, np.logical_xor(best_position, agents[i].position)
-            )
-            partial_two = np.logical_and(
-                alpha, np.logical_xor(best_position, agents[i].position)
-            )
-            chain_foraging = np.logical_or(
-                agents[i].position, np.logical_or(partial_one, partial_two)
-            )
-        else:
-            partial_one = np.logical_and(
-                r1, np.logical_xor(agents[i - 1].position, agents[i].position)
-            )
-            partial_two = np.logical_and(
-                alpha, np.logical_xor(best_position, agents[i].position)
-            )
-            chain_foraging = np.logical_or(
-                agents[i].position, np.logical_or(partial_one, partial_two)
-            )
-
-        return chain_foraging
-
     def _somersault_foraging(
         self, position: np.ndarray, best_position: np.ndarray
     ) -> np.ndarray:
@@ -218,7 +170,6 @@ class BMRFO(Optimizer):
         """
 
         for i, agent in enumerate(space.agents):
-            r1 = r.generate_uniform_random_number()
             if r1 < 0.5:
                 agent.position = self._cyclone_foraging(
                     space.agents, space.best_agent.position, i, iteration, n_iterations
