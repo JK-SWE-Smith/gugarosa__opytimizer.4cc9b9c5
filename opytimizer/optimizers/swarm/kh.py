@@ -71,8 +71,6 @@ class KH(Optimizer):
         if N_max < 0:
             raise e.ValueError("`N_max` should be >= 0")
 
-        self._N_max = N_max
-
     @property
     def w_n(self) -> float:
         """Inertia weight of the neighbours' motion."""
