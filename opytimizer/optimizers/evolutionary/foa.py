@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FOA(Optimizer):
+class FOA():
     """A FOA class, inherited from Optimizer.
 
     This is the designed class to define FOA-related
