@@ -422,8 +422,6 @@ class SGHS(HS):
         if HMCRm < 0 or HMCRm > 1:
             raise e.ValueError("`HMCRm` should be between 0 and 1")
 
-        self._HMCRm = HMCRm
-
     @property
     def PARm(self) -> float:
         """Mean pitch adjusting rate."""
@@ -724,23 +722,6 @@ class GOGHS(NGHS):
     def _generate_opposition_harmony(
         self, new_agent: Agent, agents: List[Agent]
     ) -> Agent:
-        """It generates a new opposition-based harmony.
-
-        Args:
-            new_agent: Newly created agent.
-            agents: List of agents.
-
-        Returns:
-            (Agent): A new agent (harmony) based on opposition generation process.
-
-        """
-
-        a = copy.deepcopy(agents[0])
-
-        A = np.zeros((a.n_variables))
-        B = np.zeros((a.n_variables))
-
-        k = r.generate_uniform_random_number()
 
         for j in range(a.n_variables):
             A[j], B[j] = c.FLOAT_MAX, -c.FLOAT_MAX
@@ -752,6 +733,23 @@ class GOGHS(NGHS):
                     B[j] = agent.position[j]
 
             a.position[j] = k * (A[j] + B[j]) - new_agent.position[j]
+
+        k = r.generate_uniform_random_number()
+        """It generates a new opposition-based harmony.
+
+        Args:
+            new_agent: Newly created agent.
+            agents: List of agents.
+
+        Returns:
+            (Agent): A new agent (harmony) based on opposition generation process.
+
+        """
+        B = np.zeros((a.n_variables))
+
+        A = np.zeros((a.n_variables))
+
+        a = copy.deepcopy(agents[0])
 
         return a
 
