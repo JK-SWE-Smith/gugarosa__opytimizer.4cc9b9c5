@@ -134,7 +134,6 @@ class GCO(Optimizer):
         a = copy.deepcopy(agent)
 
         for j in range(a.n_variables):
-            r2 = r.generate_uniform_random_number()
             if r2 < self.CR:
                 a.position[j] = alpha.position[j] + self.F * (
                     beta.position[j] - gamma.position[j]
