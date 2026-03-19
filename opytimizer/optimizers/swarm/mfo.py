@@ -58,8 +58,6 @@ class MFO(Optimizer):
         if b < 0:
             raise e.ValueError("`b` should be >= 0")
 
-        self._b = b
-
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Moth-Flame Optimization over all agents and variables.
 

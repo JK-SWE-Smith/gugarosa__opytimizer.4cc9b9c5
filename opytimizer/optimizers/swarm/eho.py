@@ -152,7 +152,6 @@ class EHO(Optimizer):
         """
 
         for i in range(self.n_clans):
-            clan_agents = self._get_agents_from_clan(agents, i)
             for j, agent in enumerate(clan_agents):
                 a = copy.deepcopy(agent)
                 r1 = r.generate_uniform_random_number()
