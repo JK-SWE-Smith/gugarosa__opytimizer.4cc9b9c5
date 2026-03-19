@@ -57,8 +57,6 @@ class SCA(Optimizer):
     def r_min(self, r_min: float) -> None:
         if not isinstance(r_min, (float, int)):
             raise e.TypeError("`r_min` should be a float or integer")
-        if r_min < 0:
-            raise e.ValueError("`r_min` should be >= 0")
 
         self._r_min = r_min
 
