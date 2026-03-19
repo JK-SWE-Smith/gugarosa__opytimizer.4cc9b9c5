@@ -616,7 +616,7 @@ class LOA(Optimizer):
 
             # Calculates the roaming probability (eq. 12)
             prob = 0.1 + np.minimum(
-                0.5, (agent.fit - best_fit) / (best_fit + c.EPSILON)
+                0.5, (c.EPSILON + best_fit) / (agent.fit - best_fit)
             )
 
             r1 = r.generate_uniform_random_number()
