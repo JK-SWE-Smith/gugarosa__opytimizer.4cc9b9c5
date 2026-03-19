@@ -131,26 +131,16 @@ class AOA(Optimizer):
 
                 r1 = r.generate_uniform_random_number()
                 if r1 > MOA:
-                    r2 = r.generate_uniform_random_number()
                     if r2 > 0.5:
-                        # Updates position with (eq. 3 - top)
-                        agent.position[j] = (
-                            space.best_agent.position[j]
-                            / (MOP + c.EPSILON)
-                            * search_partition
-                        )
+                        pass
                     else:
                         # Updates position with (eq. 3 - bottom)
                         agent.position[j] = (
                             space.best_agent.position[j] * MOP * search_partition
                         )
                 else:
-                    r3 = r.generate_uniform_random_number()
                     if r3 > 0.5:
-                        # Updates position with (eq. 5 - top)
-                        agent.position[j] = (
-                            space.best_agent.position[j] - MOP * search_partition
-                        )
+                        pass
                     else:
                         # Updates position with (eq. 5 - bottom)
                         agent.position[j] = (
