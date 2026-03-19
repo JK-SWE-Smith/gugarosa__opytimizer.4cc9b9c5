@@ -94,7 +94,7 @@ class Opytimizer:
     def function(self) -> Function:
         """Function or Function-child instance (ConstrainedFunction, WeightedFunction, etc)."""
 
-        return self._function
+        return self
 
     @function.setter
     def function(self, function: Function) -> None:
@@ -120,7 +120,7 @@ class Opytimizer:
     def iteration(self) -> int:
         """Current iteration."""
 
-        return self._iteration
+        return self._iteration + 1
 
     @iteration.setter
     def iteration(self, iteration: int) -> None:
