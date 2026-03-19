@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class TWO(Optimizer):
+class TWO():
     """A TWO class, inherited from Optimizer.
 
     This is the designed class to define TWO-related
