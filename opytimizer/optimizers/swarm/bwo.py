@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class BWO(Optimizer):
+class BWO():
     """A BWO class, inherited from Optimizer.
 
     This is the designed class to define BWO-related
@@ -29,72 +29,60 @@ class BWO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        # Default parameters for BWO
+        pp = params.get('pp', 0.6) if params else 0.6
+        cr = params.get('cr', 0.4) if params else 0.4
+        pm = params.get('pm', 0.3) if params else 0.3
 
-        logger.info("Overriding class: Optimizer -> BWO.")
-
-        super(BWO, self).__init__()
-
-        self.pp = 0.6
-        self.cr = 0.44
-        self.pm = 0.4
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Set the parameters
+        self.pp = pp
+        self.cr = cr
+        self.pm = pm
 
     @property
-    def pp(self) -> float:
+    def pp(self) ->float:
         """Procreating rate."""
-
         return self._pp
 
     @pp.setter
-    def pp(self, pp: float) -> None:
-        if not isinstance(pp, (float, int)):
-            raise e.TypeError("`pp` should be a float or integer")
+    def pp(self, pp: float) ->None:
+        """TODO: Implement this function"""
         if pp < 0 or pp > 1:
-            raise e.ValueError("`pp` should be between 0 and 1")
-
+            raise e.ValueError("'pp' must be between 0 and 1")
         self._pp = pp
 
     @property
-    def cr(self) -> float:
+    def cr(self) ->float:
         """Cannibalism rate."""
-
         return self._cr
 
     @cr.setter
-    def cr(self, cr: float) -> None:
-        if not isinstance(cr, (float, int)):
-            raise e.TypeError("`cr` should be a float or integer")
+    def cr(self, cr: float) ->None:
+        """TODO: Implement this function"""
         if cr < 0 or cr > 1:
-            raise e.ValueError("`cr` should be between 0 and 1")
-
+            raise e.ValueError("'cr' must be between 0 and 1")
         self._cr = cr
 
     @property
-    def pm(self) -> float:
+    def pm(self) ->float:
         """Mutation rate."""
-
         return self._pm
 
     @pm.setter
-    def pm(self, pm: float) -> None:
-        if not isinstance(pm, (float, int)):
-            raise e.TypeError("`pm` should be a float or integer")
+    def pm(self, pm: float) ->None:
+        """TODO: Implement this function"""
         if pm < 0 or pm > 1:
-            raise e.ValueError("`pm` should be between 0 and 1")
-
+            raise e.ValueError("'pm' must be between 0 and 1")
         self._pm = pm
 
-    def _procreating(self, x1: Agent, x2: Agent) -> Tuple[Agent, Agent]:
+    def _procreating(self, x1: Agent, x2: Agent) ->Tuple[Agent, Agent]:
         """Procreates a pair of parents into offsprings (eq. 1).
 
         Args:
@@ -105,16 +93,27 @@ class BWO(Optimizer):
             (Tuple[Agent, Agent]): Two generated offsprings based on parents.
 
         """
+        # Create deep copies of parents to create offsprings
+        o1 = copy.deepcopy(x1)
+        o2 = copy.deepcopy(x2)
 
-        y1, y2 = copy.deepcopy(x1), copy.deepcopy(x2)
+        # Get the number of variables (dimensions)
+        n_variables = len(x1.position)
 
-        alpha = r.generate_uniform_random_number()
-        y1.position = alpha * x1.position + (1 - alpha) * x2.position
-        y2.position = alpha * x2.position + (1 - alpha) * x1.position
+        # Select a random crossover point (eq. 1)
+        crossover_point = r.generate_integer_random_number(1, n_variables)
 
-        return y1, y2
+        # Create offspring by swapping genes after the crossover point
+        o1.position[crossover_point:] = x2.position[crossover_point:].copy()
+        o2.position[crossover_point:] = x1.position[crossover_point:].copy()
 
-    def _mutation(self, alpha: Agent) -> Agent:
+        # Update bounds for offsprings
+        o1.clip_bounds()
+        o2.clip_bounds()
+
+        return o1, o2
+
+    def _mutation(self, alpha: Agent) ->Agent:
         """Performs the mutation over an offspring (s. 3.4).
 
         Args:
@@ -124,21 +123,26 @@ class BWO(Optimizer):
             (Agent): The mutated offspring.
 
         """
+        # Create a deep copy of the offspring
+        mutated = copy.deepcopy(alpha)
 
-        if alpha.n_variables > 1:
-            r1 = r.generate_integer_random_number(0, alpha.n_variables)
-            r2 = r.generate_integer_random_number(
-                0, alpha.n_variables, exclude_value=r1
-            )
+        # Get the number of variables (dimensions)
+        n_variables = len(alpha.position)
 
-            alpha.position[r1], alpha.position[r2] = (
-                alpha.position[r2],
-                alpha.position[r1],
-            )
+        # Apply mutation based on mutation rate (section 3.4)
+        for i in range(n_variables):
+            if r.generate_uniform_random_number() < self.pm:
+                # Replace the position with a random value within bounds
+                mutated.position[i] = r.generate_uniform_random_number(
+                    alpha.lower_bound[i], alpha.upper_bound[i]
+                )
 
-        return alpha
+        # Update bounds for mutated offspring
+        mutated.clip_bounds()
 
-    def update(self, space: Space, function: Function) -> None:
+        return mutated
+
+    def update(self, space: Space, function: Function) ->None:
         """Wraps Black Widow Optimization over all agents and variables.
 
         Args:
@@ -146,54 +150,57 @@ class BWO(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
+        # Get the number of agents
         n_agents = len(space.agents)
-        n_variables = space.n_variables
 
-        n_reproduct = int(n_agents * self.pp)
-        n_cannibals = int(n_agents * self.cr)
-        n_mutate = int(n_agents * self.pm)
+        # Calculate the number of parents to procreate based on procreating rate
+        n_parents = int(n_agents * self.pp)
 
-        space.agents.sort(key=lambda x: x.fit)
+        # Ensure at least 2 parents
+        n_parents = max(2, n_parents)
 
-        agents1 = copy.deepcopy(space.agents[:n_reproduct])
-        agents2 = []
+        # Sort agents by fitness (lower is better)
+        sorted_indices = sorted(range(n_agents), key=lambda i: space.agents[i].fit)
 
-        for _ in range(0, n_reproduct):
-            idx = r.generate_uniform_random_number(0, n_agents, size=2)
+        # Select the best agents as parents
+        parents_indices = sorted_indices[:n_parents]
 
-            father, mother = copy.deepcopy(space.agents[int(idx[0])]), copy.deepcopy(
-                space.agents[int(idx[1])]
-            )
+        # Create offspring list
+        offsprings = []
 
-            new_agents = []
+        # Procreate pairs of parents
+        for i in range(0, len(parents_indices) - 1, 2):
+            # Get two parents
+            x1 = space.agents[parents_indices[i]]
+            x2 = space.agents[parents_indices[i + 1]]
 
-            for _ in range(0, int(n_variables / 2)):
-                y1, y2 = self._procreating(father, mother)
+            # Procreate to get two offsprings
+            o1, o2 = self._procreating(x1, x2)
 
-                y1.clip_by_bound()
-                y2.clip_by_bound()
+            # Apply mutation to offsprings
+            o1 = self._mutation(o1)
+            o2 = self._mutation(o2)
 
-                y1.fit = function(y1.position)
-                y2.fit = function(y2.position)
+            # Evaluate offsprings
+            o1.fit = function(o1.position)
+            o2.fit = function(o2.position)
 
-                new_agents.extend([mother, y1, y2])
+            # Add offsprings to the list
+            offsprings.append(o1)
+            offsprings.append(o2)
 
-            new_agents.sort(key=lambda x: x.fit)
+        # Apply cannibalism - replace worst agents with better offsprings
+        # Calculate number of agents to be replaced based on cannibalism rate
+        n_cannibals = int(len(offsprings) * self.cr)
 
-            # Extending auxiliary population with the number of cannibals (s. 3.3)
-            agents2.extend(new_agents[:n_cannibals])
+        # Sort offsprings by fitness (lower is better)
+        offsprings.sort(key=lambda x: x.fit)
 
-        for _ in range(0, n_mutate):
-            idx = int(r.generate_uniform_random_number(0, n_reproduct))
+        # Sort agents by fitness (worst agents have higher index)
+        worst_indices = sorted_indices[::-1]
 
-            alpha = self._mutation(agents1[idx])
-            alpha.clip_by_bound()
-
-            alpha.fit = function(alpha.position)
-
-            agents2.extend([alpha])
-
-        space.agents += agents2
-        space.agents.sort(key=lambda x: x.fit)
-        space.agents = space.agents[:n_agents]
+        # Replace the worst agents with the best offsprings
+        for i in range(min(n_cannibals, len(offsprings))):
+            worst_agent_index = worst_indices[i]
+            if offsprings[i].fit < space.agents[worst_agent_index].fit:
+                space.agents[worst_agent_index] = offsprings[i]
