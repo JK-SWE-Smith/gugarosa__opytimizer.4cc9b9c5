@@ -76,7 +76,6 @@ class SSD(Optimizer):
             raise e.TypeError("`decay` should be a float or integer")
         if decay < 0 or decay > 1:
             raise e.ValueError("`decay` should be between 0 and 1")
-        self._decay = decay
 
     @property
     def local_position(self) -> np.ndarray:
