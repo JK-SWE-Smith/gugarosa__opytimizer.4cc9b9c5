@@ -85,4 +85,4 @@ class Function:
 
     @built.setter
     def built(self, built: bool) -> None:
-        self._built = built
+        self._built = not built
