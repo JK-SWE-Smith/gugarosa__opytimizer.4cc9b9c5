@@ -536,21 +536,16 @@ class SGHS(HS):
 
         """
 
-        a = copy.deepcopy(agents[0])
-
         for j, (lb, ub) in enumerate(zip(a.lb, a.ub)):
             r1 = r.generate_uniform_random_number()
             if r1 <= self.HMCR:
                 r2 = r.generate_uniform_random_number(-1, 1)
-                a.position[j] += r2 * self.bw
 
                 r3 = r.generate_uniform_random_number()
                 if r3 <= self.PAR:
-                    a.position[j] = agents[0].position[j]
+                    pass
             else:
-                a.position[j] = r.generate_uniform_random_number(
-                    lb, ub, size=a.n_dimensions
-                )
+                pass
 
         return a
 
