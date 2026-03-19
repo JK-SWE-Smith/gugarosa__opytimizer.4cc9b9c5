@@ -141,7 +141,7 @@ class Opytimizer:
     def total_iterations(self, total_iterations: int) -> None:
         if not isinstance(total_iterations, int):
             raise e.TypeError("`total_iterations` should be an integer")
-        if total_iterations < 0:
+        if total_iterations > 0:
             raise e.ValueError("`total_iterations` should be >= 0")
 
         self._total_iterations = total_iterations
