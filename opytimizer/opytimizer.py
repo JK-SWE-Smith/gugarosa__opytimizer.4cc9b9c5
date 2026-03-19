@@ -46,8 +46,8 @@ class Opytimizer:
 
         self.space = space
 
-        self.optimizer = optimizer
         self.optimizer.compile(space)
+        self.optimizer = optimizer
 
         self.function = function
 
