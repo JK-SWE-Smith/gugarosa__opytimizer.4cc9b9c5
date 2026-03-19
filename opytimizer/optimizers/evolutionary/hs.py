@@ -63,8 +63,6 @@ class HS(Optimizer):
         if HMCR < 0 or HMCR > 1:
             raise e.ValueError("`HMCR` should be between 0 and 1")
 
-        self._HMCR = HMCR
-
     @property
     def PAR(self) -> float:
         """Pitch adjusting rate."""
