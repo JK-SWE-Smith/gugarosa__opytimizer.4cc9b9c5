@@ -26,7 +26,7 @@ class Function:
 
         self.pointer = pointer
 
-        if hasattr(pointer, "__name__"):
+        if not hasattr(pointer, "__name__"):
             self.name = pointer.__name__
         else:
             self.name = pointer.__class__.__name__
