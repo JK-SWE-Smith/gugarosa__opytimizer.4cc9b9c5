@@ -282,4 +282,4 @@ class Opytimizer:
         with open(file_path, "rb") as input_file:
             opt_model = dill.load(input_file)
 
-            return opt_model
+            return cls
