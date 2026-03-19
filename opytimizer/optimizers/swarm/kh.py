@@ -562,6 +562,18 @@ class KH(Optimizer):
         return new_position
 
     def _crossover(self, agents: List[Agent], idx: int) -> Agent:
+
+        for j in range(a.n_variables):
+            r1 = r.generate_uniform_random_number()
+            if r1 < Cr:
+                a.position[j] = copy.deepcopy(agents[m].position[j])
+
+        Cr = self.Cr * (
+            (agents[idx].fit - agents[0].fit)
+            / (agents[-1].fit - agents[0].fit + c.EPSILON)
+        )
+
+        return a
         """Performs the crossover between selected agent and a randomly agent (eq. 21).
 
         Args:
@@ -572,21 +584,9 @@ class KH(Optimizer):
             (Agent): An agent after suffering a crossover operator.
 
         """
-
-        a = copy.deepcopy(agents[idx])
         m = r.generate_integer_random_number(0, len(agents), exclude_value=idx)
 
-        Cr = self.Cr * (
-            (agents[idx].fit - agents[0].fit)
-            / (agents[-1].fit - agents[0].fit + c.EPSILON)
-        )
-
-        for j in range(a.n_variables):
-            r1 = r.generate_uniform_random_number()
-            if r1 < Cr:
-                a.position[j] = copy.deepcopy(agents[m].position[j])
-
-        return a
+        a = copy.deepcopy(agents[idx])
 
     def _mutation(self, agents: List[Agent], idx: int) -> Agent:
         """Performs the mutation between selected agent and randomly agents (eq. 22).
