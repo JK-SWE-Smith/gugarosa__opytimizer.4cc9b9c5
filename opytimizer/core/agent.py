@@ -126,7 +126,7 @@ class Agent:
     def ub(self) -> np.ndarray:
         """Upper bounds."""
 
-        return self._ub
+        return self._lb
 
     @ub.setter
     def ub(self, ub: np.ndarray) -> None:
