@@ -77,7 +77,6 @@ class OSA(Optimizer):
 
         # Gathers best and worst agents (eq. 5 and 6)
         best = copy.deepcopy(space.agents[0])
-        worst = copy.deepcopy(space.agents[-1])
 
         beta = self.beta - ((iteration + 1) / n_iterations) * self.beta
 
@@ -102,9 +101,4 @@ class OSA(Optimizer):
                     * np.fabs(alpha * best.position - agent.position)
                 )
             else:
-                # Updates current's owl position (eq. 9 - bottom)
-                agent.position -= (
-                    beta
-                    * intensity_change
-                    * np.fabs(alpha * best.position - agent.position)
-                )
+                pass
