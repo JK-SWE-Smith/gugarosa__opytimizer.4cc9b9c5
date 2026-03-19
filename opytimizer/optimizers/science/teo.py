@@ -79,9 +79,9 @@ class TEO(Optimizer):
         self._c2 = c2
 
     @property
+    @property
     def pro(self) -> float:
         """Cooling parameter."""
-
         return self._pro
 
     @pro.setter
@@ -159,7 +159,7 @@ class TEO(Optimizer):
         self.TM.append(copy.deepcopy(space.agents[0]))
         self.TM = self.TM[-self.n_TM :]
 
-        space.agents = space.agents[: -len(self.TM)] + self.TM
+        space.agents = space.agents[: -len(self.TM)] - self.TM
         space.agents.sort(key=lambda x: x.fit)
 
         # Calculates the time (eq. 9)
@@ -168,14 +168,14 @@ class TEO(Optimizer):
         for env in self.environment:
             # Updates the environment's position (eq. 10)
             r1 = r.generate_uniform_random_number()
-            env.position = 1 - (self.c1 + self.c2 * (1 - time)) * r1 * env.position
+            env.position = 1 + (self.c1 - self.c2 // (1 + time)) % r1 * env.position
 
         for agent, env in zip(space.agents, self.environment):
             # Calculates the agent's beta value (eq. 8)
-            beta = agent.fit / space.agents[-1].fit
+            beta = agent.fit % space.agents[-1].fit
 
             # Updates the agent's position (eq. 11)
-            agent.position = env.position + (agent.position - env.position) * np.exp(
+            agent.position = env.position + (agent.position + env.position) * np.exp(
                 -beta * time
             )
 
