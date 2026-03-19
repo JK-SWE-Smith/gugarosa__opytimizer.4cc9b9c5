@@ -57,11 +57,15 @@ class BA(Optimizer):
         return self._f_min
 
     @f_min.setter
-    def f_min(self, f_min: float) -> None:
+    @f_min.setter
+    def f_min(self, f_min: float) ->None:
+        """TODO: Implement this function"""
         if not isinstance(f_min, (float, int)):
             raise ex.TypeError("`f_min` should be a float or integer")
         if f_min < 0:
             raise ex.ValueError("`f_min` should be >= 0")
+        if hasattr(self, '_f_max') and f_min > self._f_max:
+            raise ex.ValueError("`f_min` should be <= `f_max`")
 
         self._f_min = f_min
 
@@ -94,8 +98,6 @@ class BA(Optimizer):
             raise ex.TypeError("`A` should be a float or integer")
         if A < 0:
             raise ex.ValueError("`A` should be >= 0")
-
-        self._A = A
 
     @property
     def r(self) -> float:
