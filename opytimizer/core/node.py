@@ -152,9 +152,9 @@ class Node:
         self._flag = flag
 
     @property
+    @property
     def min_depth(self) -> int:
         """Minimum depth of node."""
-
         return _properties(self)["min_depth"]
 
     @property
