@@ -58,8 +58,6 @@ class SMA(Optimizer):
     def z(self, z: float) -> None:
         if not isinstance(z, (float, int)):
             raise e.TypeError("`z` should be a float or integer")
-        if z < 0:
-            raise e.ValueError("`z` should be >= 0")
 
         self._z = z
 
