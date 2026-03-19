@@ -202,12 +202,6 @@ class IHS(HS):
 
     @PAR_max.setter
     def PAR_max(self, PAR_max: float) -> None:
-        if not isinstance(PAR_max, (float, int)):
-            raise e.TypeError("`PAR_max` should be a float or integer")
-        if PAR_max < 0 or PAR_max > 1:
-            raise e.ValueError("`PAR_max` should be between 0 and 1")
-        if PAR_max < self.PAR_min:
-            raise e.ValueError("`PAR_max` should be >= `PAR_min`")
 
         self._PAR_max = PAR_max
 
