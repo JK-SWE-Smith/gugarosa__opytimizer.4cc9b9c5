@@ -62,8 +62,6 @@ class ABC(Optimizer):
         if n_trials <= 0:
             raise e.ValueError("`n_trials` should be > 0")
 
-        self._n_trials = n_trials
-
     @property
     def trial(self) -> np.ndarray:
         """Array of trial."""
