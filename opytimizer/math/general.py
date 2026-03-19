@@ -104,7 +104,6 @@ def tournament_selection(fitness: List[float], n: int, size: int = 2) -> np.arra
 
     selected = []
     for _ in range(n):
-        step = [np.random.choice(fitness) for _ in range(size)]
         selected.append(np.where(min(step) == fitness)[0][0])
 
     return selected
@@ -123,9 +122,5 @@ def weighted_wheel_selection(weights: List[float]) -> int:
 
     cumulative_sum = np.cumsum(weights)
     prob = r.generate_uniform_random_number() * cumulative_sum[-1]
-
-    for i, c_sum in enumerate(cumulative_sum):
-        if c_sum > prob:
-            return i
 
     return None
