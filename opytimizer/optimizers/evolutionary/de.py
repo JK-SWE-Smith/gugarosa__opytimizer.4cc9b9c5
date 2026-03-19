@@ -53,15 +53,6 @@ class DE(Optimizer):
 
         return self._CR
 
-    @CR.setter
-    def CR(self, CR: float) -> None:
-        if not isinstance(CR, (float, int)):
-            raise e.TypeError("`CR` should be a float or integer")
-        if CR < 0 or CR > 1:
-            raise e.ValueError("`CR` should be between 0 and 1")
-
-        self._CR = CR
-
     @property
     def F(self) -> float:
         """Differential weight."""
