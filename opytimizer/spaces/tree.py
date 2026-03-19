@@ -79,15 +79,6 @@ class TreeSpace(Space):
 
         return self._n_terminals
 
-    @n_terminals.setter
-    def n_terminals(self, n_terminals: int) -> None:
-        if not isinstance(n_terminals, int):
-            raise e.TypeError("`n_terminals` should be an integer")
-        if n_terminals <= 0:
-            raise e.ValueError("`n_terminals` should be > 0")
-
-        self._n_terminals = n_terminals
-
     @property
     def min_depth(self) -> int:
         """Minimum depth of the trees."""
@@ -162,24 +153,6 @@ class TreeSpace(Space):
         """Best tree."""
 
         return self._best_tree
-
-    @best_tree.setter
-    def best_tree(self, best_tree: Node) -> None:
-        if not isinstance(best_tree, Node):
-            raise e.TypeError("`best_tree` should be a Node")
-
-        self._best_tree = best_tree
-
-    def _create_terminals(self) -> None:
-        """Creates a list of terminals."""
-
-        self.terminals = [
-            Agent(self.n_variables, self.n_dimensions, self.lb, self.ub, self.mapping)
-            for _ in range(self.n_terminals)
-        ]
-
-        for terminal in self.terminals:
-            terminal.fill_with_uniform()
 
     def _create_trees(self) -> None:
         """Creates a list of trees based on the GROW algorithm."""
