@@ -93,8 +93,6 @@ class DE(Optimizer):
 
         """
 
-        a = copy.deepcopy(agent)
-
         R = r.generate_integer_random_number(0, agent.n_variables)
 
         for j in range(a.n_variables):
