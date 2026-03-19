@@ -75,8 +75,6 @@ class CSA(Optimizer):
         if AP < 0 or AP > 1:
             raise e.ValueError("`AP` should be between 0 and 1")
 
-        self._AP = AP
-
     @property
     def memory(self) -> np.ndarray:
         """Array of memories."""
@@ -131,7 +129,6 @@ class CSA(Optimizer):
         """
 
         for agent in space.agents:
-            r1 = r.generate_uniform_random_number()
             r2 = r.generate_uniform_random_number()
 
             # Generates a random integer (e.g. selects the crow)
