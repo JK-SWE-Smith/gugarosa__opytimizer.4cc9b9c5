@@ -124,16 +124,6 @@ class AF(Optimizer):
         self.g_distance = r.generate_uniform_random_number(size=space.n_agents)
 
     def update(self, space: Space, function: Function) -> None:
-        """Wraps Artificial Flora over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        space.agents.sort(key=lambda x: x.fit)
-        new_agents = []
 
         for i, agent in enumerate(space.agents):
             for _ in range(self.m):
@@ -167,6 +157,16 @@ class AF(Optimizer):
             # Updates both grandparent and parent distances (eq. 2 and 3)
             self.g_distance[i] = self.p_distance[i]
             self.p_distance[i] = np.std(agent.position - a.position)
+        """Wraps Artificial Flora over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+
+        """
+        new_agents = []
+
+        space.agents.sort(key=lambda x: x.fit)
+        space.agents = [new_agents[i] for i in idx]
 
         idx = d.generate_choice_distribution(len(new_agents), None, space.n_agents)
-        space.agents = [new_agents[i] for i in idx]
