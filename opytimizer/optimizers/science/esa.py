@@ -100,7 +100,6 @@ class ESA(Optimizer):
 
             electrons = [copy.deepcopy(agent) for _ in range(self.n_electrons)]
             for electron in electrons:
-                r1 = r.generate_uniform_random_number()
                 n = r.generate_integer_random_number(2, 6)
 
                 # Updates the electron's position (eq. 3)
@@ -115,17 +114,7 @@ class ESA(Optimizer):
             # Original implementation is missing up an informative description
             Re = r.generate_uniform_random_number()
             Ac = r.generate_uniform_random_number()
-
-            # Updates the Orbital radius (eq. 4)
-            self.D[i] = (electrons[0].position - space.best_agent.position) + Re * (
-                1 / space.best_agent.position**2 - 1 / a.position**2
-            )
-
-            # Updates the temporary agent's position (eq. 5)
-            a.position += Ac * self.D[i]
             a.clip_by_bound()
-
-            a.fit = function(a.position)
             if a.fit < agent.fit:
                 agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
