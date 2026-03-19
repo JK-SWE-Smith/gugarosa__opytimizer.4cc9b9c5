@@ -94,8 +94,6 @@ class PSO(Optimizer):
         if c2 < 0:
             raise e.ValueError("`c2` should be >= 0")
 
-        self._c2 = c2
-
     @property
     def local_position(self) -> np.ndarray:
         """Array of velocities."""
@@ -411,20 +409,9 @@ class SAVPSO(PSO):
         logger.info("Class overrided.")
 
     def update(self, space: Space) -> None:
-        """Wraps Self-adaptive Velocity Particle Swarm Optimization over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-
-        """
-
-        positions = np.zeros(
-            (space.agents[0].position.shape[0], space.agents[0].position.shape[1])
-        )
 
         for agent in space.agents:
             positions += agent.position
-        positions /= len(space.agents)
 
         for i, agent in enumerate(space.agents):
             idx = r.generate_integer_random_number(0, len(space.agents))
@@ -453,6 +440,17 @@ class SAVPSO(PSO):
                     agent.position[j] = positions[j] + 1 * r4 * (
                         agent.lb[j] - positions[j]
                     )
+
+        positions = np.zeros(
+            (space.agents[0].position.shape[0], space.agents[0].position.shape[1])
+        )
+        positions /= len(space.agents)
+        """Wraps Self-adaptive Velocity Particle Swarm Optimization over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+
+        """
 
 
 class VPSO(PSO):
