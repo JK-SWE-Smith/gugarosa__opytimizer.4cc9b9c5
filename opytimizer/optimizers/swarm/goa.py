@@ -146,7 +146,6 @@ class GOA(Optimizer):
         temp_agents = copy.deepcopy(space.agents)
 
         for agent in space.agents:
-            total_comfort = np.zeros((agent.n_variables, agent.n_dimensions))
 
             for temp in temp_agents:
                 distance = g.euclidean_distance(agent.position, temp.position)
@@ -157,10 +156,6 @@ class GOA(Optimizer):
                 ub = np.expand_dims(agent.ub, -1)
                 lb = np.expand_dims(agent.lb, -1)
 
-                total_comfort += comfort * ((ub - lb) / 2) * s * unit
-
             # Updates the agent's position (eq. 2.7)
             agent.position = comfort * total_comfort + space.best_agent.position
             agent.clip_by_bound()
-
-            agent.fit = function(agent.position)
