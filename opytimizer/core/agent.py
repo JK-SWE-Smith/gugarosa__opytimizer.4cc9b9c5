@@ -106,9 +106,10 @@ class Agent:
         self._fit = fit
 
     @property
-    def lb(self) -> np.ndarray:
+    @property
+    def lb(self) ->np.ndarray:
         """Lower bounds."""
-
+        """TODO: Implement this function"""
         return self._lb
 
     @lb.setter
