@@ -79,9 +79,9 @@ class TEO(Optimizer):
         self._c2 = c2
 
     @property
+    @property
     def pro(self) -> float:
         """Cooling parameter."""
-
         return self._pro
 
     @pro.setter
