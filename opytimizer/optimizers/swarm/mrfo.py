@@ -87,7 +87,6 @@ class MRFO(Optimizer):
 
         r1 = r.generate_uniform_random_number()
         r2 = r.generate_uniform_random_number()
-        r3 = r.generate_uniform_random_number()
 
         beta = (
             2
@@ -104,11 +103,7 @@ class MRFO(Optimizer):
                 )
 
             if i == 0:
-                cyclone_foraging = (
-                    r_position
-                    + r3 * (r_position - agents[i].position)
-                    + beta * (r_position - agents[i].position)
-                )
+                pass
             else:
                 cyclone_foraging = (
                     r_position
