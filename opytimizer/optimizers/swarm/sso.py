@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SSO(Optimizer):
+class SSO():
     """A SSO class, inherited from Optimizer.
 
     This is the designed class to define SSO-related
