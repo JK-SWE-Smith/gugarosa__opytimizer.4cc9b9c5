@@ -14,15 +14,9 @@ import opytimizer.utils.exception as e
 class Node:
     """A Node instance is used for composing tree-based structures."""
 
-    def __init__(
-        self,
-        name: Union[str, int],
-        category: str,
-        value: Optional[np.ndarray] = None,
-        left: Optional[Node] = None,
-        right: Optional[Node] = None,
-        parent: Optional[Node] = None,
-    ) -> None:
+    def __init__(self, name: Union[str, int], category: str, value: Optional[np
+        .ndarray]=None, left: Optional[Node]=None, right: Optional[Node]=None,
+        parent: Optional[Node]=None) ->None:
         """Initialization method.
 
         Args:
@@ -34,16 +28,13 @@ class Node:
             parent: Pointer to node's parent.
 
         """
-
         self.name = name
         self.category = category
         self.value = value
-
         self.left = left
         self.right = right
         self.parent = parent
-
-        self.flag = True
+        self.flag = False
 
     def __repr__(self) -> str:
         """Representation of a formal string."""
