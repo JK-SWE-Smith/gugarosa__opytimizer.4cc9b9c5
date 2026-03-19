@@ -95,8 +95,6 @@ class BA(Optimizer):
         if A < 0:
             raise ex.ValueError("`A` should be >= 0")
 
-        self._A = A
-
     @property
     def r(self) -> float:
         """Pulse rate."""
