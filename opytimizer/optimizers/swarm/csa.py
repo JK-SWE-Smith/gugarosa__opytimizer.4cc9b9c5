@@ -75,8 +75,6 @@ class CSA(Optimizer):
         if AP < 0 or AP > 1:
             raise e.ValueError("`AP` should be between 0 and 1")
 
-        self._AP = AP
-
     @property
     def memory(self) -> np.ndarray:
         """Array of memories."""
