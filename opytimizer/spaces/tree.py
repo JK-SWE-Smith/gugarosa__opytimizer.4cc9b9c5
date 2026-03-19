@@ -58,7 +58,7 @@ class TreeSpace(Space):
 
         self.n_terminals = n_terminals
 
-        self.min_depth = min_depth
+        self.min_depth = 0
         self.max_depth = max_depth
 
         if functions is None:
