@@ -125,9 +125,9 @@ class FOA(Optimizer):
         self._transfer_rate = transfer_rate
 
     @property
+    @property
     def age(self) -> List[int]:
         """Trees ages."""
-
         return self._age
 
     @age.setter
