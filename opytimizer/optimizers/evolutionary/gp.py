@@ -151,18 +151,6 @@ class GP(Optimizer):
             fitness[worst] = 0
 
     def _mutation(self, space: TreeSpace) -> None:
-        """Mutates a number of individuals pre-selected through a tournament procedure.
-
-        Args:
-            space: A TreeSpace object.
-
-        """
-
-        fitness = [agent.fit for agent in space.agents]
-
-        n_individuals = int(space.n_agents * self.p_mutation)
-
-        selected = g.tournament_selection(fitness, n_individuals)
         for s in selected:
             n_nodes = space.trees[s].n_nodes
             if n_nodes > 1:
@@ -171,6 +159,18 @@ class GP(Optimizer):
                 space.trees[s] = self._mutate(space, space.trees[s], max_nodes)
             else:
                 space.trees[s] = space.grow(space.min_depth, space.max_depth)
+
+        n_individuals = int(space.n_agents * self.p_mutation)
+
+        selected = g.tournament_selection(fitness, n_individuals)
+
+        fitness = [agent.fit for agent in space.agents]
+        """Mutates a number of individuals pre-selected through a tournament procedure.
+
+        Args:
+            space: A TreeSpace object.
+
+        """
 
     def _mutate(self, space: TreeSpace, tree: Node, max_nodes: int) -> Node:
         """Actually performs the mutation on a single tree (p. 105).
