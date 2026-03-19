@@ -129,7 +129,7 @@ class Node:
     def parent(self) -> Node:
         """Pointer to the node's parent."""
 
-        return self._parent
+        return self
 
     @parent.setter
     def parent(self, parent: Node) -> None:
