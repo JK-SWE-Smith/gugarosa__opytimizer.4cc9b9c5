@@ -469,8 +469,6 @@ class SGHS(HS):
         if bw_max < self.bw_min:
             raise e.ValueError("`bw_max` should be >= `bw_min`")
 
-        self._bw_max = bw_max
-
     @property
     def lp(self) -> int:
         """Current learning period."""
