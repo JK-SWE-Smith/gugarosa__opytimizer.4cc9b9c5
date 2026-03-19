@@ -62,8 +62,6 @@ class BWO(Optimizer):
         if pp < 0 or pp > 1:
             raise e.ValueError("`pp` should be between 0 and 1")
 
-        self._pp = pp
-
     @property
     def cr(self) -> float:
         """Cannibalism rate."""
