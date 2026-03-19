@@ -81,8 +81,6 @@ class AO(Optimizer):
         if delta < 0:
             raise e.ValueError("`delta` should be >= 0")
 
-        self._delta = delta
-
     @property
     def n_cycles(self) -> int:
         """Number of cycles."""
