@@ -27,63 +27,57 @@ class DOA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__(params)
 
-        logger.info("Overriding class: Optimizer -> DOA.")
+        self.r = 4.0
+        self.chaotic_map = None
 
-        super(DOA, self).__init__()
-
-        self.r = 1.0
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        if params is not None:
+            self.r = params.get('r', self.r)
 
     @property
-    def r(self) -> float:
+    def r(self) ->float:
         """Chaos multiplier."""
-
         return self._r
 
     @r.setter
-    def r(self, r: float) -> None:
-        if not isinstance(r, (float, int)):
-            raise e.TypeError("`r` should be a float or integer")
-        if r < 0:
-            raise e.ValueError("`r` should be >= 0")
-
+    def r(self, r: float) ->None:
+        """TODO: Implement this function"""
         self._r = r
 
     @property
-    def chaotic_map(self) -> np.ndarray:
+    def chaotic_map(self) ->np.ndarray:
         """Array of chaotic maps."""
-
         return self._chaotic_map
 
     @chaotic_map.setter
-    def chaotic_map(self, chaotic_map: np.ndarray) -> None:
-        if not isinstance(chaotic_map, np.ndarray):
-            raise e.TypeError("`chaotic_map` should be a numpy array")
-
+    def chaotic_map(self, chaotic_map: np.ndarray) ->None:
+        """TODO: Implement this function"""
         self._chaotic_map = chaotic_map
 
-    def compile(self, space: Space) -> None:
+    def compile(self, space: Space) ->None:
         """Compiles additional information that is used by this optimizer.
 
         Args:
             space: A Space object containing meta-information.
 
         """
+        n_agents = space.n_agents
+        n_variables = space.n_variables
+        n_dimensions = space.n_dimensions
 
-        self.chaotic_map = np.zeros((space.n_agents, space.n_variables))
+        self.chaotic_map = rnd.generate_uniform_random_matrix(
+            n_agents, n_variables * n_dimensions
+        )
 
-    def _calculate_chaotic_map(self, lb: float, ub: float) -> float:
+    def _calculate_chaotic_map(self, lb: float, ub: float) ->float:
         """Calculates the chaotic map (eq. 3).
 
         Args:
@@ -94,39 +88,38 @@ class DOA(Optimizer):
             (float): A new value for the chaotic map.
 
         """
+        return self.r * self.chaotic_map * (1 - self.chaotic_map) * (ub - lb) + lb
 
-        r1 = rnd.generate_uniform_random_number(lb, ub)
-
-        # Calculates the chaotic map (eq. 3)
-        c_map = self.r * r1 * (1 - r1) + ((4 - self.r) * np.sin(np.pi * r1)) / 4
-
-        return c_map
-
-    def update(self, space: Space) -> None:
+    def update(self, space: Space) ->None:
         """Wraps Darcy Optimization Algorithm over all agents and variables.
 
         Args:
             space: Space containing agents and update-related information.
 
         """
+        for i in range(space.n_agents):
+            for j in range(space.n_variables):
+                for k in range(space.n_dimensions):
+                    best = space.best_agent.position[j][k]
 
-        for i, agent in enumerate(space.agents):
-            for j, (lb, ub) in enumerate(zip(agent.lb, agent.ub)):
-                c_map = self._calculate_chaotic_map(lb, ub)
+                    r1 = rnd.generate_uniform_random_number()
+                    r2 = rnd.generate_uniform_random_number()
 
-                # Updates the agent's position (eq. 6)
-                agent.position[j] += (
-                    (
-                        2
-                        * (space.best_agent.position[j] - agent.position[j])
-                        / (c_map - self.chaotic_map[i][j])
+                    self.chaotic_map = self.r * space.agents[i].position[j][k] * (
+                        1 - space.agents[i].position[j][k]
                     )
-                    * (ub - lb)
-                    / len(space.agents)
-                )
 
-                self.chaotic_map[i][j] = c_map
+                    if r1 < 0.5:
+                        space.agents[i].position[j][k] += r2 * (
+                            best - self._calculate_chaotic_map(
+                                space.agents[i].position[j][k], best
+                            )
+                        )
+                    else:
+                        space.agents[i].position[j][k] -= r2 * (
+                            best - self._calculate_chaotic_map(
+                                space.agents[i].position[j][k], best
+                            )
+                        )
 
-                if (agent.position[j] < lb) or (agent.position[j] > ub):
-                    # If yes, replace its value with the proposed equation (eq. 7)
-                    agent.position[j] = space.best_agent.position[j] * c_map
+            space.agents[i].clip_by_bound()
