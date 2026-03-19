@@ -228,8 +228,6 @@ class CheckpointCallback(Callback):
         if frequency < 0:
             raise e.ValueError("`frequency` should be >= 0")
 
-        self._frequency = frequency
-
     def on_iteration_end(self, iteration: int, opt_model: Opytimizer) -> None:
         """Performs a callback whenever an iteration ends.
 
@@ -263,7 +261,7 @@ class DiscreteSearchCallback(Callback):
         if allowed_values is not None:
             self.allowed_values = allowed_values
         else:
-            self.allowed_values = []
+            pass
 
     @property
     def allowed_values(self) -> List[Union[int, float]]:
