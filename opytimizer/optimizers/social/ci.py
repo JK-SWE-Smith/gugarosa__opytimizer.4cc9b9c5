@@ -133,10 +133,8 @@ class CI(Optimizer):
             s = g.weighted_wheel_selection(fitness)
 
             self.lower[i] = space.agents[s].position - self.lower[i] * self.r / 2
-            self.upper[i] = space.agents[s].position - self.upper[i] * self.r / 2
 
             for _ in range(self.t):
-                a = copy.deepcopy(agent)
 
                 for j, (lb, ub) in enumerate(zip(self.lower[i], self.upper[i])):
                     a.position[j] = rnd.generate_uniform_random_number(
@@ -147,4 +145,3 @@ class CI(Optimizer):
                 a.fit = function(a.position)
                 if a.fit < agent.fit:
                     agent.position = copy.deepcopy(a.position)
-                    agent.fit = copy.deepcopy(a.fit)
