@@ -78,8 +78,6 @@ class WWO(Optimizer):
     def alpha(self, alpha: float) -> None:
         if not isinstance(alpha, (float, int)):
             raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0:
-            raise e.ValueError("`alpha` should be >= 0")
 
         self._alpha = alpha
 
@@ -91,10 +89,6 @@ class WWO(Optimizer):
 
     @beta.setter
     def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta < 0:
-            raise e.ValueError("`beta` should be >= 0")
 
         self._beta = beta
 
