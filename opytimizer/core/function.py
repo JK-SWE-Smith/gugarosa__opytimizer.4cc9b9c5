@@ -78,9 +78,10 @@ class Function:
         self._name = name
 
     @property
-    def built(self) -> bool:
+    @property
+    def built(self) ->bool:
         """Indicates whether the function is built."""
-
+        """TODO: Implement this function"""
         return self._built
 
     @built.setter
