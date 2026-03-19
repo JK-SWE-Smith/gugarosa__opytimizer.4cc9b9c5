@@ -101,12 +101,6 @@ class ES(Optimizer):
             (space.n_agents, space.n_variables, space.n_dimensions)
         )
 
-        for i in range(self.n_children):
-            for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
-                    0, ub - lb, size=space.agents[i].n_dimensions
-                )
-
     def _mutate_parent(self, agent: Agent, index: int, function: Function) -> Agent:
         """Mutates a parent into a new child (eq. 2).
 
