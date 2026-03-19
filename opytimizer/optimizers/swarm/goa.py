@@ -106,8 +106,6 @@ class GOA(Optimizer):
     def l(self, l: float) -> None:
         if not isinstance(l, (float, int)):
             raise e.TypeError("`l` should be a float or integer")
-        if l < 0:
-            raise e.ValueError("`l` should be >= 0")
 
         self._l = l
 
