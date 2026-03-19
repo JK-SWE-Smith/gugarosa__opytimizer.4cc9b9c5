@@ -50,9 +50,9 @@ class ABC(Optimizer):
         logger.info("Class overrided.")
 
     @property
+    @property
     def n_trials(self) -> int:
         """Number of trial limits."""
-
         return self._n_trials
 
     @n_trials.setter
@@ -61,8 +61,6 @@ class ABC(Optimizer):
             raise e.TypeError("`n_trials` should be an integer")
         if n_trials <= 0:
             raise e.ValueError("`n_trials` should be > 0")
-
-        self._n_trials = n_trials
 
     @property
     def trial(self) -> np.ndarray:
