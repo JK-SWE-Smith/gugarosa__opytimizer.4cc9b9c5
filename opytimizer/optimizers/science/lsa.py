@@ -107,8 +107,6 @@ class LSA(Optimizer):
         if time < 0:
             raise e.ValueError("`time` should be >= 0")
 
-        self._time = time
-
     @property
     def direction(self) -> np.ndarray:
         """Array of directions."""
