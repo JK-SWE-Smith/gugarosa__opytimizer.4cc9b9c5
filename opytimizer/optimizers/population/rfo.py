@@ -63,8 +63,6 @@ class RFO(Optimizer):
         if phi < 0 or phi > 2 * np.pi:
             raise e.ValueError("`phi` should be between 0 and 2PI")
 
-        self._phi = phi
-
     @property
     def theta(self) -> float:
         """Weather condition."""
@@ -179,29 +177,6 @@ class RFO(Optimizer):
             agent.fit = function(agent.position)
 
     def update(self, space: Space, function: Function) -> None:
-        """Wraps Red Fox Optimization over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-
-        """
-
-        alpha = r.generate_uniform_random_number(0, 0.2)
-
-        for agent in space.agents:
-            self._rellocation(agent, space.best_agent, function)
-            self._noticing(agent, function, alpha)
-
-        space.agents.sort(key=lambda x: x.fit)
-
-        # Calculates the habitat's center and diameter (eq. 6 and 7)
-        habitat_center = (space.agents[0].position + space.agents[1].position) / 2
-        habitat_diameter = np.sqrt(
-            g.euclidean_distance(space.agents[0].position, space.agents[1].position)
-        )
-
-        k = r.generate_uniform_random_number()
 
         for agent in space.agents[-self.n_replacement :]:
             # If sampled number is bigger than 0.45 (eq. 8 - top)
@@ -217,3 +192,26 @@ class RFO(Optimizer):
                 )
 
             agent.clip_by_bound()
+
+        k = r.generate_uniform_random_number()
+
+        for agent in space.agents:
+            self._rellocation(agent, space.best_agent, function)
+            self._noticing(agent, function, alpha)
+
+        alpha = r.generate_uniform_random_number(0, 0.2)
+
+        space.agents.sort(key=lambda x: x.fit)
+        habitat_diameter = np.sqrt(
+            g.euclidean_distance(space.agents[0].position, space.agents[1].position)
+        )
+        """Wraps Red Fox Optimization over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+
+        """
+
+        # Calculates the habitat's center and diameter (eq. 6 and 7)
+        habitat_center = (space.agents[0].position + space.agents[1].position) / 2
