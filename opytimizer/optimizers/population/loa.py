@@ -114,9 +114,9 @@ class Lion(Agent):
         self._female = female
 
     @property
-    def pride(self) -> int:
+    @property
+    def pride(self) ->int:
         """Index of pride."""
-
         return self._pride
 
     @pride.setter
