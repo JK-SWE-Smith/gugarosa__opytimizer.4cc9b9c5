@@ -53,7 +53,7 @@ class ParetoSpace(Space):
         """
 
         for agent, data in zip(self.agents, data_points):
-            agent.position = np.expand_dims(data, -1)
+            agent.position = np.expand_dims(data, 0)
 
         self.best_agent = copy.deepcopy(self.agents[0])
 
