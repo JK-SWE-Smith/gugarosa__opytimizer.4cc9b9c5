@@ -18,7 +18,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class WWO(Optimizer):
+class WWO():
     """A WWO class, inherited from Optimizer.
 
     This is the designed class to define WWO-related
