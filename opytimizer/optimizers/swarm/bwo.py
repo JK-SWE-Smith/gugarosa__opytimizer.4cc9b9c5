@@ -92,8 +92,6 @@ class BWO(Optimizer):
         if pm < 0 or pm > 1:
             raise e.ValueError("`pm` should be between 0 and 1")
 
-        self._pm = pm
-
     def _procreating(self, x1: Agent, x2: Agent) -> Tuple[Agent, Agent]:
         """Procreates a pair of parents into offsprings (eq. 1).
 
