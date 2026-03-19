@@ -83,6 +83,7 @@ class GP(Optimizer):
         self._p_mutation = p_mutation
 
     @property
+    @property
     def p_crossover(self) -> float:
         """Probability of crossover."""
 
@@ -157,8 +158,6 @@ class GP(Optimizer):
             space: A TreeSpace object.
 
         """
-
-        fitness = [agent.fit for agent in space.agents]
 
         n_individuals = int(space.n_agents * self.p_mutation)
 
