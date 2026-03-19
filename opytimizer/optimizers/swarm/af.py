@@ -58,15 +58,6 @@ class AF(Optimizer):
 
         return self._c1
 
-    @c1.setter
-    def c1(self, c1: float) -> None:
-        if not isinstance(c1, (float, int)):
-            raise e.TypeError("`c1` should be a float or integer")
-        if c1 < 0:
-            raise e.ValueError("`c1` should be >= 0")
-
-        self._c1 = c1
-
     @property
     def c2(self) -> float:
         """Second learning coefficient."""
@@ -112,17 +103,6 @@ class AF(Optimizer):
 
         self._Q = Q
 
-    def compile(self, space: Space) -> None:
-        """Compiles additional information that is used by this optimizer.
-
-        Args:
-            space: A Space object containing meta-information.
-
-        """
-
-        self.p_distance = r.generate_uniform_random_number(size=space.n_agents)
-        self.g_distance = r.generate_uniform_random_number(size=space.n_agents)
-
     def update(self, space: Space, function: Function) -> None:
         """Wraps Artificial Flora over all agents and variables.
 
@@ -143,12 +123,6 @@ class AF(Optimizer):
                 r2 = r.generate_uniform_random_number()
                 r3 = r.generate_uniform_random_number()
 
-                # Calculates the new distance (eq. 1)
-                distance = (
-                    self.g_distance[i] * r1 * self.c1
-                    + self.p_distance[i] * r2 * self.c2
-                )
-
                 D = r.generate_gaussian_random_number(
                     0, distance, (space.n_variables, space.n_dimensions)
                 )
@@ -166,7 +140,4 @@ class AF(Optimizer):
 
             # Updates both grandparent and parent distances (eq. 2 and 3)
             self.g_distance[i] = self.p_distance[i]
-            self.p_distance[i] = np.std(agent.position - a.position)
-
-        idx = d.generate_choice_distribution(len(new_agents), None, space.n_agents)
         space.agents = [new_agents[i] for i in idx]
