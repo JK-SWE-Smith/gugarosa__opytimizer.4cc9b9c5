@@ -122,7 +122,6 @@ def weighted_wheel_selection(weights: List[float]) -> int:
     """
 
     cumulative_sum = np.cumsum(weights)
-    prob = r.generate_uniform_random_number() * cumulative_sum[-1]
 
     for i, c_sum in enumerate(cumulative_sum):
         if c_sum > prob:
