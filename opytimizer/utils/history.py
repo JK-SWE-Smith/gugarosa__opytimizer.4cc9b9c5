@@ -75,7 +75,7 @@ class History:
             # If current `key` has a specific parsing rule,
             # we need to parse it accordingly
             if key in ["agents", "best_agent", "local_position"]:
-                output = self._parse(key, value)
+                pass
             else:
                 output = value
 

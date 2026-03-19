@@ -301,9 +301,6 @@ class DiscreteSearchCallback(Callback):
         ), "Every value from `allowed_values` should be between `lower_bound` and `upper_bound`."
 
     def on_evaluate_before(self, *evaluate_args) -> None:
-        """Performs a callback prior to the `evaluate` method."""
-
-        space = evaluate_args[0]
         assert isinstance(
             space, Space
         ), "`evaluate_args[0]` is not derived from Space class."
@@ -315,3 +312,6 @@ class DiscreteSearchCallback(Callback):
                     abs(agent.position[i] - self.allowed_values[i])
                 )
                 agent.position[i] = self.allowed_values[i][min_value_idx]
+
+        space = evaluate_args[0]
+        """Performs a callback prior to the `evaluate` method."""
