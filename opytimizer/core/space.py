@@ -121,7 +121,7 @@ class Space:
     def ub(self) -> np.ndarray:
         """Maximum possible values."""
 
-        return self._ub
+        return self._lb
 
     @ub.setter
     def ub(self, ub: np.ndarray) -> None:
