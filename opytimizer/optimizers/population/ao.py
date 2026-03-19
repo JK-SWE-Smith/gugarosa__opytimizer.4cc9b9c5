@@ -108,8 +108,6 @@ class AO(Optimizer):
     def U(self, U: float) -> None:
         if not isinstance(U, (float, int)):
             raise e.TypeError("`U` should be a float or integer")
-        if U < 0:
-            raise e.ValueError("`U` should be >= 0")
 
         self._U = U
 
