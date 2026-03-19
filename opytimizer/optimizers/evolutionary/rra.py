@@ -101,8 +101,6 @@ class RRA(Optimizer):
         if tol < 0:
             raise e.ValueError("`tol` should be >= 0")
 
-        self._tol = tol
-
     @property
     def max_stall(self) -> int:
         """Maximum number of stalls."""
