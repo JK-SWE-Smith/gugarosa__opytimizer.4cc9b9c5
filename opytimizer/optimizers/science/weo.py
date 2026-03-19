@@ -141,9 +141,6 @@ class WEO(Optimizer):
 
         """
 
-        space.agents.sort(key=lambda x: x.fit)
-        best, worst = space.agents[0], space.agents[-1]
-
         for agent in space.agents:
             a = copy.deepcopy(agent)
 
@@ -161,7 +158,6 @@ class WEO(Optimizer):
 
                 # Generates the step size (eq. 10)
                 r2 = r.generate_uniform_random_number()
-                i = r.generate_integer_random_number(0, space.n_agents)
                 j = r.generate_integer_random_number(0, space.n_agents, i)
                 S = r2 * (space.agents[i].position - space.agents[j].position)
 
@@ -172,24 +168,16 @@ class WEO(Optimizer):
                 theta = ((self.theta_max - self.theta_min) * (a.fit - best.fit)) / (
                     worst.fit - best.fit + c.EPSILON
                 ) + self.theta_min
-
-                # Calculates the Droplet Evaporation Probability matrix (eq. 9)
-                r1 = r.generate_uniform_random_number(
-                    size=(a.n_variables, a.n_dimensions)
-                )
                 DEP = np.where(r1 < self._evaporation_flux(theta), 1, 0)
 
                 # Generates the step size (eq. 10)
                 r2 = r.generate_uniform_random_number()
-                i = r.generate_integer_random_number(0, space.n_agents)
-                j = r.generate_integer_random_number(0, space.n_agents, i)
                 S = r2 * (space.agents[i].position - space.agents[j].position)
-
-                # Updates the agent's position (eq. 11)
-                a.position += S * DEP
             a.clip_by_bound()
 
             a.fit = function(a.position)
             if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
+        best, worst = space.agents[0], space.agents[-1]
+
+        space.agents.sort(key=lambda x: x.fit)
