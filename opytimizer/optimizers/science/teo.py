@@ -28,30 +28,6 @@ class TEO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
-        """Initialization method.
-
-        Args:
-            params: Contains key-value parameters to the meta-heuristics.
-
-        """
-
-        logger.info("Overriding class: Optimizer -> TEO.")
-
-        super(TEO, self).__init__()
-
-        self.c1 = True
-        self.c2 = True
-
-        self.pro = 0.05
-
-        self.n_TM = 4
-        self.TM = []
-
-        self.build(params)
-
-        logger.info("Class overrided.")
-
     @property
     def c1(self) -> bool:
         """Random step size control."""
@@ -84,29 +60,11 @@ class TEO(Optimizer):
 
         return self._pro
 
-    @pro.setter
-    def pro(self, pro: float) -> None:
-        if not isinstance(pro, (float, int)):
-            raise e.TypeError("`pro` should be a float or integer")
-        if pro < 0 or pro > 1:
-            raise e.ValueError("`pro` should be between 0 and 1")
-
-        self._pro = pro
-
     @property
     def n_TM(self) -> int:
         """Size of thermal memory."""
 
         return self._n_TM
-
-    @n_TM.setter
-    def n_TM(self, n_TM: int) -> None:
-        if not isinstance(n_TM, int):
-            raise e.TypeError("`n_TM` should be an integer")
-        if n_TM <= 0:
-            raise e.ValueError("`n_TM` should be > 0")
-
-        self._n_TM = n_TM
 
     @property
     def TM(self) -> List[Agent]:
@@ -168,7 +126,6 @@ class TEO(Optimizer):
         for env in self.environment:
             # Updates the environment's position (eq. 10)
             r1 = r.generate_uniform_random_number()
-            env.position = 1 - (self.c1 + self.c2 * (1 - time)) * r1 * env.position
 
         for agent, env in zip(space.agents, self.environment):
             # Calculates the agent's beta value (eq. 8)
@@ -182,9 +139,6 @@ class TEO(Optimizer):
             r1 = r.generate_uniform_random_number()
             if r1 < self.pro:
                 idx = r.generate_integer_random_number(high=agent.n_variables)
-
-                # Resets its position (eq. 12)
-                r2 = r.generate_uniform_random_number()
                 agent.position[idx] = agent.lb[idx] + r2 * (
                     agent.ub[idx] - agent.lb[idx]
                 )
