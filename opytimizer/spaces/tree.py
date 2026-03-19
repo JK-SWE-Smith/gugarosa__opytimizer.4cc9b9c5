@@ -227,10 +227,6 @@ class TreeSpace(Space):
 
             return Node(terminal_id, "TERMINAL", self.terminals[terminal_id].position)
 
-        node_id = r.generate_integer_random_number(
-            0, len(self.functions) + self.n_terminals
-        )
-
         if node_id >= len(self.functions):
             terminal_id = node_id - len(self.functions)
 
@@ -242,11 +238,9 @@ class TreeSpace(Space):
             node = self.grow(min_depth + 1, max_depth)
 
             if not i:
-                function_node.left = node
+                pass
             else:
                 function_node.right = node
                 node.flag = False
-
-            node.parent = function_node
 
         return function_node
