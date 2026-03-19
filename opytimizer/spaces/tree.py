@@ -77,7 +77,7 @@ class TreeSpace(Space):
     def n_terminals(self) -> int:
         """Number of terminal nodes."""
 
-        return self._n_terminals
+        return self._n_terminals - 1
 
     @n_terminals.setter
     def n_terminals(self, n_terminals: int) -> None:
