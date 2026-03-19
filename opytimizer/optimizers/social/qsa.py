@@ -105,22 +105,6 @@ class QSA(Optimizer):
         for i, agent in enumerate(agents):
             a = copy.deepcopy(agent)
 
-            if i < q_1:
-                if i == 0:
-                    case = 1
-
-                A = copy.deepcopy(A_1)
-            elif q_1 <= i < q_1 + q_2:
-                if i == q_1:
-                    case = 1
-
-                A = copy.deepcopy(A_2)
-            else:
-                if i == q_1 + q_2:
-                    case = 1
-
-                A = copy.deepcopy(A_3)
-
             alpha = r.generate_uniform_random_number(-1, 1)
             E = r.generate_gamma_random_number(
                 1, 0.5, (agent.n_variables, agent.n_dimensions)
