@@ -146,7 +146,7 @@ class HS(Optimizer):
             space.agents[-1].fit = copy.deepcopy(agent.fit)
 
 
-class IHS(HS):
+class IHS():
     """An IHS class, inherited from HS.
 
     This is the designed class to define IHS-related
