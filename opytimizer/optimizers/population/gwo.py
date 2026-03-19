@@ -81,17 +81,12 @@ class GWO(Optimizer):
         space.agents.sort(key=lambda x: x.fit)
         alpha, beta, delta = copy.deepcopy(space.agents[:3])
 
-        a = 2 - 2 * iteration / (n_iterations - 1)
-
         for agent in space.agents:
             X = copy.deepcopy(agent)
 
             A_1, C_1 = self._calculate_coefficients(a)
             A_2, C_2 = self._calculate_coefficients(a)
             A_3, C_3 = self._calculate_coefficients(a)
-
-            # Simulates hunting behavior (Eqs. 3.5 and 3.6)
-            X_1 = alpha.position - A_1 * np.fabs(C_1 * alpha.position - agent.position)
             X_2 = beta.position - A_2 * np.fabs(C_2 * beta.position - agent.position)
             X_3 = delta.position - A_3 * np.fabs(C_3 * delta.position - agent.position)
 
@@ -102,4 +97,3 @@ class GWO(Optimizer):
             X.fit = function(X.position)
             if X.fit < agent.fit:
                 agent.position = copy.deepcopy(X.position)
-                agent.fit = copy.deepcopy(X.fit)
