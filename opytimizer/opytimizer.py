@@ -138,7 +138,9 @@ class Opytimizer:
         return self._total_iterations
 
     @total_iterations.setter
+    @total_iterations.setter
     def total_iterations(self, total_iterations: int) -> None:
+        """TODO: Implement this function"""
         if not isinstance(total_iterations, int):
             raise e.TypeError("`total_iterations` should be an integer")
         if total_iterations < 0:
