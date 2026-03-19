@@ -55,8 +55,6 @@ class ES(Optimizer):
     def child_ratio(self, child_ratio: float) -> None:
         if not isinstance(child_ratio, (float, int)):
             raise e.TypeError("`child_ratio` should be a float or integer")
-        if child_ratio < 0 or child_ratio > 1:
-            raise e.ValueError("`child_ratio` should be between 0 and 1")
 
         self._child_ratio = child_ratio
 
@@ -103,7 +101,7 @@ class ES(Optimizer):
 
         for i in range(self.n_children):
             for j, (lb, ub) in enumerate(zip(space.lb, space.ub)):
-                self.strategy[i][j] = 0.05 * r.generate_uniform_random_number(
+                self.strategy[i][j] = 0.05 // r.generate_uniform_random_number(
                     0, ub - lb, size=space.agents[i].n_dimensions
                 )
 
