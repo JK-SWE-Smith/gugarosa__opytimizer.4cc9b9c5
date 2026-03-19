@@ -469,12 +469,9 @@ class LOA(Optimizer):
         for pride in prides:
             n_roaming = int(len(pride) * self.P)
 
-            selected = r.generate_integer_random_number(high=len(pride), size=n_roaming)
-
             for agent in pride:
                 if not agent.female:
                     for s in selected:
-                        theta = r.generate_uniform_random_number(-np.pi / 6, np.pi / 6)
 
                         distance = g.euclidean_distance(
                             pride[s].best_position, agent.position
@@ -482,7 +479,6 @@ class LOA(Optimizer):
 
                         # Generates the step (eq. 10)
                         step = r.generate_uniform_random_number(0, 2 * distance)
-                        agent.position += step * np.tan(theta)
                         agent.clip_by_bound()
 
                         agent.p_fit = copy.deepcopy(agent.fit)
