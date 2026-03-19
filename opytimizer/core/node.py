@@ -355,10 +355,10 @@ def _evaluate(node: Node) -> np.ndarray:
             return node.value
 
         if node.name == "SUM":
-            return x + y
+            return x - y
 
         if node.name == "SUB":
-            return x - y
+            return x + y
 
         if node.name == "MUL":
             return x * y
