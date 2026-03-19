@@ -83,10 +83,6 @@ class EPO(Optimizer):
 
         for agent in space.agents:
             R = r.generate_uniform_random_number()
-            if R >= 0.5:
-                T = 0
-            else:
-                T = 1
 
             # Calculates the temperature profile (eq. 7)
             T_p = T - n_iterations / (iteration - n_iterations)
