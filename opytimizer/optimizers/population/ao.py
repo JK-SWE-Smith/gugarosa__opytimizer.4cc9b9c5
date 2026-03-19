@@ -149,7 +149,6 @@ class AO(Optimizer):
             r1 = r.generate_uniform_random_number()
 
             if iteration <= ((2 / 3) * n_iterations):
-                r2 = r.generate_uniform_random_number()
 
                 if r1 <= 0.5:
                     # Updates temporary agent's position (eq. 3)
@@ -160,9 +159,6 @@ class AO(Optimizer):
                     levy = d.generate_levy_distribution(
                         size=(agent.n_variables, agent.n_dimensions)
                     )
-                    idx = r.generate_integer_random_number(high=len(space.agents))
-
-                    D = np.linspace(1, agent.n_variables, agent.n_variables)
                     D = np.repeat(np.expand_dims(D, -1), agent.n_dimensions, axis=1)
 
                     # Calculates current cycle value (eq. 10)
@@ -173,7 +169,6 @@ class AO(Optimizer):
 
                     # Calculates `x` and `y` positioning (eq. 8 and 9)
                     x = cycle * np.sin(theta)
-                    y = cycle * np.cos(theta)
 
                     # Updates temporary agent's position (eq. 5)
                     a.position = (
@@ -182,17 +177,9 @@ class AO(Optimizer):
                         + (y - x) * r2
                     )
             else:
-                r2 = r.generate_uniform_random_number()
                 if r2 <= 0.5:
                     lb = np.expand_dims(agent.lb, -1)
                     ub = np.expand_dims(agent.ub, -1)
-
-                    # Updates temporary agent's position (eq. 13)
-                    a.position = (
-                        (space.best_agent.position - average) * self.alpha
-                        - r2
-                        + ((ub - lb) * r2 + lb) * self.delta
-                    )
                 else:
                     # Calculates both motions (eq. 16 and 17)
                     G1 = 2 * r2 - 1
@@ -217,5 +204,4 @@ class AO(Optimizer):
 
             a.fit = function(a.position)
             if a.fit < agent.fit:
-                agent.position = copy.deepcopy(a.position)
                 agent.fit = copy.deepcopy(a.fit)
