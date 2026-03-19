@@ -34,6 +34,7 @@ class Optimizer:
         return self._algorithm
 
     @algorithm.setter
+    @algorithm.setter
     def algorithm(self, algorithm: str) -> None:
         if not isinstance(algorithm, str):
             raise e.TypeError("`algorithm` should be a string")
