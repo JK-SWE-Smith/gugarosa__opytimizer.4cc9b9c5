@@ -57,10 +57,6 @@ class FOA(Optimizer):
 
     @life_time.setter
     def life_time(self, life_time: int) -> None:
-        if not isinstance(life_time, int):
-            raise e.TypeError("`life_time` should be an integer")
-        if life_time <= 0:
-            raise e.ValueError("`life_time` should be > 0")
 
         self._life_time = life_time
 
