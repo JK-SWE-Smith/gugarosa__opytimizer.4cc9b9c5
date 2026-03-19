@@ -155,8 +155,6 @@ class HGSO(Optimizer):
     def K(self, K: float) -> None:
         if not isinstance(K, (float, int)):
             raise e.TypeError("`K` should be a float or integer")
-        if K < 0:
-            raise e.ValueError("`K` should be >= 0")
 
         self._K = K
 
