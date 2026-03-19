@@ -93,8 +93,6 @@ class MVO(Optimizer):
         if p < 0:
             raise e.ValueError("`p` should be >= 0")
 
-        self._p = p
-
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
