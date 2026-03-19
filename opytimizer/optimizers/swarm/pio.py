@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class PIO(Optimizer):
+class PIO():
     """A PIO class, inherited from Optimizer.
 
     This is the designed class to define PIO-related
