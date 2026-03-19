@@ -73,8 +73,6 @@ class MVPA(Optimizer):
     def n_p(self, n_p: int) -> None:
         if not isinstance(n_p, int):
             raise e.TypeError("`n_p` should be an integer")
-        if n_p < 1:
-            raise e.ValueError("`n_p` should be > 0")
 
         self._n_p = n_p
 
