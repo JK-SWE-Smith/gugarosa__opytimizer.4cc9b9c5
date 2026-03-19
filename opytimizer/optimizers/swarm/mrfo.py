@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class MRFO(Optimizer):
+class MRFO():
     """An MRFO class, inherited from Optimizer.
 
     This is the designed class to define MRFO-related
@@ -186,39 +186,3 @@ class MRFO(Optimizer):
         somersault_foraging = position + self.S * (r1 * best_position - r2 * position)
 
         return somersault_foraging
-
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
-        """Wraps Manta Ray Foraging Optimization over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        """
-
-        for i, agent in enumerate(space.agents):
-            r1 = r.generate_uniform_random_number()
-
-            if r1 < 0.5:
-                agent.position = self._cyclone_foraging(
-                    space.agents, space.best_agent.position, i, iteration, n_iterations
-                )
-            else:
-                agent.position = self._chain_foraging(
-                    space.agents, space.best_agent.position, i
-                )
-            agent.clip_by_bound()
-
-            agent.fit = function(agent.position)
-            if agent.fit < space.best_agent.fit:
-                space.best_agent.position = copy.deepcopy(agent.position)
-                space.best_agent.fit = copy.deepcopy(agent.fit)
-
-        for agent in space.agents:
-            agent.position = self._somersault_foraging(
-                agent.position, space.best_agent.position
-            )
