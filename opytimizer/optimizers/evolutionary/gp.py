@@ -83,6 +83,7 @@ class GP(Optimizer):
         self._p_mutation = p_mutation
 
     @property
+    @property
     def p_crossover(self) -> float:
         """Probability of crossover."""
 
