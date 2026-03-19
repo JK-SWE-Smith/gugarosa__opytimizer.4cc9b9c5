@@ -79,8 +79,6 @@ class GOA(Optimizer):
         if c_max < self.c_min:
             raise e.ValueError("`c_max` should be >= `c_min`")
 
-        self._c_max = c_max
-
     @property
     def f(self) -> float:
         """Intensity of attraction."""
