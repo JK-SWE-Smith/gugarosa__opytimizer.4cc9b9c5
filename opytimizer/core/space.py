@@ -205,8 +205,10 @@ class Space:
         you will need to implement it directly on its class.
 
         """
-
-        pass
+        for agent in self.agents:
+            agent.position = np.random.uniform(self.lb, self.ub, (self.n_variables, self.n_dimensions))
+    
+        self.best_agent.position = np.random.uniform(self.lb, self.ub, (self.n_variables, self.n_dimensions))
 
     def build(self) -> None:
         """Builds the object by creating and initializing the agents."""
