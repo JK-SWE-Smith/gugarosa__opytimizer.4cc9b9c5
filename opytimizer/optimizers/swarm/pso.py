@@ -180,7 +180,7 @@ class PSO(Optimizer):
             agent.position += self.velocity[i]
 
 
-class AIWPSO(PSO):
+class AIWPSO():
     """An AIWPSO class, inherited from PSO.
 
     This is the designed class to define AIWPSO-related
