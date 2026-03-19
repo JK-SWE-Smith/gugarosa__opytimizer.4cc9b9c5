@@ -104,8 +104,6 @@ class WDO(Optimizer):
     def c(self, c: float) -> None:
         if not isinstance(c, (float, int)):
             raise e.TypeError("`c` should be a float or integer")
-        if c < 0:
-            raise e.ValueError("`c` should be >= 0")
 
         self._c = c
 
