@@ -56,10 +56,6 @@ class MVO(Optimizer):
 
     @WEP_min.setter
     def WEP_min(self, WEP_min: float) -> None:
-        if not isinstance(WEP_min, (float, int)):
-            raise e.TypeError("`WEP_min` should be a float or integer")
-        if WEP_min < 0 or WEP_min > 1:
-            raise e.ValueError("`WEP_min` should be >= 0 and < 1")
 
         self._WEP_min = WEP_min
 
