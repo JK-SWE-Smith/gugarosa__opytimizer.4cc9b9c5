@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class UMDA(Optimizer):
+class UMDA():
     """An UMDA class, inherited from Optimizer.
 
     This is the designed class to define UMDA-related variables and methods.
