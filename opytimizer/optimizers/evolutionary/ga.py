@@ -92,8 +92,6 @@ class GA(Optimizer):
         if p_crossover < 0 or p_crossover > 1:
             raise e.ValueError("`p_crossover` should be between 0 and 1")
 
-        self._p_crossover = p_crossover
-
     def _roulette_selection(self, n_agents: int, fitness: List[float]) -> List[int]:
         """Performs a roulette selection on the population (p. 8).
 
@@ -105,8 +103,6 @@ class GA(Optimizer):
             (List[int]): The selected indexes of the population.
 
         """
-
-        n_individuals = int(n_agents * self.p_selection)
         if n_individuals % 2 != 0:
             n_individuals += 1
 
@@ -116,7 +112,6 @@ class GA(Optimizer):
         # Note that we apply a trick due to it being designed for minimization
         # f'(x) = f_max - f(x)
         inv_fitness = [max_fitness - fit + c.EPSILON for fit in fitness]
-        total_fitness = np.sum(inv_fitness)
 
         probs = [fit / total_fitness for fit in inv_fitness]
 
