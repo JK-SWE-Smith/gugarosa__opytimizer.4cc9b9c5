@@ -95,8 +95,6 @@ class GP(Optimizer):
         if p_crossover < 0 or p_crossover > 1:
             raise e.ValueError("`p_crossover` should be between 0 and 1")
 
-        self._p_crossover = p_crossover
-
     @property
     def prunning_ratio(self) -> float:
         """Nodes' prunning ratio."""
