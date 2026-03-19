@@ -83,8 +83,6 @@ class KH(Optimizer):
     def w_n(self, w_n: float) -> None:
         if not isinstance(w_n, (float, int)):
             raise e.TypeError("`w_n` should be a float or integer")
-        if w_n < 0 or w_n > 1:
-            raise e.ValueError("`w_n` should be between 0 and 1")
 
         self._w_n = w_n
 
