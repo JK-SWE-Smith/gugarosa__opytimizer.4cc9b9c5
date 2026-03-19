@@ -74,8 +74,6 @@ class SCA(Optimizer):
             raise e.TypeError("`r_max` should be a float or integer")
         if r_max < 0:
             raise e.ValueError("`r_max` should be >= 0")
-        if r_max < self.r_min:
-            raise e.ValueError("`r_max` should be >= `r_min`")
 
         self._r_max = r_max
 
@@ -84,15 +82,6 @@ class SCA(Optimizer):
         """Loudness parameter."""
 
         return self._a
-
-    @a.setter
-    def a(self, a: float) -> None:
-        if not isinstance(a, (float, int)):
-            raise e.TypeError("`a` should be a float or integer")
-        if a < 0:
-            raise e.ValueError("`a` should be >= 0")
-
-        self._a = a
 
     def _update_position(
         self,
@@ -129,30 +118,3 @@ class SCA(Optimizer):
             )
 
         return new_position
-
-    def update(self, space: Space, iteration: int, n_iterations: int) -> None:
-        """Wraps Sine Cosine Algorithm over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        """
-
-        # Adaptively changing the r1 parameter, which controls the next position's region
-        r1 = self.a - (iteration * self.a / n_iterations)
-
-        # The r2 parameter defines how far the movement should be
-        r2 = r.generate_uniform_random_number(0, 2 * np.pi)
-
-        # A random weight for emphasizing or deemphasizing the movement
-        r3 = r.generate_uniform_random_number(self.r_min, self.r_max)
-
-        # A random number to decide whether sine or cosine should be used
-        r4 = r.generate_uniform_random_number()
-
-        for agent in space.agents:
-            agent.position = self._update_position(
-                agent.position, space.best_agent.position, r1, r2, r3, r4
-            )
