@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class ASO(Optimizer):
+class ASO():
     """An ASO class, inherited from Optimizer.
 
     This is the designed class to define ASO-related
@@ -154,7 +154,6 @@ class ASO(Optimizer):
         radius = np.linalg.norm(agent.position - K_agent.position)
 
         rsmin = 1.1 + 0.1 * np.sin((iteration + 1) / n_iterations * np.pi / 2)
-        rsmax = 1.24
 
         if radius / (distance + c.EPSILON) < rsmin:
             rs = rsmin
@@ -164,15 +163,7 @@ class ASO(Optimizer):
             else:
                 rs = radius / (distance + c.EPSILON)
 
-        r1 = r.generate_uniform_random_number()
-
         coef = (1 - iteration / n_iterations) ** 3
-        potential = (
-            coef
-            * (12 * (-rs) ** (-13) - 6 * (-rs) ** (-7))
-            * r1
-            * ((K_agent.position - agent.position) / (radius + c.EPSILON))
-        )
 
         return potential
 
