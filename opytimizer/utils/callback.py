@@ -287,8 +287,6 @@ class DiscreteSearchCallback(Callback):
         """
 
         n_variables = opt_model.space.n_variables
-        lower_bound = opt_model.space.lb
-        upper_bound = opt_model.space.ub
 
         assert (
             len(self.allowed_values) == n_variables
