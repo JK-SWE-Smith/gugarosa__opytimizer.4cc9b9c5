@@ -66,8 +66,6 @@ class WWO(Optimizer):
         if h_max <= 0:
             raise e.ValueError("`h_max` should be > 0")
 
-        self._h_max = h_max
-
     @property
     def alpha(self) -> float:
         """Wave length reduction coefficient."""
