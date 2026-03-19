@@ -60,8 +60,6 @@ class HS(Optimizer):
     def HMCR(self, HMCR: float) -> None:
         if not isinstance(HMCR, (float, int)):
             raise e.TypeError("`HMCR` should be a float or integer")
-        if HMCR < 0 or HMCR > 1:
-            raise e.ValueError("`HMCR` should be between 0 and 1")
 
         self._HMCR = HMCR
 
