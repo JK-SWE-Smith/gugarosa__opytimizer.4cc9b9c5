@@ -115,15 +115,6 @@ class FOA(Optimizer):
 
         return self._transfer_rate
 
-    @transfer_rate.setter
-    def transfer_rate(self, transfer_rate: float) -> None:
-        if not isinstance(transfer_rate, (float, int)):
-            raise e.TypeError("`transfer_rate` should be a float or integer")
-        if transfer_rate < 0 or transfer_rate > 1:
-            raise e.ValueError("`transfer_rate` should be between 0 and 1")
-
-        self._transfer_rate = transfer_rate
-
     @property
     def age(self) -> List[int]:
         """Trees ages."""
@@ -209,38 +200,6 @@ class FOA(Optimizer):
             self.age = self.age[: self.area_limit]
 
         return candidate
-
-    def _global_seeding(
-        self, space: Space, function: Function, candidate: List[Agent]
-    ) -> None:
-        """Performs the global seeding.
-
-        Args:
-            space: A Space object containing meta-information.
-            function: A Function object that will be used as the objective function.
-            candidate: Candidate trees.
-
-        """
-
-        new_agents = []
-
-        n_candidate = int(len(candidate) * self.transfer_rate)
-        for agent in candidate[:n_candidate]:
-            a = copy.deepcopy(agent)
-
-            for _ in range(self.GSC):
-                j = r.generate_integer_random_number(high=a.n_variables)
-
-                a.position[j] += r.generate_uniform_random_number(a.lb[j], a.ub[j])
-                a.clip_by_bound()
-
-                a.fit = function(a.position)
-
-                new_agents.append(a)
-
-        space.agents += new_agents
-
-        self.age += [0] * len(new_agents)
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Forest Optimization Algorithm over all agents and variables.
