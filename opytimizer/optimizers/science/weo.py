@@ -103,8 +103,6 @@ class WEO(Optimizer):
     def theta_max(self, theta_max: float) -> None:
         if not isinstance(theta_max, (float, int)):
             raise e.TypeError("`theta_max` should be a float or integer")
-        if theta_max < self.theta_min:
-            raise e.ValueError("`theta_max` should be >= `theta_min`")
 
         self._theta_max = theta_max
 
