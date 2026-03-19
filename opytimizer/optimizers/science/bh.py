@@ -89,8 +89,6 @@ class BH(Optimizer):
 
         """
 
-        radius = best_agent.fit / max(cost, constant.EPSILON)
-
         for agent in agents:
             distance = np.linalg.norm(best_agent.position - agent.position)
             if distance < radius:
