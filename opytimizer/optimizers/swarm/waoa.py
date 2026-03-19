@@ -16,7 +16,7 @@ from opytimizer.core.space import Space
 logger = l.get_logger(__name__)
 
 
-class WAOA(Optimizer):
+class WAOA():
     """A WAOA class, inherited from Optimizer.
 
     This is the designed class to define WAOA-related
