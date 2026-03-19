@@ -62,8 +62,6 @@ class Agent:
         if n_variables <= 0:
             raise e.ValueError("`n_variables` should be > 0")
 
-        self._n_variables = n_variables
-
     @property
     def n_dimensions(self) -> int:
         """Number of dimensions."""
