@@ -107,7 +107,7 @@ class MVPA(Optimizer):
 
         return sorted(agents[start:end], key=lambda x: x.fit)
 
-    def update(self, space: Space, function: Function) -> None:
+    def update(self, space: Space, function: Function) ->None:
         """Wraps Most Valuable Player Algorithm over all agents and variables.
 
         Args:
@@ -115,41 +115,31 @@ class MVPA(Optimizer):
             function: A Function object that will be used as the objective function.
 
         """
-
-        for i in range(self.n_teams):
-            team_i = self._get_agents_from_team(space.agents, i)
-            franchise_i = copy.deepcopy(team_i[0])
-            fitness_i = np.mean([agent.fit for agent in team_i])
-
-            j = r.generate_integer_random_number(0, self.n_teams, i)
-            team_j = self._get_agents_from_team(space.agents, j)
-            franchise_j = copy.deepcopy(team_j[0])
-            fitness_j = np.mean([agent.fit for agent in team_j])
-
-            for agent in team_i:
-                a = copy.deepcopy(agent)
-
-                r1 = r.generate_uniform_random_number()
-                r2 = r.generate_uniform_random_number()
-                r3 = r.generate_uniform_random_number()
-
-                # Updates temporary agent's position (eq. 9)
-                a.position += r1 * (franchise_i.position - a.position) + 2 * r1 * (
-                    space.best_agent.position - a.position
-                )
-
-                # Calculates the probability of team `i` beating team `j` (eq. 16)
-                Pr = 1 - fitness_i / (fitness_i + fitness_j + c.EPSILON)
-
-                if r2 < Pr:
-                    # Updates temporary agent's position (eq. 17)
-                    a.position += r3 * (a.position - franchise_j.position)
-                else:
-                    # Updates temporary agent's position (eq. 18)
-                    a.position += r3 * (franchise_j.position - a.position)
-                a.clip_by_bound()
-
-                a.fit = function(a.position)
-                if a.fit < agent.fit:
-                    agent.position = copy.deepcopy(a.position)
-                    agent.fit = copy.deepcopy(a.fit)
+        # For each team
+        for t in range(self.n_teams):
+            # Get agents from this team, sorted by fitness (best first)
+            team_agents = self._get_agents_from_team(space.agents, t)
+        
+            # The first agent is the MVP (most valuable player)
+            mvp = team_agents[0]
+        
+            # Update other agents in the team based on their position relative to the MVP
+            for agent in team_agents[1:]:
+                for j in range(agent.n_variables):
+                    # Calculate new position using random movement towards MVP
+                    r1 = r.generate_uniform_random_number()
+                    r2 = r.generate_uniform_random_number()
+                
+                    # Update position based on MVP with random exploration
+                    new_position = agent.position[j] + r1 * (mvp.position[j] - agent.position[j]) + r2 * (r.generate_uniform_random_number() - 0.5)
+                
+                    # Check bounds
+                    if new_position < space.lower_bound[j]:
+                        new_position = space.lower_bound[j]
+                    elif new_position > space.upper_bound[j]:
+                        new_position = space.upper_bound[j]
+                
+                    agent.position[j] = new_position
+            
+                # Update agent fitness
+                agent.fit = function(agent.position)
