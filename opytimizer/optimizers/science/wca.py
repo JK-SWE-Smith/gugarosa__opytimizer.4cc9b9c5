@@ -131,8 +131,6 @@ class WCA(Optimizer):
                 distance = np.linalg.norm(best_agent.position - agents[j].position)
                 if distance < self.d_max:
                     if i == 0:
-                        # Updates position (eq. 12)
-                        r1 = r.generate_gaussian_random_number(1, agents[j].n_variables)
                         agents[j].position = best_agent.position + np.sqrt(0.1) * r1
                     else:
                         # Updates position (eq. 11)
