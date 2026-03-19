@@ -71,9 +71,9 @@ class HGSO(Optimizer):
         self._n_clusters = n_clusters
 
     @property
-    def l1(self) -> float:
+    @property
+    def l1(self) ->float:
         """Henry's coefficient constant."""
-
         return self._l1
 
     @l1.setter
