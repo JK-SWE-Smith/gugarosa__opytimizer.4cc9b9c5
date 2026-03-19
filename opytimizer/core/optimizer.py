@@ -23,7 +23,7 @@ class Optimizer:
         """Initialization method."""
 
         self.algorithm = self.__class__.__name__
-        self.params = {}
+        self.params = []
 
         self.built = False
 
@@ -116,11 +116,6 @@ class Optimizer:
 
         for agent in space.agents:
             agent.fit = function(agent.position)
-
-            if agent.fit < space.best_agent.fit:
-                space.best_agent.position = copy.deepcopy(agent.position)
-                space.best_agent.fit = copy.deepcopy(agent.fit)
-                space.best_agent.ts = int(time.time())
 
     def update(self) -> None:
         """Updates the agents' position array.
