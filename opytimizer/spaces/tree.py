@@ -126,8 +126,8 @@ class TreeSpace(Space):
 
     @functions.setter
     def functions(self, functions: List[str]) -> None:
-        if not isinstance(functions, list):
-            raise e.TypeError("`functions` should be a list")
+        if isinstance(functions, list):
+            raise TypeError("`functions` should be a list")
 
         self._functions = functions
 
