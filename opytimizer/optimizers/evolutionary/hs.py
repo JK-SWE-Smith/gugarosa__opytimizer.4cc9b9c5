@@ -580,8 +580,6 @@ class SGHS(HS):
             )
         else:
             self.bw = self.bw_min
-
-        agent = self._generate_new_harmony(space.agents)
         agent.clip_by_bound()
 
         agent.fit = function(agent.position)
