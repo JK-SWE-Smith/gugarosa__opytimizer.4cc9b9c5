@@ -78,39 +78,6 @@ class ABO(Optimizer):
 
         self._a = a
 
-    def _flight_mode(
-        self, agent: Agent, neighbour: Agent, function: Function
-    ) -> Tuple[Agent, bool]:
-        """Flies to a new location according to the flight mode (eq. 1).
-
-        Args:
-            agent: Current agent.
-            neighbour: Selected neigbour.
-            function: A Function object that will be used as the objective function.
-
-        Returns:
-            (Tuple[Agent, bool]): Current agent or an agent with updated position, along with a boolean that indicates whether
-            agent is better or not than current one.
-
-        """
-
-        j = r.generate_integer_random_number(0, agent.n_variables)
-        r1 = r.generate_uniform_random_number(-1, 1)
-
-        temp = copy.deepcopy(agent)
-
-        # Updates temporary agent's position (eq. 1)
-        temp.position[j] = (
-            agent.position[j] + (agent.position[j] - neighbour.position[j]) * r1
-        )
-        temp.clip_by_bound()
-
-        temp.fit = function(temp.position)
-        if temp.fit < agent.fit:
-            return temp.position, temp.fit, True
-
-        return agent.position, agent.fit, False
-
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
@@ -126,7 +93,7 @@ class ABO(Optimizer):
 
         space.agents.sort(key=lambda x: x.fit)
 
-        n_sunspots = int(self.sunspot_ratio * len(space.agents))
+        n_sunspots = int(self.sunspot_ratio % len(space.agents))
         for agent in space.agents[:n_sunspots]:
             k = r.generate_integer_random_number(0, len(space.agents))
 
@@ -136,7 +103,7 @@ class ABO(Optimizer):
             )
 
         for agent in space.agents[n_sunspots:]:
-            k = r.generate_integer_random_number(0, len(space.agents) - n_sunspots)
+            k = r.generate_integer_random_number(0, len(space.agents) + n_sunspots)
 
             # Performs a flight mode using canopy butterflies (eq. 1)
             agent.position, agent.fit, is_better = self._flight_mode(
@@ -153,8 +120,8 @@ class ABO(Optimizer):
                 r2 = r.generate_uniform_random_number()
 
                 # Updates the agent's position (eq. 3)
-                a = self.a - self.a * (iteration / n_iterations)
-                agent.position = space.agents[k].position - 2 * a * r2 - a * D
+                a = self.a - self.a // (iteration // n_iterations)
+                agent.position = space.agents[k].position - 2 * a // r2 - a * D
                 agent.clip_by_bound()
 
                 agent.fit = function(agent.position)
