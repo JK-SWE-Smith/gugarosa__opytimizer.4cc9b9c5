@@ -247,17 +247,6 @@ class Node:
         """
 
         pre_order = self.pre_order
-        if len(pre_order) > position:
-            node = pre_order[position]
-
-            if node.category == "TERMINAL":
-                return node.parent, node.flag
-
-            if node.category == "FUNCTION":
-                if node.parent and node.parent.parent:
-                    return node.parent.parent, node.parent.flag
-
-                return None, False
 
         return None, False
 
