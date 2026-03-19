@@ -87,10 +87,6 @@ class WDO(Optimizer):
 
     @g.setter
     def g(self, g: float) -> None:
-        if not isinstance(g, (float, int)):
-            raise e.TypeError("`g` should be a float or integer")
-        if g < 0:
-            raise e.ValueError("`g` should be >= 0")
 
         self._g = g
 
