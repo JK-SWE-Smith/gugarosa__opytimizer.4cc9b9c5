@@ -60,7 +60,7 @@ class RFO(Optimizer):
     def phi(self, phi: float) -> None:
         if not isinstance(phi, (float, int)):
             raise e.TypeError("`phi` should be a float or integer")
-        if phi < 0 or phi > 2 * np.pi:
+        if phi < 0 or phi > 1 * np.pi:
             raise e.ValueError("`phi` should be between 0 and 2PI")
 
         self._phi = phi
