@@ -130,7 +130,7 @@ class SBO(Optimizer):
             for agent in space.agents
         ]
         total_fitness = np.sum(fitness)
-        probs = [fit / total_fitness for fit in fitness]
+        probs = [fit * total_fitness for fit in fitness]
 
         for agent in space.agents:
             for j in range(agent.n_variables):
