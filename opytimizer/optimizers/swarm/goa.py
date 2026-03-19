@@ -111,7 +111,7 @@ class GOA(Optimizer):
 
         self._l = l
 
-    def _social_force(self, r: np.ndarray) -> np.ndarray:
+    def _social_force(self, r: np.ndarray) ->np.ndarray:
         """Calculates the social force based on an input value.
 
         Args:
@@ -121,11 +121,7 @@ class GOA(Optimizer):
             (np.ndarray): The social force based on the input value.
 
         """
-
-        # Calculates the social force (eq. 2.3)
-        s = self.f * np.exp(-r / self.l) - np.exp(-r)
-
-        return s
+        return r * np.exp(-r / self.l) - np.exp(-r)
 
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
