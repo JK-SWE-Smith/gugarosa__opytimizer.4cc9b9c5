@@ -55,8 +55,6 @@ class MFO(Optimizer):
     def b(self, b: float) -> None:
         if not isinstance(b, (float, int)):
             raise e.TypeError("`b` should be a float or integer")
-        if b < 0:
-            raise e.ValueError("`b` should be >= 0")
 
         self._b = b
 
@@ -69,34 +67,35 @@ class MFO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
-
-        flames = copy.deepcopy(space.agents)
-        flames.sort(key=lambda x: x.fit)
-
-        # Calculates the number of flames (eq. 3.14)
-        n_flames = int(len(flames) - iteration * ((len(flames) - 1) / n_iterations)) - 1
-
-        r = -1 + iteration * (-1 / n_iterations)
-
-        for i, agent in enumerate(space.agents):
-            for j in range(agent.n_variables):
-                t = rnd.generate_uniform_random_number(r, 1)
-
-                if i < n_flames:
-                    # Calculates the distance (eq. 3.13)
-                    D = np.fabs(flames[i].position[j] - agent.position[j])
-
-                    # Updates current agent's position (eq. 3.12)
-                    agent.position[j] = (
-                        D * np.exp(self.b * t) * np.cos(2 * np.pi * t)
-                        + flames[i].position[j]
-                    )
-                else:
-                    # Calculates the distance (eq. 3.13)
-                    D = np.fabs(flames[0].position[j] - agent.position[j])
-
-                    # Updates current agent's position (eq. 3.12)
-                    agent.position[j] = (
-                        D * np.exp(self.b * t) * np.cos(2 * np.pi * t)
-                        + flames[0].position[j]
-                    )
+        n_agents = len(space.agents)
+    
+        # Calculate the number of flames (decreases from n_agents to 1)
+        n_flames = round(n_agents - iteration * (n_agents - 1) / n_iterations)
+        n_flames = max(1, n_flames)
+    
+        # Sort agents by fitness (assuming minimization: lower is better)
+        sorted_agents = sorted(space.agents, key=lambda x: x.fit)
+    
+        # Get the bounds
+        lower_bound = space.lower_bound
+        upper_bound = space.upper_bound
+    
+        # Update each moth
+        for i, moth in enumerate(sorted_agents):
+            # Determine which flame to follow
+            flame_idx = min(i, n_flames - 1)
+            flame = sorted_agents[flame_idx]
+        
+            # Update position for each dimension
+            for j in range(moth.n_variables):
+                # Calculate distance between moth and flame
+                D = abs(flame.position[j] - moth.position[j])
+            
+                # Random parameter t in [-1, 1]
+                t = rnd.generate_uniform_random_number(-1, 1)
+            
+                # Logarithmic spiral update: M_i = F_j + D * e^(b*t) * cos(2*pi*t)
+                moth.position[j] = flame.position[j] + D * np.exp(self.b * t) * np.cos(2 * np.pi * t)
+        
+            # Clip to bounds
+            moth.position = np.clip(moth.position, lower_bound, upper_bound)
