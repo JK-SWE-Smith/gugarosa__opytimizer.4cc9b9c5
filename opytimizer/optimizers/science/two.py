@@ -106,10 +106,6 @@ class TWO(Optimizer):
 
     @alpha.setter
     def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0.9 or alpha > 1:
-            raise e.ValueError("`alpha` should be between 0.9 and 1")
 
         self._alpha = alpha
 
