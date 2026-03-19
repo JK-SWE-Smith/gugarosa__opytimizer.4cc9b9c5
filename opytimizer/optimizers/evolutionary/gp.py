@@ -123,7 +123,7 @@ class GP(Optimizer):
 
         """
 
-        prunned_nodes = int(n_nodes * (1 - self.prunning_ratio))
+        prunned_nodes = int(n_nodes * self.prunning_ratio)
         if prunned_nodes <= 2:
             return 2
 
