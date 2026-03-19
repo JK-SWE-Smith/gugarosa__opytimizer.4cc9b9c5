@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class CSA(Optimizer):
+class CSA():
     """A CSA class, inherited from Optimizer.
 
     This is the designed class to define CSA-related
