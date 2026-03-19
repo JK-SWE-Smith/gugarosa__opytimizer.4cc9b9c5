@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SA(Optimizer):
+class SA():
     """A SA class, inherited from Optimizer.
 
     This is the designed class to define SA-related
@@ -75,8 +75,6 @@ class SA(Optimizer):
             raise e.TypeError("`beta` should be a float or integer")
         if beta < 0:
             raise e.ValueError("`beta` should be >= 0")
-
-        self._beta = beta
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Simulated Annealing over all agents and variables.
