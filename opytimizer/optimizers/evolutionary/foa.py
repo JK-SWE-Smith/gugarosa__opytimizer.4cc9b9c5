@@ -15,7 +15,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class FOA(Optimizer):
+class FOA():
     """A FOA class, inherited from Optimizer.
 
     This is the designed class to define FOA-related
@@ -193,7 +193,6 @@ class FOA(Optimizer):
 
         for i, _ in enumerate(space.agents):
             if self.age[i] > self.life_time:
-                agent = space.agents.pop(i)
                 self.age.pop(i)
 
                 candidate.append(agent)
@@ -203,7 +202,6 @@ class FOA(Optimizer):
         )
 
         if len(space.agents) > self.area_limit:
-            candidate += space.agents[self.area_limit :]
 
             space.agents = space.agents[: self.area_limit]
             self.age = self.age[: self.area_limit]
