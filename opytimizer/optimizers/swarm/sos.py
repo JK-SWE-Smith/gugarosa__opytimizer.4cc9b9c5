@@ -16,7 +16,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class SOS(Optimizer):
+class SOS():
     """An SOS class, inherited from Optimizer.
 
     This is the designed class to define SOS-related
@@ -120,8 +120,6 @@ class SOS(Optimizer):
         """
 
         r1 = r.generate_integer_random_number(0, agent_i.n_variables)
-
-        p = copy.deepcopy(agent_i)
         p.position[r1] = r.generate_uniform_random_number(p.lb[r1], p.ub[r1])
         p.clip_by_bound()
 
