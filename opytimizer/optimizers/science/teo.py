@@ -168,7 +168,6 @@ class TEO(Optimizer):
         for env in self.environment:
             # Updates the environment's position (eq. 10)
             r1 = r.generate_uniform_random_number()
-            env.position = 1 - (self.c1 + self.c2 * (1 - time)) * r1 * env.position
 
         for agent, env in zip(space.agents, self.environment):
             # Calculates the agent's beta value (eq. 8)
@@ -182,9 +181,6 @@ class TEO(Optimizer):
             r1 = r.generate_uniform_random_number()
             if r1 < self.pro:
                 idx = r.generate_integer_random_number(high=agent.n_variables)
-
-                # Resets its position (eq. 12)
-                r2 = r.generate_uniform_random_number()
                 agent.position[idx] = agent.lb[idx] + r2 * (
                     agent.ub[idx] - agent.lb[idx]
                 )
