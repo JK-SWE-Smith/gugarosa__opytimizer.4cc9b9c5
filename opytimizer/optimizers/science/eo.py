@@ -108,8 +108,6 @@ class EO(Optimizer):
         if V < 0:
             raise e.ValueError("`V` should be >= 0")
 
-        self._V = V
-
     @property
     def C(self) -> List[Agent]:
         """Concentrations (agents)."""
