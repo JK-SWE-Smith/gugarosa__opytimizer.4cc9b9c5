@@ -168,7 +168,7 @@ class TreeSpace(Space):
         if not isinstance(best_tree, Node):
             raise e.TypeError("`best_tree` should be a Node")
 
-        self._best_tree = best_tree
+        self._besttree = best_tree
 
     def _create_terminals(self) -> None:
         """Creates a list of terminals."""
