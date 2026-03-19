@@ -28,22 +28,25 @@ class CEM(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        super().__init__(params)
 
-        super(CEM, self).__init__()
+        self._n_updates = 10
+        self._alpha = 0.5
+        self._mean = None
+        self._std = None
 
-        self.n_updates = 5
-        self.alpha = 0.7
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        if params is not None:
+            if "n_updates" in params:
+                self.n_updates = params["n_updates"]
+            if "alpha" in params:
+                self.alpha = params["alpha"]
 
     @property
     def n_updates(self) -> int:
