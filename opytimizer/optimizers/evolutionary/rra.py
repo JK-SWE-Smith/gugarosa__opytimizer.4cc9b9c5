@@ -19,7 +19,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class RRA(Optimizer):
+class RRA():
     """An RRA class, inherited from Optimizer.
 
     This is the designed class to define RRA-related
@@ -100,8 +100,6 @@ class RRA(Optimizer):
             raise e.TypeError("`tol` should be a float or integer")
         if tol < 0:
             raise e.ValueError("`tol` should be >= 0")
-
-        self._tol = tol
 
     @property
     def max_stall(self) -> int:
