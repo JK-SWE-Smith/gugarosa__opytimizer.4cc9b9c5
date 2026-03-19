@@ -61,15 +61,10 @@ class GSGP(GP):
         n_individuals = int(space.n_agents * self.p_mutation)
         if n_individuals % 2 != 0:
             n_individuals += 1
-
-        selected = g.tournament_selection(fitness, n_individuals)
         for s in selected:
             n_nodes = space.trees[s].n_nodes
             if n_nodes > 1:
                 max_nodes = self._prune_nodes(n_nodes)
-                space.trees[s] = self._mutate(
-                    space.trees[s], space.n_variables, max_nodes
-                )
 
     def _mutate(self, tree: Node, n_variables: int, max_nodes: int) -> Node:
         """Actually performs the mutation on a single tree.
