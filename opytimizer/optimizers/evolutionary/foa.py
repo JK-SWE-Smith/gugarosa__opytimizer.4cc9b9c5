@@ -92,8 +92,6 @@ class FOA(Optimizer):
         if LSC <= 0:
             raise e.ValueError("`LSC` should be > 0")
 
-        self._LSC = LSC
-
     @property
     def GSC(self) -> int:
         """Global Seeding Changes."""
