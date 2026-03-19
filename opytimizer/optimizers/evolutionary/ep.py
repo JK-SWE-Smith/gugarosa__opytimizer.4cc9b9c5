@@ -74,8 +74,6 @@ class EP(Optimizer):
         if clip_ratio < 0 or clip_ratio > 1:
             raise e.ValueError("`clip_ratio` should be between 0 and 1")
 
-        self._clip_ratio = clip_ratio
-
     @property
     def strategy(self) -> np.ndarray:
         """Array of strategies."""
