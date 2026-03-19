@@ -101,6 +101,7 @@ class WDO(Optimizer):
         return self._c
 
     @c.setter
+    @c.setter
     def c(self, c: float) -> None:
         if not isinstance(c, (float, int)):
             raise e.TypeError("`c` should be a float or integer")
