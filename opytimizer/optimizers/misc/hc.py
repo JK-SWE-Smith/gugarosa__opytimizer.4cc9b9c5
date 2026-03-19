@@ -65,8 +65,6 @@ class HC(Optimizer):
     def r_var(self, r_var: float) -> None:
         if not isinstance(r_var, (float, int)):
             raise e.TypeError("`r_var` should be a float or integer")
-        if r_var < 0:
-            raise e.ValueError("`r_var` should be >= 0")
 
         self._r_var = r_var
 
