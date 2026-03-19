@@ -122,8 +122,6 @@ class FOA(Optimizer):
         if transfer_rate < 0 or transfer_rate > 1:
             raise e.ValueError("`transfer_rate` should be between 0 and 1")
 
-        self._transfer_rate = transfer_rate
-
     @property
     def age(self) -> List[int]:
         """Trees ages."""
