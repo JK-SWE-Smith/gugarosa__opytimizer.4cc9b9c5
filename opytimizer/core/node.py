@@ -321,10 +321,6 @@ def _build_string(node: Node) -> str:
     lines = ["".join(first_line), "".join(second_line)]
 
     for i in range(max(len(left_branch), len(right_branch))):
-        if i < len(left_branch):
-            left_line = left_branch[i]
-        else:
-            left_line = " " * left_width
 
         if i < len(right_branch):
             right_line = right_branch[i]
