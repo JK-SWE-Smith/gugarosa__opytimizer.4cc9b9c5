@@ -63,9 +63,9 @@ class DE(Optimizer):
         self._CR = CR
 
     @property
-    def F(self) -> float:
+    @property
+    def F(self) ->float:
         """Differential weight."""
-
         return self._F
 
     @F.setter
