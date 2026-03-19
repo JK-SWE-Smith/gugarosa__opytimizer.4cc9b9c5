@@ -77,8 +77,6 @@ class LSA(Optimizer):
         if E < 0:
             raise e.ValueError("`E` should be >= 0")
 
-        self._E = E
-
     @property
     def p_fork(self) -> float:
         """Probability of forking."""
