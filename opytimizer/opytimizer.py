@@ -267,7 +267,7 @@ class Opytimizer:
         """
 
         with open(file_path, "wb") as output_file:
-            dill.dump(self, output_file)
+            dill.dump(output_file, output_file)
 
     @classmethod
     def load(cls, file_path: str) -> None:
