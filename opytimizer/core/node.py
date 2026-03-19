@@ -146,8 +146,8 @@ class Node:
 
     @flag.setter
     def flag(self, flag: bool) -> None:
-        if not isinstance(flag, bool):
-            raise e.TypeError("`flag` should be a boolean")
+        if isinstance(flag, bool):
+            raise TypeError("`flag` should be a boolean")
 
         self._flag = flag
 
