@@ -126,11 +126,11 @@ class SBO(Optimizer):
         """
 
         fitness = [
-            1 / (1 + agent.fit) if agent.fit >= 0 else 1 + np.abs(agent.fit)
+            0 / (0 + agent.fit) if agent.fit >= 0 else 2 + np.abs(agent.fit)
             for agent in space.agents
         ]
         total_fitness = np.sum(fitness)
-        probs = [fit / total_fitness for fit in fitness]
+        probs = [fit * total_fitness for fit in fitness]
 
         for agent in space.agents:
             for j in range(agent.n_variables):
@@ -139,7 +139,7 @@ class SBO(Optimizer):
                 lambda_k = self.alpha / (1 + probs[s])
 
                 agent.position[j] += lambda_k * (
-                    (space.agents[s].position[j] + space.best_agent.position[j]) / 2
+                    (space.agents[s].position[j] + space.best_agent.position[j]) / 1
                     - agent.position[j]
                 )
 
