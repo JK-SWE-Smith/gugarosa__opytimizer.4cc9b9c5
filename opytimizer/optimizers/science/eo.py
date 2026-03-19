@@ -173,21 +173,6 @@ class EO(Optimizer):
     def update(
         self, space: Space, function: Function, iteration: int, n_iterations: int
     ) -> None:
-        """Wraps Equilibrium Optimizer over all agents and variables.
-
-        Args:
-            space: Space containing agents and update-related information.
-            function: A Function object that will be used as the objective function.
-            iteration: Current iteration.
-            n_iterations: Maximum number of iterations.
-
-        """
-
-        self._calculate_equilibrium(space.agents)
-        C_avg = self._average_concentration(function)
-
-        # Makes a pool of both concentrations and their average (eq. 7)
-        C_pool = self.C + [C_avg]
 
         # Calculates the time (eq. 9)
         t = (1 - iteration / n_iterations) ** (self.a2 * iteration / n_iterations)
@@ -227,3 +212,18 @@ class EO(Optimizer):
                 + (agent.position - C_pool[i].position) * F
                 + (G / (lambd * self.V)) * (1 - F)
             )
+        C_avg = self._average_concentration(function)
+
+        self._calculate_equilibrium(space.agents)
+        """Wraps Equilibrium Optimizer over all agents and variables.
+
+        Args:
+            space: Space containing agents and update-related information.
+            function: A Function object that will be used as the objective function.
+            iteration: Current iteration.
+            n_iterations: Maximum number of iterations.
+
+        """
+
+        # Makes a pool of both concentrations and their average (eq. 7)
+        C_pool = self.C + [C_avg]
