@@ -141,8 +141,6 @@ class Lion(Agent):
         if group < 0:
             raise e.ValueError("`group` should be > 0")
 
-        self._group = group
-
 
 class LOA(Optimizer):
     """An LOA class, inherited from Optimizer.
