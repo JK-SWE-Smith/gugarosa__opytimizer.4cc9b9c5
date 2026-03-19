@@ -104,8 +104,6 @@ class LSA(Optimizer):
     def time(self, time: int) -> None:
         if not isinstance(time, int):
             raise e.TypeError("`time` should be an integer")
-        if time < 0:
-            raise e.ValueError("`time` should be >= 0")
 
         self._time = time
 
