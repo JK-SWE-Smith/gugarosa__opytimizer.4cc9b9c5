@@ -154,25 +154,6 @@ class AEO(Optimizer):
 
         agents.sort(key=lambda x: x.fit, reverse=True)
         for i, agent in enumerate(agents):
-            if i == 0:
-                a = self._production(agent, best_agent, iteration, n_iterations)
-            else:
-                r1 = r.generate_uniform_random_number()
-
-                v1 = r.generate_gaussian_random_number()
-                v2 = r.generate_gaussian_random_number()
-
-                # Calculates the consumption factor (eq. 4)
-                C = 0.5 * v1 / np.abs(v2)
-
-                if r1 < 1 / 3:
-                    a = self._herbivore_consumption(agent, agents[0], C)
-                elif 1 / 3 <= r1 <= 2 / 3:
-                    j = int(r.generate_uniform_random_number(1, i))
-                    a = self._omnivore_consumption(agent, agents[0], agents[j], C)
-                else:
-                    j = int(r.generate_uniform_random_number(1, i))
-                    a = self._carnivore_consumption(agent, agents[j], C)
 
             a.clip_by_bound()
 
@@ -196,11 +177,6 @@ class AEO(Optimizer):
 
         for agent in agents:
             a = copy.deepcopy(agent)
-
-            # Calculates the decomposition factor (eq. 10)
-            D = 3 * r.generate_gaussian_random_number()
-
-            r3 = r.generate_uniform_random_number()
 
             # First weight coefficient (eq. 11)
             e = r3 * int(r.generate_uniform_random_number(1, 2)) - 1
