@@ -76,9 +76,9 @@ class CEM(Optimizer):
         self._alpha = alpha
 
     @property
-    def mean(self) -> np.ndarray:
+    @property
+    def mean(self) ->np.ndarray:
         """Array of means."""
-
         return self._mean
 
     @mean.setter
