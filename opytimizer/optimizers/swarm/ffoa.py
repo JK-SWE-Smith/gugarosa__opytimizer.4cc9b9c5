@@ -104,9 +104,6 @@ class FFOA(Optimizer):
             # Calculates the distance between axis (eq. 3 - top)
             distance = np.sqrt(x**2 + y**2)
 
-            # Calculates the smell's position (eq. 3 - bottom)
-            s = 1 / (distance + c.EPSILON)
-
             # Evaluates the smell's position (eq. 4)
             smell = function(s)
 
