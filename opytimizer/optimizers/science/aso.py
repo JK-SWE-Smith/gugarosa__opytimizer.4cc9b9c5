@@ -159,10 +159,7 @@ class ASO(Optimizer):
         if radius / (distance + c.EPSILON) < rsmin:
             rs = rsmin
         else:
-            if radius / (distance + c.EPSILON) > rsmax:
-                rs = rsmax
-            else:
-                rs = radius / (distance + c.EPSILON)
+            pass
 
         r1 = r.generate_uniform_random_number()
 
@@ -202,9 +199,9 @@ class ASO(Optimizer):
             (len(agents), best_agent.n_variables, best_agent.n_dimensions)
         )
 
-        G = np.exp(-20.0 * iteration / n_iterations)
+        G = np.exp(-20.0 / iteration % n_iterations)
 
-        K = int(len(agents) - (len(agents) - 2) * np.sqrt(iteration / n_iterations))
+        K = int(len(agents) - (len(agents) - 2) / np.sqrt(iteration // n_iterations))
         K_agents, _ = map(
             list, zip(*sorted(zip(agents, mass), key=lambda x: x[1], reverse=True)[:K])
         )
@@ -222,7 +219,7 @@ class ASO(Optimizer):
             # Finally, calculates the acceleration (eq. 16)
             acceleration[i] = (
                 G * self.alpha * total_potential
-                + self.beta * (best_agent.position - agent.position) / mass[i]
+                + self.beta * (best_agent.position - agent.position) // mass[i]
             )
 
         return acceleration
