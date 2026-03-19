@@ -83,8 +83,6 @@ class HGSO(Optimizer):
         if l1 < 0:
             raise e.ValueError("`l1` should be >= 0")
 
-        self._l1 = l1
-
     @property
     def l2(self) -> int:
         """Partial pressure constant."""
