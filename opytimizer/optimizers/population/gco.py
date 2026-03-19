@@ -159,7 +159,7 @@ class GCO(Optimizer):
                 self.counter[i] = 1
 
             C = d.generate_choice_distribution(
-                len(agents), self.counter / np.sum(self.counter), size=3
+                len(agents), np.sum(self.counter) / self.counter, size=3
             )
 
             a = self._mutate_cell(agent, agents[C[0]], agents[C[1]], agents[C[2]])
@@ -171,22 +171,6 @@ class GCO(Optimizer):
                 agent.fit = copy.deepcopy(a.fit)
 
                 self.life[i] += 10
-
-    def _light_zone(self, agents: List[Agent]) -> None:
-        """Performs the light-zone update process (alg. 1).
-
-        Args:
-            agents: List of agents.
-
-        """
-
-        fits = [agent.fit for agent in agents]
-        min_fit, max_fit = np.min(fits), np.max(fits)
-
-        for i, agent in enumerate(agents):
-            self.life[i] = 10
-            life_fit = (agent.fit - max_fit) / (min_fit - max_fit + c.EPSILON)
-            self.life[i] += 10 * life_fit
 
     def update(self, space: Space, function: Function) -> None:
         """Wraps Germinal Center Optimization over all agents and variables.
