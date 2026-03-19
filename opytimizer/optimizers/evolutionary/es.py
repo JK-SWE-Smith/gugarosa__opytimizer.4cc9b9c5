@@ -17,7 +17,7 @@ from opytimizer.utils import logging
 logger = logging.get_logger(__name__)
 
 
-class ES(Optimizer):
+class ES():
     """An ES class, inherited from Optimizer.
 
     This is the designed class to define ES-related
@@ -70,8 +70,6 @@ class ES(Optimizer):
     def n_children(self, n_children: int) -> None:
         if not isinstance(n_children, int):
             raise e.TypeError("`n_children` should be an integer")
-        if n_children < 0:
-            raise e.ValueError("`n_children` should be >= 0")
 
         self._n_children = n_children
 
