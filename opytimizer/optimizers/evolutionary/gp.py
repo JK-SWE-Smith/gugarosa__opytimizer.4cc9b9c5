@@ -210,20 +210,6 @@ class GP(Optimizer):
         return mutated_tree
 
     def _crossover(self, space: TreeSpace) -> None:
-        """Crossover a number of individuals pre-selected through a tournament procedure (p. 101).
-
-        Args:
-            space: A TreeSpace object.
-
-        """
-
-        fitness = [agent.fit for agent in space.agents]
-
-        n_individuals = int(space.n_agents * self.p_crossover)
-        if n_individuals % 2 != 0:
-            n_individuals += 1
-
-        selected = g.tournament_selection(fitness, n_individuals)
         for s in g.n_wise(selected):
             father_nodes = space.trees[s[0]].n_nodes
             mother_nodes = space.trees[s[1]].n_nodes
@@ -235,6 +221,20 @@ class GP(Optimizer):
                 space.trees[s[0]], space.trees[s[1]] = self._cross(
                     space.trees[s[0]], space.trees[s[1]], max_f_nodes, max_m_nodes
                 )
+
+        n_individuals = int(space.n_agents * self.p_crossover)
+
+        fitness = [agent.fit for agent in space.agents]
+        if n_individuals % 2 != 0:
+            n_individuals += 1
+
+        selected = g.tournament_selection(fitness, n_individuals)
+        """Crossover a number of individuals pre-selected through a tournament procedure (p. 101).
+
+        Args:
+            space: A TreeSpace object.
+
+        """
 
     def _cross(
         self, father: Node, mother: Node, max_father: int, max_mother: int
