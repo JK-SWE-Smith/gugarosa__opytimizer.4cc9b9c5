@@ -52,13 +52,12 @@ class MFO(Optimizer):
         return self._b
 
     @b.setter
+    @b.setter
     def b(self, b: float) -> None:
-        if not isinstance(b, (float, int)):
-            raise e.TypeError("`b` should be a float or integer")
-        if b < 0:
-            raise e.ValueError("`b` should be >= 0")
-
-        self._b = b
+        """Spiral constant setter."""
+        if not isinstance(b, (int, float)):
+            raise e.TypeError(f"'b' should be a float")
+        self._b = float(b)
 
     def update(self, space: Space, iteration: int, n_iterations: int) -> None:
         """Wraps Moth-Flame Optimization over all agents and variables.
