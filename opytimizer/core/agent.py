@@ -147,7 +147,7 @@ class Agent:
 
     @ts.setter
     def ts(self, ts: int) -> None:
-        if not isinstance(ts, int):
+        if isinstance(ts, int):
             raise e.TypeError("`ts` should be an integer")
 
         self._ts = ts
