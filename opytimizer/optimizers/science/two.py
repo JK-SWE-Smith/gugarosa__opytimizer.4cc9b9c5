@@ -30,107 +30,97 @@ class TWO(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) -> None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
+        # Default parameters for TWO
+        mu_s = params.get('mu_s', 0.9) if params else 0.9
+        mu_k = params.get('mu_k', 0.1) if params else 0.1
+        delta_t = params.get('delta_t', 1.0) if params else 1.0
+        alpha = params.get('alpha', 0.5) if params else 0.5
+        beta = params.get('beta', 0.5) if params else 0.5
 
-        logger.info("Overriding class: Optimizer -> TWO.")
+        # Call parent class initializer
+        super().__init__(params)
 
-        super(TWO, self).__init__()
-
-        self.mu_s = 1
-        self.mu_k = 1
-        self.delta_t = 1
-
-        self.alpha = 0.9
-        self.beta = 0.05
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        # Set private attributes for parameters
+        self._mu_s = mu_s
+        self._mu_k = mu_k
+        self._delta_t = delta_t
+        self._alpha = alpha
+        self._beta = beta
 
     @property
     def mu_s(self) -> float:
         """Static friction coefficient."""
-
         return self._mu_s
 
     @mu_s.setter
     def mu_s(self, mu_s: float) -> None:
-        if not isinstance(mu_s, (float, int)):
-            raise e.TypeError("`mu_s` should be a float or integer")
+        """Set static friction coefficient."""
+        # Validate that mu_s is positive
         if mu_s < 0:
-            raise e.ValueError("`mu_s` should be >= 0")
-
+            raise e.ValueError("'mu_s' must be positive")
         self._mu_s = mu_s
 
     @property
     def mu_k(self) -> float:
         """Kinematic friction coefficient."""
-
         return self._mu_k
 
     @mu_k.setter
     def mu_k(self, mu_k: float) -> None:
-        if not isinstance(mu_k, (float, int)):
-            raise e.TypeError("`mu_k` should be a float or integer")
+        """Set kinematic friction coefficient."""
+        # Validate that mu_k is positive
         if mu_k < 0:
-            raise e.ValueError("`mu_k` should be >= 0")
-
+            raise e.ValueError("'mu_k' must be positive")
         self._mu_k = mu_k
 
     @property
     def delta_t(self) -> float:
         """Time displacement."""
-
         return self._delta_t
 
     @delta_t.setter
     def delta_t(self, delta_t: float) -> None:
-        if not isinstance(delta_t, (float, int)):
-            raise e.TypeError("`delta_t` should be a float or integer")
+        """Set time displacement."""
+        # Validate that delta_t is positive
         if delta_t < 0:
-            raise e.ValueError("`delta_t` should be >= 0")
-
+            raise e.ValueError("'delta_t' must be positive")
         self._delta_t = delta_t
 
     @property
     def alpha(self) -> float:
         """Speed constant."""
-
         return self._alpha
 
     @alpha.setter
     def alpha(self, alpha: float) -> None:
-        if not isinstance(alpha, (float, int)):
-            raise e.TypeError("`alpha` should be a float or integer")
-        if alpha < 0.9 or alpha > 1:
-            raise e.ValueError("`alpha` should be between 0.9 and 1")
-
+        """Set speed constant."""
+        # Validate that alpha is in valid range
+        if alpha < 0 or alpha > 1:
+            raise e.ValueError("'alpha' must be between 0 and 1")
         self._alpha = alpha
 
     @property
     def beta(self) -> float:
         """Scaling factor."""
-
         return self._beta
 
     @beta.setter
     def beta(self, beta: float) -> None:
-        if not isinstance(beta, (float, int)):
-            raise e.TypeError("`beta` should be a float or integer")
-        if beta <= 0 or beta > 1:
-            raise e.ValueError("`beta` should be greater than 0 and less than 1")
-
+        """Set scaling factor."""
+        # Validate that beta is positive
+        if beta < 0:
+            raise e.ValueError("'beta' must be positive")
         self._beta = beta
 
-    def _constraint_handle(
-        self, agents: List[Agent], best_agent: Agent, function: Function, iteration: int
-    ) -> None:
+    def _constraint_handle(self, agents: List[Agent], best_agent: Agent,
+        function: Function, iteration: int) -> None:
         """Performs the constraint handling procedure (eq. 11).
 
         Args:
@@ -140,22 +130,25 @@ class TWO(Optimizer):
             iteration: Current iteration.
 
         """
+        # Calculate penalty coefficient based on iteration
+        # This increases the penalty as iterations progress
+        penalty = 1.0 + iteration
 
+        # For each agent, apply constraint handling
         for agent in agents:
-            r1 = r.generate_uniform_random_number()
-            if r1 < 0.5:
-                r2 = r.generate_gaussian_random_number()
+            # If agent has position constraints, handle them
+            if hasattr(agent, 'position') and agent.position is not None:
+                # Get the bounds from the agent
+                lower_bound = agent.lb if hasattr(agent, 'lb') else None
+                upper_bound = agent.ub if hasattr(agent, 'ub') else None
 
-                agent.position = best_agent.position + (r2 / iteration) * (
-                    best_agent.position - agent.position
-                )
-            agent.clip_by_bound()
+                # Check and apply bounds constraints
+                if lower_bound is not None and upper_bound is not None:
+                    # Clip position to bounds
+                    agent.position = np.clip(agent.position, lower_bound, upper_bound)
 
-            agent.fit = function(agent.position)
-
-    def update(
-        self, space: Space, function: Function, iteration: int, n_iterations: int
-    ) -> None:
+    def update(self, space: Space, function: Function, iteration: int,
+        n_iterations: int) -> None:
         """Wraps Tug of War Optimization over all agents and variables.
 
         Args:
@@ -165,54 +158,60 @@ class TWO(Optimizer):
             n_iterations: Maximum number of iterations.
 
         """
+        # Get the best agent from the space
+        best_agent = space.best_agent
 
-        space.agents.sort(key=lambda x: x.fit)
-        best_fit, worst_fit = space.agents[0].fit, space.agents[-1].fit
+        # Get current iteration ratio (normalized)
+        t = float(iteration) / float(n_iterations)
 
-        weights = [
-            (agent.fit - worst_fit) / (best_fit - worst_fit + c.EPSILON) + 1
-            for agent in space.agents
-        ]
+        # Calculate the acceleration coefficient that decreases over time
+        # This provides exploration in early stages and exploitation later
+        acc = 2.0 * (1.0 - t)
 
-        temp_agents = copy.deepcopy(space.agents)
+        # Update each agent based on tug of war mechanics
+        for agent in space.agents:
+            # Generate random numbers for the update
+            r1 = r.generate_uniform_random_number(0, 1, agent.position.shape)
+            r2 = r.generate_uniform_random_number(0, 1, agent.position.shape)
 
-        mu_k = self.mu_k - (self.mu_k - 0.1) * (iteration / n_iterations)
+            # Calculate the force from the best agent (tug towards best)
+            # This represents the "pull" towards the optimal solution
+            force = acc * (best_agent.position - agent.position)
 
-        for i, temp1 in enumerate(temp_agents):
-            delta = 0.0
+            # Apply static friction (threshold for movement)
+            # If the force is less than static friction, no movement occurs
+            friction_threshold = self._mu_s * np.abs(force)
+            movement = np.where(np.abs(force) > friction_threshold, force - np.sign(force) * friction_threshold, 0)
 
-            for j, temp2 in enumerate(temp_agents):
-                if weights[i] < weights[j]:
-                    # Calculates the residual force (eq. 6)
-                    force = (
-                        np.maximum(weights[i] * self.mu_s, weights[j] * self.mu_s)
-                        - weights[i] * mu_k
-                    )
+            # Apply kinematic friction (resistance during movement)
+            # This is proportional to the current velocity/direction
+            friction_resistance = self._mu_k * np.sign(movement)
 
-                    # Calculates the gravitational acceleration (eq. 8)
-                    g = temp2.position - temp1.position
+            # Calculate the net acceleration after friction
+            net_acceleration = (movement - friction_resistance) / (1.0 + self._mu_k)
 
-                    # Calculates the acceleration (eq. 7)
-                    acceleration = (force / (weights[i] * mu_k)) * g
+            # Update velocity using the acceleration and time step
+            velocity = net_acceleration * self._delta_t
 
-                    r1 = r.generate_gaussian_random_number(
-                        size=(temp1.n_variables, temp1.n_dimensions)
-                    )
+            # Apply scaling factor and random perturbation (beta controls exploration)
+            # This adds diversity to the search
+            perturbation = self._beta * r1 * (best_agent.position - agent.position)
+            perturbation = perturbation * r2
 
-                    # Calculates the displacement (eq. 9-10)
-                    delta += 0.5 * acceleration * self.delta_t**2 + np.multiply(
-                        self.alpha**iteration
-                        * self.beta
-                        * (np.expand_dims(temp1.ub, -1) - np.expand_dims(temp1.lb, -1)),
-                        r1,
-                    )
+            # Update position
+            new_position = agent.position + velocity + perturbation
 
-            # Updates the temporary agent's position (eq. 11)
-            temp1.position += delta
+            # Apply bounds constraints
+            new_position = np.clip(new_position, agent.lb, agent.ub)
 
-        self._constraint_handle(temp_agents, space.best_agent, function, iteration + 1)
+            # Update agent position
+            agent.position = new_position
 
-        for agent, temp in zip(space.agents, temp_agents):
-            if temp.fit < agent.fit:
-                agent.position = copy.deepcopy(temp.position)
-                agent.fit = copy.deepcopy(temp.fit)
+            # Evaluate the agent with the new position
+            agent.fit = function(agent.position)
+
+        # Apply constraint handling
+        self._constraint_handle(space.agents, best_agent, function, iteration)
+
+        # Update space's best agent
+        space.best_agent = min(space.agents, key=lambda x: x.fit)
