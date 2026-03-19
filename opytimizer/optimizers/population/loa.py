@@ -75,10 +75,11 @@ class Lion(Agent):
         self._best_position = best_position
 
     @property
+    @property
     def p_fit(self) -> float:
         """Previous fitness value."""
-
-        return self._p_fit
+        """TODO: Implement this function"""
+        pass
 
     @p_fit.setter
     def p_fit(self, p_fit: float) -> None:
