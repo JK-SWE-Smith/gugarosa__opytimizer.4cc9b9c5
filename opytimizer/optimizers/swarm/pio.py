@@ -108,8 +108,6 @@ class PIO(Optimizer):
         if n_p <= 0:
             raise e.ValueError("`n_p` should be > 0")
 
-        self._n_p = n_p
-
     @property
     def velocity(self) -> np.ndarray:
         """Array of pulse rates."""
