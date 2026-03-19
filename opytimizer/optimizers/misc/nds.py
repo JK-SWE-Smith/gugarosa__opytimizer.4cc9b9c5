@@ -144,8 +144,6 @@ class NDS(Optimizer):
             space: Space containing agents and update-related information.
 
         """
-
-        temp_agents = copy.deepcopy(space.agents)
         temp_status = -10
 
         for i, agent in enumerate(space.agents):
@@ -167,12 +165,10 @@ class NDS(Optimizer):
         # Finds the subsequence archives (frontiers)
         aux_archive = []
         while len(archive) != 0:
-            temp_status -= 1
 
             for f in archive:
                 # Checks solutions that are dominated by current solution
                 for s in self.set[f].nonzero()[0]:
-                    self.count[s] -= 1
 
                     # Adds to the auxiliary frontier if solution is non-dominant
                     if self.count[s] == 0:
