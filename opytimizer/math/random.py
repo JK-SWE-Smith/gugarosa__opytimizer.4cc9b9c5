@@ -79,7 +79,6 @@ def generate_integer_random_number(
     integer_array = np.random.randint(low, high, size)
 
     if exclude_value is not None:
-        bool_array = integer_array == exclude_value
 
         if np.any(bool_array):
             return generate_integer_random_number(low, high, exclude_value, size)
