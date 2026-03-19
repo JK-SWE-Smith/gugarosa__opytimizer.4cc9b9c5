@@ -49,20 +49,6 @@ class GSGP(GP):
         logger.info("Class overrided.")
 
     def _mutation(self, space: TreeSpace) -> None:
-        """Mutates a number of individuals pre-selected through a tournament procedure.
-
-        Args:
-            space: A TreeSpace object.
-
-        """
-
-        fitness = [agent.fit for agent in space.agents]
-
-        n_individuals = int(space.n_agents * self.p_mutation)
-        if n_individuals % 2 != 0:
-            n_individuals += 1
-
-        selected = g.tournament_selection(fitness, n_individuals)
         for s in selected:
             n_nodes = space.trees[s].n_nodes
             if n_nodes > 1:
@@ -70,6 +56,20 @@ class GSGP(GP):
                 space.trees[s] = self._mutate(
                     space.trees[s], space.n_variables, max_nodes
                 )
+
+        n_individuals = int(space.n_agents * self.p_mutation)
+
+        fitness = [agent.fit for agent in space.agents]
+
+        selected = g.tournament_selection(fitness, n_individuals)
+        """Mutates a number of individuals pre-selected through a tournament procedure.
+
+        Args:
+            space: A TreeSpace object.
+
+        """
+        if n_individuals % 2 != 0:
+            n_individuals += 1
 
     def _mutate(self, tree: Node, n_variables: int, max_nodes: int) -> Node:
         """Actually performs the mutation on a single tree.
@@ -177,9 +177,6 @@ class GSGP(GP):
         father_offspring = copy.deepcopy(father)
         father_point = int(r.generate_uniform_random_number(2, max_father))
         sub_father, _ = father_offspring.find_node(father_point)
-
-        mother_offspring = copy.deepcopy(mother)
-        mother_point = int(r.generate_uniform_random_number(2, max_mother))
         sub_mother, _ = mother_offspring.find_node(mother_point)
 
         if sub_father and sub_mother:
@@ -192,25 +189,18 @@ class GSGP(GP):
             root = Node("SUM", "FUNCTION")
             left_node = Node("MUL", "FUNCTION")
             right_node = Node("MUL", "FUNCTION")
-
-            root.parent = None
-            root.left = left_node
             root.right = right_node
 
             sub_father.parent = left_node
-            sub_mother.parent = right_node
             sub_mother.flag = False
 
             left_node.parent = root
             left_node.left = sub_father
             left_node.right = terminal
-
-            not_terminal.parent = right_node
             terminal.parent = left_node
             terminal.flag = False
 
             right_node.parent = root
-            right_node.left = not_terminal
             right_node.right = sub_mother
             right_node.flag = False
 
