@@ -99,8 +99,6 @@ class COA(Optimizer):
 
         """
 
-        start, end = index * self.n_c, (index + 1) * self.n_c
-
         if (index + 1) == self.n_p:
             return sorted(agents[start:], key=lambda x: x.fit)
 
