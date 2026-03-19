@@ -30,21 +30,14 @@ class QSA(Optimizer):
 
     """
 
-    def __init__(self, params: Optional[Dict[str, Any]] = None) -> None:
+    def __init__(self, params: Optional[Dict[str, Any]]=None) ->None:
         """Initialization method.
 
         Args:
             params: Contains key-value parameters to the meta-heuristics.
 
         """
-
-        logger.info("Overriding class: Optimizer -> QSA.")
-
-        super(QSA, self).__init__()
-
-        self.build(params)
-
-        logger.info("Class overrided.")
+        super().__init__(params)
 
     def _calculate_queue(
         self, n_agents: int, t_1: float, t_2: float, t_3: float
