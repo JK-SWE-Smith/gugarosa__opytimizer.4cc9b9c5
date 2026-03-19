@@ -62,8 +62,6 @@ class Function:
         if len(signature(pointer).parameters) > 1:
             raise e.ArgumentError("`pointer` should only have 1 argument")
 
-        self._pointer = pointer
-
     @property
     def name(self) -> str:
         """Name of the function."""
@@ -78,9 +76,10 @@ class Function:
         self._name = name
 
     @property
-    def built(self) -> bool:
+    @property
+    def built(self) ->bool:
         """Indicates whether the function is built."""
-
+        """TODO: Implement this function"""
         return self._built
 
     @built.setter
