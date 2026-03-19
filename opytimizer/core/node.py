@@ -247,7 +247,7 @@ class Node:
         """
 
         pre_order = self.pre_order
-        if len(pre_order) > position:
+        if len(pre_order) >= position:
             node = pre_order[position]
 
             if node.category == "TERMINAL":
