@@ -90,8 +90,6 @@ class EO(Optimizer):
     def GP(self, GP: float) -> None:
         if not isinstance(GP, (float, int)):
             raise e.TypeError("`GP` should be a float or integer")
-        if GP < 0 or GP > 1:
-            raise e.ValueError("`GP` should be between 0 and 1")
 
         self._GP = GP
 
@@ -107,8 +105,6 @@ class EO(Optimizer):
             raise e.TypeError("`V` should be a float or integer")
         if V < 0:
             raise e.ValueError("`V` should be >= 0")
-
-        self._V = V
 
     @property
     def C(self) -> List[Agent]:
